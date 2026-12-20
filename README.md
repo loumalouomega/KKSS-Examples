@@ -103,6 +103,23 @@ Every tutorial case carries a `verification.json` with its solver-produced check
 
 All 186 images live in [`screenshots/`](screenshots) and are embedded in the case and CAD-example READMEs. Pre-run captures were taken in KKSS (CAD geometry, Problemtype setup, exported mesh and wizard steps); result screenshots were captured from recorded Kratos runs. 10 newer tutorial cases include pre-run captures only, with no result screenshot or solver output shipped; the 3 eigen companions link to the base case’s screenshots.
 
+### Pre-run captures of the newer tutorial cases
+
+The geometry captures added for those cases; every case README below embeds its full set of pre-run captures.
+
+| Case | CAD geometry capture |
+|---|---|
+| [Heat conduction with a convective end](examples/thermal-convective/README.md) | ![CAD geometry — convective-bar.stp with the Parts panel](screenshots/tutorial-thermal-convective-geometry.png) |
+| [Uniform heat generation between fixed ends](examples/thermal-generation/README.md) | ![CAD geometry — generation-bar.stp with the Parts panel](screenshots/tutorial-thermal-generation-geometry.png) |
+| [Natural convection in a cavity](examples/buoyancy-cavity/README.md) | ![CAD geometry — cavity.brep with the Parts panel](screenshots/tutorial-buoyancy-cavity-geometry.png) |
+| [Heated channel (conjugate heat transfer)](examples/conjugate-channel/README.md) | ![CAD geometry — channel.brep with the Parts panel](screenshots/tutorial-conjugate-channel-geometry.png) |
+| [Plate with a hole (stress concentration)](examples/plate-hole/README.md) | ![CAD geometry — plate-hole.brep with the Parts panel](screenshots/tutorial-plate-hole-geometry.png) |
+| [Adaptive refinement on an L-bracket](examples/adaptive-l/README.md) | ![CAD geometry — bracket.brep with the Parts panel](screenshots/tutorial-adaptive-l-geometry.png) |
+| [Shake-table sweep of a cantilever](examples/shake-table/README.md) | ![CAD geometry — cantilever-shake.stp with the Parts panel](screenshots/tutorial-shake-table-geometry.png) |
+| [Thermal stress in a clamped bar](examples/thermal-stress-clamped/README.md) | ![CAD geometry — clamped-bar.stp with the Parts panel](screenshots/tutorial-thermal-stress-clamped-geometry.png) |
+| [Free thermal expansion of a bar](examples/thermal-stress-free/README.md) | ![CAD geometry — free-bar.stp with the Parts panel](screenshots/tutorial-thermal-stress-free-geometry.png) |
+| [Bimetal strip curvature](examples/thermal-stress-bimetal/README.md) | ![CAD geometry — bimetal.brep with the Parts panel](screenshots/tutorial-thermal-stress-bimetal-geometry.png) |
+
 ## Repository layout
 
 ```text
