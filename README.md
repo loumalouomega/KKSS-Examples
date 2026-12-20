@@ -76,6 +76,7 @@ Of the 24 tutorial cases, 11 include result images captured from recorded solves
 | Example | What it is | Guide |
 |---|---|---|
 | [Worked Kratos reference cases](examples/kratos/README.md) | Three small MDPA cases with completed VTK results: a 2-D cantilever, a lid-driven cavity and a two-stage structural load. Input cases are MIT-licensed; see `examples/kratos/LICENSE` and `NOTICE.md`. | [Worked Kratos Cases](https://loumalouomega.github.io/KKSS/guide/tutorial-kratos-examples) |
+| [Kratos Examples cases](examples/kratos-upstream/README.md) | Twelve input-only cases (structural, contact, fluid, potential flow, poromechanics, shallow water) imported from KratosMultiphysics/Examples; Kratos BSD-4-Clause, no results shipped. | — |
 | [Mesh → CAD (Fit to CAD)](examples/fit-cad/README.md) | A 100,000-triangle sphere skin fitted to one exact spherical face, plus its `.cad.json` IGA side-channel and a refined NURBS version. | [Mesh to CAD](https://loumalouomega.github.io/KKSS/guide/tutorial-mesh-to-cad) |
 | [OpenSCAD](examples/openscad/README.md) | A parametric L-bracket evaluated and customised by KKSS's bundled OpenSCAD build; no OpenSCAD install needed. | [OpenSCAD, with No Install](https://loumalouomega.github.io/KKSS/guide/tutorial-openscad) |
 
@@ -128,6 +129,7 @@ VERIFICATION.md
 LICENSE
 examples/<tutorial-case>/README.md   one folder per tutorial case
 examples/kratos/README.md            three MIT reference cases with VTK results
+examples/kratos-upstream/README.md   twelve input-only cases from KratosMultiphysics/Examples
 examples/fit-cad/README.md           mesh → analytic CAD example
 examples/openscad/README.md          parametric OpenSCAD example
 screenshots/                         every embedded screenshot
