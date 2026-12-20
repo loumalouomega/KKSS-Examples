@@ -1,0 +1,70 @@
+{
+  "case": "fluid",
+  "python": "3.12.14",
+  "kratos": "10.4.3",
+  "threads": 2,
+  "nodes": 945,
+  "elements": 1766,
+  "fields": [
+    "VELOCITY",
+    "PRESSURE"
+  ],
+  "result": "vtk_output/FluidModelPart_0_51.vtk",
+  "frames": 51,
+  "end_time": 5,
+  "checks": {
+    "inlet_velocity_error_m_per_s": {
+      "measured": 0,
+      "maximum": 0.000001
+    },
+    "outlet_pressure_error_Pa": {
+      "measured": 0,
+      "maximum": 0.000001
+    },
+    "flux_imbalance_m2_per_s": {
+      "measured": 2.3997394349439816e-10,
+      "maximum": 0.001
+    },
+    "inlet_flux_m2_per_s": 0.060000002,
+    "outlet_flux_m2_per_s": 0.06000000176002605,
+    "obstacle_no_slip_speed_m_per_s": {
+      "measured": 0,
+      "maximum": 0.00002
+    },
+    "near_wake_velocity_deficit_m_per_s": {
+      "measured": 0.1047504595,
+      "minimum": 0.025
+    },
+    "pressure_range_Pa": {
+      "measured": 16.5144072,
+      "minimum": 0.05
+    },
+    "reynolds_number": 20,
+    "obstacle_boundary_nodes": 32,
+    "wake_sample_nodes": 20,
+    "minimum_near_wake_axial_velocity_m_per_s": -0.0047504595,
+    "pressure_minimum_Pa": -7.234211,
+    "pressure_maximum_Pa": 9.2801962
+  },
+  "files": {
+    "FluidMaterials.json": "2a4f02e68b9a222a141f3921a416ddc1216de1e4b4562ca67ddf6c3e2fb1a733",
+    "kkss-convergence-v2.jsonl": "57402f308ac27b23cb54fd916b4af9bb7aa0594a2bd939d27bb2af708218a4e7",
+    "LICENSE": "28dc85b7942fabff1cc9b4512947874c6eac0fa9f798578a02c0f564d8882971",
+    "MainKratos.py": "2ff55296700e0d0a3de1fa6b0bfd67c3bb15ae7e61877c85820e2ce732ea797c",
+    "mesh_case.mdpa": "4c8c765593a963e32b457a461d79b2d6b9f1c11befb18bf44de44cc2f34e801c",
+    "mesh.kratoscase.json": "f9c8b80d9c8b5cb26048651ae7bec83e7ebc96396207ba884b4ad3eeda2eee22",
+    "mesh.mdpa": "1f72f8fda3919a8d6e426345757baccd3681b865803d9d0fa2f69d8f5cde3e49",
+    "obstacle-channel.brep": "d94d6764f1a229976a427da3d54079d14917079076fe7de18881302f3f5820d7",
+    "obstacle-channel.brep.edits.json": "fb823654f8556572b5613b6e7556a46cf87609821bd8e1db5d742726262eae95",
+    "obstacle-channel.brep.mesh.json": "cb90c43d47a19b9ed4dcd6d25381f3748985a779d9c5a60728230250c6e9dd1d",
+    "obstacle-channel.brep.parts.json": "eddcd399aac0507fc311b17ec3371f25726afb27e2b75cf35ebc5674e51586f2",
+    "obstacle-channel.svg": "bae623776f22d89533719ed1eb314f634d5c1d45cc3ee5e8ee66d4b4ad22dee0",
+    "ProjectParameters.json": "708ef15caea5257fe50f9819de74eb7e04994f1dea29f2a344c46c5054f2fe70",
+    "recipe.json": "d63ab64c43a78bc7be654a558344f6aae63a8d1971144cae5f93fc7525cbe305"
+  },
+  "source": "cad/examples/BREP/blank.brep",
+  "revisions": {
+    "cad": "7c51565f2388edbba04a7b9637e827df550851f0",
+    "mesh": "545f8407aaa0e88feb4d2d6cde579f3a4279833b"
+  }
+}
