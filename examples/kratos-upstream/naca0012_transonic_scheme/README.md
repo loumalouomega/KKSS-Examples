@@ -91,3 +91,6 @@ In practice, the optimal values of the parameters ​​are often case-dependent
 
 (2) López Canalejo, Iñigo Pablo. (2022). <em>A finite-element transonic potential flow solver with an embedded wake approach for aircraft conceptual design</em>. [Doctoral thesis, TUM School of Engineering and Design]. TUM-Technische Universität München. [https://nbn-resolving.de/urn/resolver.pl?urn:nbn:de:bvb:91-diss-20220505-1633175-1-3] (https://mediatum.ub.tum.de/?id=1633175)
 
+## TODO (KKSS)
+
+The `geometry/` CAD is only approximated from the mesh outline (curves are polylines; no exact arcs, named boundary regions or Parts). Fully reconstruct the CAD input in the future, once the original model or a faithful reconstruction is possible.

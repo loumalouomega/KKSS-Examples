@@ -58,3 +58,6 @@ For an angle of attack of $\alpha = 5^\circ$, the computed lift coefficient is $
 ## References
 (1) https://aerospaceweb.org/question/airfoils/q0259c.shtml
 
+## TODO (KKSS)
+
+The `geometry/` CAD is only approximated from the mesh outline (curves are polylines; no exact arcs, named boundary regions or Parts). Fully reconstruct the CAD input in the future, once the original model or a faithful reconstruction is possible.

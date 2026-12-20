@@ -35,3 +35,6 @@ The problem consists in a S shape profile which is forced to self-contact.
 
 ## References
 
+## TODO (KKSS)
+
+No CAD geometry could be reconstructed: the 3D mesh has no flat outline to rebuild. Fully reconstruct the CAD input in the future, once that is possible.

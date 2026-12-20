@@ -42,4 +42,6 @@ Second Bending Mode
 ![Mode 3.](data/Mode_3.png)
 Third Bending Mode
 
+## TODO (KKSS)
 
+The `geometry/` CAD is only approximated from the mesh outline (curves are polylines; no exact arcs, named boundary regions or Parts). Fully reconstruct the CAD input in the future, once the original model or a faithful reconstruction is possible.

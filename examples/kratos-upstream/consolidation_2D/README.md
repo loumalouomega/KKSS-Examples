@@ -16,3 +16,7 @@ TODO
 ## Results
 
 TODO
+
+## TODO (KKSS)
+
+The `geometry/` CAD is only approximated from the mesh outline (curves are polylines; no exact arcs, named boundary regions or Parts). Fully reconstruct the CAD input in the future, once the original model or a faithful reconstruction is possible.

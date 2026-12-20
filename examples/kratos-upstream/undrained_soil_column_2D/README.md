@@ -46,3 +46,7 @@ The next graph shows the normalized pore pressure along the normalized height of
 [1] O.C. Zienkiewicz, C.T. Chang and P. Bettess. Drained, undrained, consolidating dynamic behaviour assumptions in soils. Géotechnique, vol. 30, pp. 385-395, 1980. DOI: 10.1680/geot.1980.30.4.385. [https://doi.org/10.1680/geot.1980.30.4.385](https://doi.org/10.1680/geot.1980.30.4.385)
 
 [2] I. de Pouplana and E. Oñate. A FIC-based stabilized mixed finite element method with equal order interpolation for solid-pore fluid interaction problems. International Journal for Numerical and Analytical Methods in Geomechanics, vol. 41, pp. 110-134, 2016. DOI: 10.1002/nag.2550. [http://onlinelibrary.wiley.com/doi/10.1002/nag.2550/full](http://onlinelibrary.wiley.com/doi/10.1002/nag.2550/full)
+
+## TODO (KKSS)
+
+The `geometry/` CAD is only approximated from the mesh outline (curves are polylines; no exact arcs, named boundary regions or Parts). Fully reconstruct the CAD input in the future, once the original model or a faithful reconstruction is possible.

@@ -69,3 +69,7 @@ The frictional stress evolution is:
 
 - [Fischer, Kathrin A.,Wriggers, Peter] Mortar based frictional contact formulation for higher order interpolations using the moving friction cone
 - [A.P.C. Dias] High-order mortar-based element applied to nonlinear analysis of structural contact mechanics
+
+## TODO (KKSS)
+
+The `geometry/` CAD is only approximated from the mesh outline (curves are polylines; no exact arcs, named boundary regions or Parts). Fully reconstruct the CAD input in the future, once the original model or a faithful reconstruction is possible. The 3D variant has no reconstructed geometry at all.

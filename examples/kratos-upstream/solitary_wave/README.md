@@ -24,3 +24,7 @@ The water depth is monitored at several points from the left boundary, at x=20m,
 Okey Nwogu. “Alternative Form of Boussinesq Equations for Nearshore Wave Propagation”. *Journal of Waterway, Port, Coastal, and Ocean Engineering* 119.6 (1993), pp. 618–638. DOI: 10.1061/(ASCE)0733-950X(1993)119:6(618).
 
 Ge Wei and James T. Kirby. “Time-Dependent Numerical Code for Extended Boussinesq Equations”. *Journal of Waterway, Port, Coastal, and Ocean Engineering* 121.5 (1995), pp. 251–261. DOI: 10.1061/(ASCE)0733-950X(1995)121:5(251) .
+
+## TODO (KKSS)
+
+The `geometry/` CAD is only approximated from the mesh outline (curves are polylines; no exact arcs, named boundary regions or Parts). Fully reconstruct the CAD input in the future, once the original model or a faithful reconstruction is possible.

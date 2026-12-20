@@ -27,3 +27,7 @@ The above stated problem has been solved using an incompressible Navier-Stokes f
 <p align="center">
   <img src="data/body_fitted_cylinder_100Re_p.gif" alt="Body-fitted 100 Re cylinder pressure field [Pa]." style="width: 600px;"/>
 </p>
+
+## TODO (KKSS)
+
+The `geometry/` CAD is only approximated from the mesh outline (curves are polylines; no exact arcs, named boundary regions or Parts). Fully reconstruct the CAD input in the future, once the original model or a faithful reconstruction is possible.

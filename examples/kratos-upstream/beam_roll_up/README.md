@@ -24,3 +24,7 @@ _Roll-up beam struture: Z-Moment_
 ## References
 1. Steen Krenk. Non-linear modeling and analysis of solids and structures. Cambridge
 Univ. Press, 2009., pp. 114-115.
+
+## TODO (KKSS)
+
+The `geometry/` CAD is only approximated from the mesh outline (curves are polylines; no exact arcs, named boundary regions or Parts). Fully reconstruct the CAD input in the future, once the original model or a faithful reconstruction is possible.
