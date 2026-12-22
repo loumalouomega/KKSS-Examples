@@ -1,0 +1,35 @@
+{
+  "case": "press_fit_2D",
+  "title": "Planar press fit",
+  "family": "Contact mechanics",
+  "kratos": "10.4.3",
+  "steps": 400,
+  "frames": 8,
+  "scope": "Initial contact only, longer runs lost convergence",
+  "observations": {
+    "DISPLACEMENT": [
+      -0.001,
+      0.37361506
+    ],
+    "REACTION": [
+      -1088275.9,
+      506048.91
+    ],
+    "WEIGHTED_GAP": [
+      -2.1731706e-15,
+      6.3125291e-05
+    ]
+  },
+  "files": {
+    ".kratos/problemtypes/example.js": "1a4c20b120f7041d723e9acb2eb07afb609714adae414423a76e4139c2776a3e",
+    "MainKratos.py": "c82ec8096cc6f4aaca5f2395cd8dbcd320652818f49079e96a280f84d36ba6ae",
+    "ProjectParameters.json": "ecc62600762fee05a41c1b8aa71ea4febc83e68b7ddf4fc0755fc356f754b644",
+    "README.md": "b90c0fc8d57c0b2b55369ccfeeeeb66439191cd745459b21ff6e1c9498e25f73",
+    "StructuralMaterials.json": "ad077af0c487edd8b29e1f2bf317495079acce0edc2eb71a02dde420fce1458f",
+    "kkss-preparation-v1.json": "02ddce5ebc6ec525e3bd163cfd2c651bf5f66c65b0f1b00b5f7b0561e148d2ee",
+    "mesh.kratoscase.json": "dd712531b5b6e857ec85912119b534011f52c57928704cb6b5851d6f93b71016",
+    "mesh.mdpa": "612e232b2f4e77d1a857ff11ef64238f4f5dca55bb2468a5a4af421308833b05",
+    "model.step": "3d50aecb1c683884a675566bf7ab6293a247aa7655f1a24b5576e142bd20d7ae",
+    "model.step.parts.json": "7739a5d42a21edaf6541a404332d40a6e7df9754e62014bad891baa91adfffa7"
+  }
+}

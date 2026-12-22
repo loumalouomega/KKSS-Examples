@@ -1,0 +1,31 @@
+{
+  "case": "undrained_soil_column_2D",
+  "title": "Undrained soil column",
+  "family": "Poromechanics",
+  "kratos": "10.4.3",
+  "steps": 100,
+  "frames": 20,
+  "scope": "Completed saved settings",
+  "observations": {
+    "DISPLACEMENT": [
+      -1.5610996e-05,
+      4.1724661e-06
+    ],
+    "LIQUID_PRESSURE": [
+      0.0,
+      1267.2792
+    ]
+  },
+  "files": {
+    ".kratos/problemtypes/example.js": "bbd7d73fdcb6f2d06d396f36551d840cdfb5ebd6f8c320cd9268849191d3b8ab",
+    "MainKratos.py": "7da7c8edfc24e858067338945ee316e706818a587264ee74250babf40c95858b",
+    "PoroMaterials.json": "c158cb5d5991630ae46d4a553415c140c03ae4c96776546f31141b7c2847fe95",
+    "ProjectParameters.json": "8ca13fdee67fc55ab27ed32f0f32d79a54d8f22349543caf1f64b9ae7cb110eb",
+    "README.md": "f6b99ddda5f2d6dca51acfab7c70d20971d972f8cd298cd0c0de2a8bc22a146a",
+    "kkss-preparation-v1.json": "d77ec2c9a02c1481a765a55ba02fdb82af274e969ee02ce0c7bb5a7e1af7d414",
+    "mesh.kratoscase.json": "8ef11bb54a643c7d869f9c393efa279e201cd383fbbbf11edc148c2ea0ecec33",
+    "mesh.mdpa": "a086af8d9a080be90f4709f5de3e0633f0038ba6aac5c35661873b2c0088b651",
+    "model.step": "754355873bc2eb936a741052d8b784f29e07ed02ae76ce9a5deb63614e34bb3c",
+    "model.step.parts.json": "c75b89a73e0d79d6569646446d017b582bf5ce61d8622b4de452c7faf1bfff99"
+  }
+}

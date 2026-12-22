@@ -1,0 +1,35 @@
+{
+  "case": "solitary_wave",
+  "title": "Solitary wave",
+  "family": "Shallow water",
+  "kratos": "10.4.3",
+  "steps": 53,
+  "frames": 1,
+  "scope": "First second only (60 s configured)",
+  "observations": {
+    "FREE_SURFACE_ELEVATION": [
+      0.0,
+      0.099469371
+    ],
+    "VELOCITY": [
+      -0.00035180035,
+      0.29484814
+    ],
+    "TOPOGRAPHY": [
+      -1.0,
+      -1.0
+    ]
+  },
+  "files": {
+    ".kratos/problemtypes/example.js": "71b3df021aaf1df50e9a2e7bfcd8828d9f090443526eaaec9cf72ebd74bbcb52",
+    "MainKratos.py": "f1879af3a41a535442cc79e2f14f7845f3a7632f1247e7faa9ae5ae82e79d1cb",
+    "ProjectParameters.json": "01d7d816e969bb59ee4eb754427985500f9978d8497df37ea5ca813a727d5e6f",
+    "README.md": "54eb135b01274d34573d017be7df438fe0119c57fd8a00ffe1350b4a187a7a3f",
+    "TopographyMaterials.json": "e99e9e4a5c556dcd0f5af1e46b98fd7a65fcdff6e7a8f7b39ff66ee411f4d643",
+    "kkss-preparation-v1.json": "5b4e6181023315ce3fe9a9e4b3c195b7b9f7801c555ad2ad524c193d41da944e",
+    "mesh.kratoscase.json": "803cb1d38073025c59ec2b5bfe0e46b98136e8c4f5a14328d6cba51c2252440e",
+    "mesh.mdpa": "14dd40ba54123c2eb9b9993538dcd764034b82ae3f9fb5f0e12d1d820b98fdbe",
+    "model.step": "ca9076b18ae2c4bd54a84daff7c3c1c0ecdf1060c620182c6b4e5393a930c4b9",
+    "model.step.parts.json": "cb5c224de8e655778988e681f2525e0afdf3b2130a7261860ebebccdd57d0712"
+  }
+}

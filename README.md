@@ -4,6 +4,8 @@ Worked examples for [KKSS (Keep Kratos Simple Stupid)](https://github.com/loumal
 
 Start with the [case index](#tutorial-cases) or the [verification table](VERIFICATION.md). Each case directory has a README with its prerequisites, file list, how to open it in KKSS, the standalone command and its recorded checks. The published KKSS documentation has a walkthrough for every case at [loumalouomega.github.io/KKSS](https://loumalouomega.github.io/KKSS/guide/tutorial-geometry-to-results) (the three eigen companions are covered by the cantilever eigenmodes tutorial).
 
+Browse [editable Kratos projects](https://github.com/loumalouomega/KKSS-Examples/tree/master/native) or the [versioned download index](tutorials-v1.json).
+
 ## What is in this repository
 
 - **`examples/<tutorial-case>/`** — the published case payload, `verification.json` and a generated `README.md`. Solver output (VTK etc.) is **not** shipped for tutorial cases: every case starts at its inputs so you can regenerate results yourself.

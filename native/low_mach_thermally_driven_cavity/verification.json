@@ -1,0 +1,36 @@
+{
+  "case": "low_mach_thermally_driven_cavity",
+  "title": "Thermally driven low-Mach cavity",
+  "family": "Fluid dynamics",
+  "kratos": "10.4.3",
+  "steps": 120,
+  "frames": 12,
+  "scope": "Completed saved settings",
+  "observations": {
+    "TEMPERATURE": [
+      240.0,
+      960.0
+    ],
+    "VELOCITY": [
+      -0.41747057,
+      0.53335112
+    ],
+    "PRESSURE": [
+      0.0,
+      1.5504496
+    ]
+  },
+  "files": {
+    ".kratos/problemtypes/example.js": "e352a63176b36a2237c4ea43e6233e79518282e8555c300090740c700c6ab054",
+    "FluidMaterials.json": "922279ad5edcba7fc0525dc2a0cb6a337fc44db487cb765798bb7991ec313f67",
+    "MainKratos.py": "12b0f75008b9055af0ea3211c7a66dd73771e9aefaf77e496cf099730e085ac2",
+    "ProjectParameters.json": "3521671e7b42b27906341dbcab6d5803a20bdc774a4aebe46d1cac80e51130e8",
+    "README.md": "d89c914fbb15dc16bf8a06012474ce473a3755703cacbd409ccbe140cdfb393b",
+    "cavity_analysis.py": "c1be938daeeddfe67689257eb5de4d299edbb450bc0bd7cd30fce6db59a61462",
+    "kkss-preparation-v1.json": "4c7df13b3e3960c82bdea31d51d6fe4d5d73906726ec2334192dcb2ccf8b31ef",
+    "mesh.kratoscase.json": "aaefe7414903f8a3593fb844d7033a73b933c54785d616fbf3251552118a2a8b",
+    "mesh.mdpa": "0aadc3a3f076a0ab4a88ab9c2a0e2e84f778fa933f7f0858784b6d673718a833",
+    "model.step": "2427a75615433f2cfa2069da6ddf452d9249f67ef74523472509fadd9c522e57",
+    "model.step.parts.json": "95338ed801a9ccdcfdc4876bde3e7143beb33725d9c99497a6f84134c2224f79"
+  }
+}

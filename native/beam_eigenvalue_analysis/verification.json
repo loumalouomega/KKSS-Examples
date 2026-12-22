@@ -1,0 +1,28 @@
+{
+  "case": "beam_eigenvalue_analysis",
+  "title": "Cantilever frequencies",
+  "family": "Structural mechanics",
+  "kratos": "10.4.3",
+  "steps": 1,
+  "frames": 20,
+  "scope": "Completed saved settings",
+  "observations": [
+    0.559591,
+    3.5069,
+    9.81941,
+    19.2421,
+    31.8086
+  ],
+  "files": {
+    ".kratos/problemtypes/example.js": "5b6cf17d0d1f82aa8e858a39954683551fab1b5d84c4827191eb9c4259edf4bb",
+    "MainKratos.py": "0dcc8f6c0f0c5ef928ea69ab91df22cf47a4980e15f3efc3fd7e0ddca5ea56fc",
+    "ProjectParameters.json": "35e643b056e1d4c97ebe3d8efbf649622479c3093084ab572d0f6ddffc2a234a",
+    "README.md": "cf49c6d5794418443e66fd2eb9b1db64968981fdff7369a4d83a3f12a0bf23cd",
+    "StructuralMaterials.json": "1ffcd743e02af585d13d45346a97e1935c57705add160bd2add4e16da40c5f6f",
+    "kkss-preparation-v1.json": "912820d42a69540300324b789d192df28a68042047896da592fc98dd953b4186",
+    "mesh.kratoscase.json": "95933cc5328a0d55ca41664b2ac8082b257a605f289fbe5de44d2b6395ef11f2",
+    "mesh.mdpa": "3bbb015d2580c3842c380ae6479993cacf8d6d5dbccc1fa0742cb78f0a019322",
+    "model.step": "4ecb6b05a881c335068b5730ad43c225a609084b641c6f862f5b9507d9826d5a",
+    "model.step.parts.json": "624c2206879f7a313a3ae64688af3643b0006c2235f4913ebbcbc6922edf61f8"
+  }
+}

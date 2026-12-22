@@ -1,0 +1,31 @@
+{
+  "case": "beam_roll_up",
+  "title": "Beam roll-up",
+  "family": "Structural mechanics",
+  "kratos": "10.4.3",
+  "steps": 1500,
+  "frames": 60,
+  "scope": "Completed saved settings",
+  "observations": {
+    "DISPLACEMENT": [
+      -1.0428061,
+      0.11035424
+    ],
+    "ROTATION": [
+      0.0,
+      18.008751
+    ]
+  },
+  "files": {
+    ".kratos/problemtypes/example.js": "569ff606bac1b0135d75af413dd8af6bd19044bed46acd905103d01a2db1aeb6",
+    "MainKratos.py": "0dcc8f6c0f0c5ef928ea69ab91df22cf47a4980e15f3efc3fd7e0ddca5ea56fc",
+    "ProjectParameters.json": "d83de3bf88e29f9cb57882a6e4fc19c9d9ec2a539b05cbd3ce083d47bb579459",
+    "README.md": "2d4216206d68ae192a732062c1911d54b4678ea9156179271a640c19afefe0ae",
+    "StructuralMaterials.json": "b3d470c116ee146faf8835821a7c122c0698c2c679be1b478f4cbb5d2360a67e",
+    "kkss-preparation-v1.json": "06608e974ba2892acce47abe96897e3c46c80672f8867fd68ee3eb97304c4d13",
+    "mesh.kratoscase.json": "1a3bf656c779d9723fb55de9e68a6ebc73e43a1c88d84303c39e57a337543be6",
+    "mesh.mdpa": "ca5582d9ba95fb216402cf18db7910d4386e220ae36f364386c439e2ff28f2cd",
+    "model.step": "a18b02e6b508ef5fe860c0a82e845cb97e66e2551e67315b77f35b2c1c34a654",
+    "model.step.parts.json": "b2fcf0e7a6ad592d4f2594da6e9c3959c0983f3591b9094e354aa7237f7b2b0f"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "case": "body_fitted_cylinder_100Re",
+  "title": "Flow past a cylinder at Re 100",
+  "family": "Fluid dynamics",
+  "kratos": "10.4.3",
+  "steps": 450,
+  "frames": 30,
+  "scope": "Completed saved settings",
+  "observations": {
+    "VELOCITY": [
+      -1.0188937,
+      1.9370804
+    ],
+    "PRESSURE": [
+      -1.0041724,
+      1.5448474
+    ]
+  },
+  "files": {
+    ".kratos/problemtypes/example.js": "97545a4c82cb7d5e1ecd02ad0bea49654340536f72f7ed3ce5862fc808b13517",
+    "FluidMaterials.json": "c687935925d30f16dfcf77e6afc276bf08260c080b5b8448ae402ed40d9af5b2",
+    "MainKratos.py": "e6e2a60ac64b585fc713f095e233d262469ee7b03cb0483ed292cb5faee98af7",
+    "ProjectParameters.json": "3a258c242a1c5b1007a249e6f4e4d5a2ebf2dc7d3aa54077b63f7615fb787220",
+    "README.md": "5eabac5a5eee2e6d7637d239202f3f86e5398ef7158b58a7fcdee3f8040772c8",
+    "kkss-preparation-v1.json": "62c307901e7de6b298b9646d730257d295ce663b944705be63b22c4e5e155b17",
+    "mesh.kratoscase.json": "bdf79a76d7b91dcdf96506c1a018d0236039333c270144489e1e634529af7bd6",
+    "mesh.mdpa": "354e7dfe040287757d7be083ab95ecbf875a89862e8441019a645e5cb227c28a",
+    "model.step": "4a91f258f36002107977412771b5ab4821063f99f3ea426cc44751eedeaca50c",
+    "model.step.parts.json": "2b02357db2f126d0a2490f9c68498ac1777a12c3788e17b25b187e0dbdbcc930"
+  }
+}

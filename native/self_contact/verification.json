@@ -1,0 +1,35 @@
+{
+  "case": "self_contact",
+  "title": "Compression of an S-shaped strip",
+  "family": "Contact mechanics",
+  "kratos": "10.4.3",
+  "steps": 1,
+  "frames": 1,
+  "scope": "One static increment, contact activation unverified",
+  "observations": {
+    "DISPLACEMENT": [
+      -0.054005779,
+      0.00196057
+    ],
+    "REACTION": [
+      -23210.32,
+      26149.773
+    ],
+    "WEIGHTED_GAP": [
+      0.0,
+      0.0
+    ]
+  },
+  "files": {
+    ".kratos/problemtypes/example.js": "166c9327a326f47a16b25118898aab22e19b6d31d3ab693faebd599354c45b05",
+    "MainKratos.py": "c82ec8096cc6f4aaca5f2395cd8dbcd320652818f49079e96a280f84d36ba6ae",
+    "ProjectParameters.json": "954a4a055773a2879cc7515f3bcb1c282c2ccaec7443d3a0c0dcf51f6185c921",
+    "README.md": "2fb66f8dfd51b314a0941f3bfe35a5607dc59172c79434a3b37bbd789eb26511",
+    "StructuralMaterials.json": "9820deeaac447fecd02ac642b07a3e99b9c042ff407527506d63aca54189bc31",
+    "kkss-preparation-v1.json": "607ba2687444d9ab1ace06e06b12b4907a7abf0a3f8281c4f3e3f08a2bfa4ee8",
+    "mesh.kratoscase.json": "617d67326c714dbe3b26fd429848ef00c1d88b330ee523c0e621364af5a6e26c",
+    "mesh.mdpa": "1a33fd1c0461423496278806cbcc64548b44c1a4d08d3642a7cdcf7fd5335e01",
+    "model.step": "fe518a76d65dc2e72afdfa12e7c6f09d5e7c44d4dbe4bae0e6c5764475f1f809",
+    "model.step.parts.json": "14afb411c0b0e4bfa210ab60342c06bddf1864fcf4e9956607ac597ff615a3dd"
+  }
+}

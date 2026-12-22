@@ -1,0 +1,31 @@
+{
+  "case": "consolidation_2D",
+  "title": "Soil consolidation",
+  "family": "Poromechanics",
+  "kratos": "10.4.3",
+  "steps": 605,
+  "frames": 121,
+  "scope": "Completed saved settings",
+  "observations": {
+    "DISPLACEMENT": [
+      -0.0055494658,
+      0.0
+    ],
+    "LIQUID_PRESSURE": [
+      0.0,
+      3981.4993
+    ]
+  },
+  "files": {
+    ".kratos/problemtypes/example.js": "7251c1eb815d9aaa35a39263138f8e1a3012c28cfa63f73037abf477ef5c564e",
+    "MainKratos.py": "7da7c8edfc24e858067338945ee316e706818a587264ee74250babf40c95858b",
+    "PoroMaterials.json": "069fdfa02a654de10fbc2f2f33b1c2c566bfb9ff26f58be8ed27e6157b64adc3",
+    "ProjectParameters.json": "a068a4ffeb7024570a11a577dfc007adf0f4bd8e9951046a93b426231ca9ab54",
+    "README.md": "05c4371cffddc77e71a7432c58c0eb0c729f45f6dcb44dc4e17f6b4754cba3d6",
+    "kkss-preparation-v1.json": "13dc0f6451bdced31112af31eda2f719a9db5a9880978d8a3e3f94b72cc6fdea",
+    "mesh.kratoscase.json": "e1b05baeb42190f26d9f835e724cc1497b7efa5eb5a271d94663dccf689425b2",
+    "mesh.mdpa": "8398d4ba095a158b81f926e28f4ef04fbfcdc72a4b2819fa4e079705e7ad86fb",
+    "model.step": "709ef4cf661f479ca47f2739d26b078b84f84f4cf2bde6436cd489c9ffcc2d1e",
+    "model.step.parts.json": "dac86929e07a1fdf2483f006541b0035e06f3666e71b2a73a7f7897b36b12581"
+  }
+}

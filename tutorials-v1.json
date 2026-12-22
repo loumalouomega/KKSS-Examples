@@ -1,0 +1,3071 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "folder": "examples",
+      "id": "structural",
+      "title": "Structural cantilever",
+      "family": "Structural mechanics",
+      "bytes": 520739,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": "LICENSE",
+          "sha256": "28dc85b7942fabff1cc9b4512947874c6eac0fa9f798578a02c0f564d8882971",
+          "bytes": 35335
+        },
+        {
+          "name": "MainKratos.py",
+          "sha256": "76b26276a114107e15e6f9891ec92e65826eb4f55e795f28dcca38e9018e8a1f",
+          "bytes": 8252
+        },
+        {
+          "name": "ProjectParameters.json",
+          "sha256": "d13941045492b198dd63c218f9ee4f783701b5c5ed67b78b6b19f1096f8a457e",
+          "bytes": 3818
+        },
+        {
+          "name": "StructuralMaterials.json",
+          "sha256": "cbc3beb1b9f1beafd4159c741c060a88a94f8e2eedb8f693c982c6f37968804f",
+          "bytes": 490
+        },
+        {
+          "name": "cantilever.stp",
+          "sha256": "b28fd918992b03d8cb905e178633d082e6e97738bcc8ceb32c7f910d61ab6ce8",
+          "bytes": 10339
+        },
+        {
+          "name": "cantilever.stp.edits.json",
+          "sha256": "dab716d90755aef8c86f834d144d9fe1c079cf655d4bd992784990605b3997e5",
+          "bytes": 262
+        },
+        {
+          "name": "cantilever.stp.mesh.json",
+          "sha256": "ce678702ef2f59c8515351733720a25f45d91bc1fd1f797068435a9a876254e6",
+          "bytes": 454
+        },
+        {
+          "name": "cantilever.stp.parts.json",
+          "sha256": "5d704079ec6aefd8c66c023fc75b996cfc0f549dba7ff8132e52150cf1dd3250",
+          "bytes": 569
+        },
+        {
+          "name": "kkss-convergence-v2.jsonl",
+          "sha256": "08d29108c999b29652c5e2cda40e94db2d7f5fce6b9617a8af77c5b954cbb8fe",
+          "bytes": 6650
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "sha256": "e347c71c4ad458a0af1db1ffdd693eb0e6c2531e54485ab673f4cc060c281c3a",
+          "bytes": 1679
+        },
+        {
+          "name": "mesh.mdpa",
+          "sha256": "0c5622909c240fe94afa6e9f1894fb91afcf9b448d36299a9217c5afc9111da2",
+          "bytes": 224542
+        },
+        {
+          "name": "mesh_case.mdpa",
+          "sha256": "7593791a2a701ee3b1975c03ab0c40aae9095ae5425feede73d28b40ad2ffa8c",
+          "bytes": 216036
+        },
+        {
+          "name": "recipe.json",
+          "sha256": "32fea1ed9140e5570eeea40468c95432fb0058fe6f004ef8da4bbd952e34eb8c",
+          "bytes": 3874
+        },
+        {
+          "name": "verification.json",
+          "sha256": "f3f8680c88bca258aa4189efdb57e3f2a0caab895ab0151f9803fc7f12653b8f",
+          "bytes": 1951
+        },
+        {
+          "name": "README.md",
+          "sha256": "f1a1b9711e3a30c20c0e0a3f9ec609884d4110240899b4dd392d7589d35ec2d8",
+          "bytes": 6488
+        }
+      ]
+    },
+    {
+      "folder": "examples",
+      "id": "fluid",
+      "title": "Laminar flow around an obstacle",
+      "family": "Fluid dynamics",
+      "bytes": 313010,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": "FluidMaterials.json",
+          "sha256": "2a4f02e68b9a222a141f3921a416ddc1216de1e4b4562ca67ddf6c3e2fb1a733",
+          "bytes": 443
+        },
+        {
+          "name": "LICENSE",
+          "sha256": "28dc85b7942fabff1cc9b4512947874c6eac0fa9f798578a02c0f564d8882971",
+          "bytes": 35335
+        },
+        {
+          "name": "MainKratos.py",
+          "sha256": "2ff55296700e0d0a3de1fa6b0bfd67c3bb15ae7e61877c85820e2ce732ea797c",
+          "bytes": 8508
+        },
+        {
+          "name": "ProjectParameters.json",
+          "sha256": "708ef15caea5257fe50f9819de74eb7e04994f1dea29f2a344c46c5054f2fe70",
+          "bytes": 4617
+        },
+        {
+          "name": "kkss-convergence-v2.jsonl",
+          "sha256": "57402f308ac27b23cb54fd916b4af9bb7aa0594a2bd939d27bb2af708218a4e7",
+          "bytes": 43450
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "sha256": "f9c8b80d9c8b5cb26048651ae7bec83e7ebc96396207ba884b4ad3eeda2eee22",
+          "bytes": 1893
+        },
+        {
+          "name": "mesh.mdpa",
+          "sha256": "1f72f8fda3919a8d6e426345757baccd3681b865803d9d0fa2f69d8f5cde3e49",
+          "bytes": 105736
+        },
+        {
+          "name": "mesh_case.mdpa",
+          "sha256": "4c8c765593a963e32b457a461d79b2d6b9f1c11befb18bf44de44cc2f34e801c",
+          "bytes": 87474
+        },
+        {
+          "name": "obstacle-channel.brep",
+          "sha256": "d94d6764f1a229976a427da3d54079d14917079076fe7de18881302f3f5820d7",
+          "bytes": 192
+        },
+        {
+          "name": "obstacle-channel.brep.edits.json",
+          "sha256": "fb823654f8556572b5613b6e7556a46cf87609821bd8e1db5d742726262eae95",
+          "bytes": 4055
+        },
+        {
+          "name": "obstacle-channel.brep.mesh.json",
+          "sha256": "cb90c43d47a19b9ed4dcd6d25381f3748985a779d9c5a60728230250c6e9dd1d",
+          "bytes": 459
+        },
+        {
+          "name": "obstacle-channel.brep.parts.json",
+          "sha256": "eddcd399aac0507fc311b17ec3371f25726afb27e2b75cf35ebc5674e51586f2",
+          "bytes": 1643
+        },
+        {
+          "name": "obstacle-channel.svg",
+          "sha256": "bae623776f22d89533719ed1eb314f634d5c1d45cc3ee5e8ee66d4b4ad22dee0",
+          "bytes": 190
+        },
+        {
+          "name": "recipe.json",
+          "sha256": "d63ab64c43a78bc7be654a558344f6aae63a8d1971144cae5f93fc7525cbe305",
+          "bytes": 9136
+        },
+        {
+          "name": "verification.json",
+          "sha256": "bc579ecf30ef7a60280992cf2275327edf19c3a5929fcdaadd19fa22a58cd15a",
+          "bytes": 2692
+        },
+        {
+          "name": "README.md",
+          "sha256": "9d3d6b6f5f72d0d0cf67f12d236c4135302255face750f321fdbe4abae609d64",
+          "bytes": 7187
+        }
+      ]
+    },
+    {
+      "folder": "examples",
+      "id": "thermal",
+      "title": "Stationary heat conduction",
+      "family": "Heat transfer and convection",
+      "bytes": 111203,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": "ConvectionDiffusionMaterials.json",
+          "sha256": "938d22b6599e7fc215743ae09f015bcb636e21fd0ce4be43dd0986fa458749e2",
+          "bytes": 383
+        },
+        {
+          "name": "LICENSE",
+          "sha256": "28dc85b7942fabff1cc9b4512947874c6eac0fa9f798578a02c0f564d8882971",
+          "bytes": 35335
+        },
+        {
+          "name": "MainKratos.py",
+          "sha256": "e9a2c95a61ec5e82463a556bcc175b8e6808f5bb2946d850046020bf63483369",
+          "bytes": 1655
+        },
+        {
+          "name": "ProjectParameters.json",
+          "sha256": "99944489af12c93f625f8000f4983df6892be6301629ba62ba745ffea93d082c",
+          "bytes": 3591
+        },
+        {
+          "name": "body.stp",
+          "sha256": "b28fd918992b03d8cb905e178633d082e6e97738bcc8ceb32c7f910d61ab6ce8",
+          "bytes": 10339
+        },
+        {
+          "name": "body.stp.mesh.json",
+          "sha256": "7c5c591263627dd78ec6fa20ae19eb08c7799b2562e1fcfce38bd7502c4d249c",
+          "bytes": 420
+        },
+        {
+          "name": "body.stp.parts.json",
+          "sha256": "5b4e79dabdc0c56bdfeaadcb6f28b2c4de0a67cabb2c06c57708aa09666f3262",
+          "bytes": 560
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "sha256": "06647a14290b6d13feb5dd2aad60945d77aa408c8f71a4bc3b03dd7dcd2c5251",
+          "bytes": 885
+        },
+        {
+          "name": "mesh.mdpa",
+          "sha256": "dcdbbed23801e2b807ce26a242c4563ea52f6256d9c17d4fd45bc31ac9644bd2",
+          "bytes": 49776
+        },
+        {
+          "name": "recipe.json",
+          "sha256": "ee23635b737d5187993a125dd213449ade28059ee4afc40808fc4dc9af95ed1d",
+          "bytes": 1204
+        },
+        {
+          "name": "verification.json",
+          "sha256": "6fb224a94c3d7dc49131632672615a88a84e3470e2a43ef3f59e0ea92d4e6abe",
+          "bytes": 1425
+        },
+        {
+          "name": "README.md",
+          "sha256": "8bf932dcda19a15bea198670016bb2fb68149c250097efe007fd73cf1281fd5c",
+          "bytes": 5630
+        }
+      ]
+    },
+    {
+      "folder": "examples",
+      "id": "thermal-convective",
+      "title": "Heat conduction with a convective end",
+      "family": "Heat transfer and convection",
+      "bytes": 304474,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": "ConvectionDiffusionMaterials.json",
+          "sha256": "938d22b6599e7fc215743ae09f015bcb636e21fd0ce4be43dd0986fa458749e2",
+          "bytes": 383
+        },
+        {
+          "name": "LICENSE",
+          "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+          "bytes": 34523
+        },
+        {
+          "name": "MainKratos.py",
+          "sha256": "7dbc25170fcc082a9f0c5de521d88d9f493a61d7ba8db5766036ca10d3fc539c",
+          "bytes": 15792
+        },
+        {
+          "name": "ProjectParameters.json",
+          "sha256": "bd8f6c8a686ab87404d31bccf066dc2fa480e398385bb992a8414f3041be7bc7",
+          "bytes": 3689
+        },
+        {
+          "name": "convective-bar.stp",
+          "sha256": "b28fd918992b03d8cb905e178633d082e6e97738bcc8ceb32c7f910d61ab6ce8",
+          "bytes": 10339
+        },
+        {
+          "name": "convective-bar.stp.edits.json",
+          "sha256": "e98a4da0b35b465d80dfba4469c51b1a6239f03a6c3cf14b78017bb45bc47fb5",
+          "bytes": 266
+        },
+        {
+          "name": "convective-bar.stp.mesh.json",
+          "sha256": "49940aea83f7d05dfea8f48a2542829424634c364aa19d704a2a7815789836e5",
+          "bytes": 884
+        },
+        {
+          "name": "convective-bar.stp.parts.json",
+          "sha256": "49691653f16f60a2bd264d71809eabee70609b7c02f76552eb845b2f767e940d",
+          "bytes": 738
+        },
+        {
+          "name": "kkss-convergence-v2.jsonl",
+          "sha256": "b1b09655c234372132ba60d56e0ca823ec51ceaef987c2a65ed777a98e312d52",
+          "bytes": 831
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "sha256": "fbf908e0d87dde90a4a0b169dc06ae6037445cd794c86f5fc309619511cb04b1",
+          "bytes": 1464
+        },
+        {
+          "name": "mesh.mdpa",
+          "sha256": "235f986e7a82c9c7be8b66c399f2367df521b463aa286c7fc1fbb49743270a6b",
+          "bytes": 222251
+        },
+        {
+          "name": "recipe.json",
+          "sha256": "c94e552b2b3d483c42565fe73dc77921e7184fc20e014e10a0b22f1ee343a151",
+          "bytes": 5165
+        },
+        {
+          "name": "verification.json",
+          "sha256": "251c0cea0e4e8f63edb89a88fcac360eee0eea01f676069cd165ee6a76e1462d",
+          "bytes": 2376
+        },
+        {
+          "name": "README.md",
+          "sha256": "943c26224a6ee2c03788c05ac987fbc97e5683434fdfe33a34c55dcb45744b87",
+          "bytes": 5773
+        }
+      ]
+    },
+    {
+      "folder": "examples",
+      "id": "thermal-generation",
+      "title": "Uniform heat generation between fixed ends",
+      "family": "Heat transfer and convection",
+      "bytes": 304843,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": "ConvectionDiffusionMaterials.json",
+          "sha256": "938d22b6599e7fc215743ae09f015bcb636e21fd0ce4be43dd0986fa458749e2",
+          "bytes": 383
+        },
+        {
+          "name": "LICENSE",
+          "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+          "bytes": 34523
+        },
+        {
+          "name": "MainKratos.py",
+          "sha256": "7dbc25170fcc082a9f0c5de521d88d9f493a61d7ba8db5766036ca10d3fc539c",
+          "bytes": 15792
+        },
+        {
+          "name": "ProjectParameters.json",
+          "sha256": "6b532ade63c92b6441bc3f33538f8b860da83c87a47d927db871ee2f695a4e16",
+          "bytes": 4261
+        },
+        {
+          "name": "generation-bar.stp",
+          "sha256": "b28fd918992b03d8cb905e178633d082e6e97738bcc8ceb32c7f910d61ab6ce8",
+          "bytes": 10339
+        },
+        {
+          "name": "generation-bar.stp.edits.json",
+          "sha256": "b7bbd276db47ba370b3e53c609257b13fb37baba4931dc85e46cb8607cc4c646",
+          "bytes": 266
+        },
+        {
+          "name": "generation-bar.stp.mesh.json",
+          "sha256": "19cefb77013bf70192fd419068f59aeb52c14d1e6f13fb2bc09e6e5b4f734838",
+          "bytes": 884
+        },
+        {
+          "name": "generation-bar.stp.parts.json",
+          "sha256": "095ee2acb8f718616e33a2b8cd6af4b55cc917c59a1fe8beb76b329ad9accbe9",
+          "bytes": 732
+        },
+        {
+          "name": "kkss-convergence-v2.jsonl",
+          "sha256": "b1b09655c234372132ba60d56e0ca823ec51ceaef987c2a65ed777a98e312d52",
+          "bytes": 831
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "sha256": "b91e0bcc37244537d5edba5532637ff9087aff009ea67889916726b5459238f3",
+          "bytes": 1469
+        },
+        {
+          "name": "mesh.mdpa",
+          "sha256": "fb66ee1d0d6f4b4b871240f95bc996e84f0e0598b87ca6ca2769d01f6d88692e",
+          "bytes": 222245
+        },
+        {
+          "name": "recipe.json",
+          "sha256": "06c34e66cbf245e5284ee7e56ec8bbf56dd1f9431d14e7d2a69ddffddd845b7f",
+          "bytes": 5190
+        },
+        {
+          "name": "verification.json",
+          "sha256": "44093ff5fc8f207c6e454643232cdad4434e8e52574e89417f5ee3240da47c87",
+          "bytes": 2246
+        },
+        {
+          "name": "README.md",
+          "sha256": "84a37a9f6c0fbb202b957c96ea09252ec3aa91ee25936b21673aa39602e9cb07",
+          "bytes": 5682
+        }
+      ]
+    },
+    {
+      "folder": "examples",
+      "id": "buoyancy-cavity",
+      "title": "Natural convection in a cavity",
+      "family": "Heat transfer and convection",
+      "bytes": 511035,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": "BuoyancyMaterials.json",
+          "sha256": "652398902a5a399a6311070b37961fdf41ecc6024f12de2916dcfd79ee8ce3e5",
+          "bytes": 537
+        },
+        {
+          "name": "FluidMaterials.json",
+          "sha256": "33daba5cfaebfa0cf56daabd6eaa2de8d54baf0adb5464769a514266a57a8395",
+          "bytes": 537
+        },
+        {
+          "name": "LICENSE",
+          "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+          "bytes": 34523
+        },
+        {
+          "name": "MainKratos.py",
+          "sha256": "3db46190d2c6b5e37ab0114dfe5ff4b8f4eb128b3f40a129f162ae141e659a64",
+          "bytes": 11099
+        },
+        {
+          "name": "ProjectParameters.json",
+          "sha256": "d107c071e9ded4b33468874f00a812c89aa5ec8a386770406206ee1e173f3a88",
+          "bytes": 7917
+        },
+        {
+          "name": "cavity.brep",
+          "sha256": "d94d6764f1a229976a427da3d54079d14917079076fe7de18881302f3f5820d7",
+          "bytes": 192
+        },
+        {
+          "name": "cavity.brep.edits.json",
+          "sha256": "1911980f0ff86d498d2204914ef1f0ab8253555e3fa0403d84fc41ac23b1783a",
+          "bytes": 322
+        },
+        {
+          "name": "cavity.brep.mesh.json",
+          "sha256": "cc25f8d355fe3674623e3d59a7933757545ee4336be312c90e4172d8a999a02c",
+          "bytes": 875
+        },
+        {
+          "name": "cavity.brep.parts.json",
+          "sha256": "8d0f5d26c4ecc70916506a64feee7278aa8cac2c5a5bf1c952af03201d0c3c5f",
+          "bytes": 1431
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "sha256": "1cf066f5533d75388783373e5f96602073603646c809f3d5482bf0fb83f6a425",
+          "bytes": 3190
+        },
+        {
+          "name": "mesh.mdpa",
+          "sha256": "2569edf7e13a911e60052e91e7201c3c7a35309c568ddf233d29959510f57f2d",
+          "bytes": 233355
+        },
+        {
+          "name": "mesh_case.mdpa",
+          "sha256": "2ae18bfcc60bc9922cb94e1870247f48bb1de5d814c9acec4c5bea14b9128b02",
+          "bytes": 199211
+        },
+        {
+          "name": "recipe.json",
+          "sha256": "f84ac7a113966259805704b7510f84659fdb7722785f0cf975ed95eea7a88871",
+          "bytes": 8404
+        },
+        {
+          "name": "verification.json",
+          "sha256": "db16f2dc46326afd1fc1a1426ac5fde4cbdc370c046670b1c24f27de38cf0c54",
+          "bytes": 3435
+        },
+        {
+          "name": "README.md",
+          "sha256": "263e8f187750837e0d2eba71083e7e13dd8d23225233d5fabaeb5d060aa29379",
+          "bytes": 6007
+        }
+      ]
+    },
+    {
+      "folder": "examples",
+      "id": "conjugate-channel",
+      "title": "Heated channel (conjugate heat transfer)",
+      "family": "Heat transfer and convection",
+      "bytes": 1501259,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": "BuoyancyMaterials.json",
+          "sha256": "928dd75d5017e6d4fa6d006ea017053e6dbd530b0e706f0b2a23e59489157e1a",
+          "bytes": 533
+        },
+        {
+          "name": "FluidMaterials.json",
+          "sha256": "ee19341c25c2ecffe457c8a6e072296f0a77c8061b844b7de17b971cb7091e27",
+          "bytes": 532
+        },
+        {
+          "name": "LICENSE",
+          "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+          "bytes": 34523
+        },
+        {
+          "name": "MainKratos.py",
+          "sha256": "3db46190d2c6b5e37ab0114dfe5ff4b8f4eb128b3f40a129f162ae141e659a64",
+          "bytes": 11099
+        },
+        {
+          "name": "ProjectParameters.json",
+          "sha256": "5bc881b1be2b4e12facedc9df60fce3d67044e871fc7a50c65adace6457946ce",
+          "bytes": 13543
+        },
+        {
+          "name": "SolidMaterials.json",
+          "sha256": "a74ec949914fabc742d294af420aa9be1640aab0590de4f9861262de69ec04d5",
+          "bytes": 383
+        },
+        {
+          "name": "channel.brep",
+          "sha256": "d94d6764f1a229976a427da3d54079d14917079076fe7de18881302f3f5820d7",
+          "bytes": 192
+        },
+        {
+          "name": "channel.brep.edits.json",
+          "sha256": "dfecec7e92f286685dc9c4ad19a950470aac99032d8299feb9f1a14cc7ab7c3c",
+          "bytes": 386
+        },
+        {
+          "name": "channel.brep.mesh.json",
+          "sha256": "e7e846f9e0720d58281dfe1d401512dd4115f40484fbb5bbaf07324b0525d4a7",
+          "bytes": 876
+        },
+        {
+          "name": "channel.brep.parts.json",
+          "sha256": "d82b56bbedd64115068f0de1c5ace929f6b0cbed964fb74dbec4b033f8ba5cf7",
+          "bytes": 1657
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "sha256": "49e52e770568e316b4054192c489e172ad97ed08e68e5efa7b955e3eb8dabdd7",
+          "bytes": 4430
+        },
+        {
+          "name": "mesh.mdpa",
+          "sha256": "4195b15eb2c7592011a373ea6c695d06c55285be12f817d845150a44648579da",
+          "bytes": 830041
+        },
+        {
+          "name": "mesh_Fluid.mdpa",
+          "sha256": "6d1f8b4d8e0ddc67d5fb1d382d584e7b2d9504d89847c16fa882e9c9cc944e7e",
+          "bytes": 580338
+        },
+        {
+          "name": "recipe.json",
+          "sha256": "ee8ff76d2b92278ed87680fa6a7eb50f0c20a724582af9ef3338fe840a648ddc",
+          "bytes": 11547
+        },
+        {
+          "name": "verification.json",
+          "sha256": "12e41780b41a8a865bd35003e9a3ab27e7dda0d35695acd73b809780602320ee",
+          "bytes": 4877
+        },
+        {
+          "name": "README.md",
+          "sha256": "7cfdbd3f8a40d00c19ee012304bbc0f95645ec2ca9cedbc7b3d461a5169d7ab8",
+          "bytes": 6302
+        }
+      ]
+    },
+    {
+      "folder": "examples",
+      "id": "plate-hole",
+      "title": "Plate with a hole (stress concentration)",
+      "family": "Structural mechanics",
+      "bytes": 464235,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": "LICENSE",
+          "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+          "bytes": 34523
+        },
+        {
+          "name": "MainKratos.py",
+          "sha256": "7b579e0ae8edf61fada94c52e43e7d07e6f44060d6101bd348d9a4d0d26d728f",
+          "bytes": 15577
+        },
+        {
+          "name": "ProjectParameters.json",
+          "sha256": "680546769b4369d153097d4b636ce2c98e90fb75f0d614f71e5c3ce4ae31251d",
+          "bytes": 4331
+        },
+        {
+          "name": "StructuralMaterials.json",
+          "sha256": "7448f2822adef3907c6d58fa7948126b8219a8edd3d34169787e375e697c6143",
+          "bytes": 540
+        },
+        {
+          "name": "kkss-convergence-v2.jsonl",
+          "sha256": "73373a61b7b82f0ceec7acff5abca0207568830cc0e9dea4278a5bfe7fc72e2b",
+          "bytes": 922
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "sha256": "66e4c512bb832a37dd543a0294da5f824dda98104171eb7d1cc634d3ee3eabb9",
+          "bytes": 2367
+        },
+        {
+          "name": "mesh.mdpa",
+          "sha256": "cf226d2a9224328e5a16dce8a867338cdf591552e48b80f145c2dbad4a38a17a",
+          "bytes": 206036
+        },
+        {
+          "name": "mesh_case.mdpa",
+          "sha256": "59d450020ca288dc2ed355ec1fe63ed09ba3a553d99d3a7fa2adf548424d3bae",
+          "bytes": 175769
+        },
+        {
+          "name": "plate-hole.brep",
+          "sha256": "d94d6764f1a229976a427da3d54079d14917079076fe7de18881302f3f5820d7",
+          "bytes": 192
+        },
+        {
+          "name": "plate-hole.brep.edits.json",
+          "sha256": "c2c8d815e96b9917a0dc14999ebc61c54dfdd58e1dc0e3c9594edcc3ee02a8b0",
+          "bytes": 2263
+        },
+        {
+          "name": "plate-hole.brep.mesh.json",
+          "sha256": "b97385375d9a5f1df7ed286d48d43fc2803c57a3395f0aae78ee10e283639759",
+          "bytes": 879
+        },
+        {
+          "name": "plate-hole.brep.parts.json",
+          "sha256": "29ba3523bf35ee19b59b0857f3908a3044db1f97c3749ed1fb969ab070a5db96",
+          "bytes": 1470
+        },
+        {
+          "name": "recipe.json",
+          "sha256": "34cdc11b0002904def9ae30a3568d238589e8d51764e704b4462c2faf214964a",
+          "bytes": 9539
+        },
+        {
+          "name": "verification.json",
+          "sha256": "f3af01022d134c4c555be65d64d20d6885a85324919de1ae41e7c6157d4cf0d1",
+          "bytes": 3698
+        },
+        {
+          "name": "README.md",
+          "sha256": "e849b5654e8c815b49b9fe14e0e69236c8231723ec845c83cc49ad1a580596fb",
+          "bytes": 6129
+        }
+      ]
+    },
+    {
+      "folder": "examples",
+      "id": "adaptive-l",
+      "title": "Adaptive refinement on an L-bracket",
+      "family": "Structural mechanics",
+      "bytes": 4847110,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": "LICENSE",
+          "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+          "bytes": 34523
+        },
+        {
+          "name": "MainKratos.py",
+          "sha256": "7b579e0ae8edf61fada94c52e43e7d07e6f44060d6101bd348d9a4d0d26d728f",
+          "bytes": 15577
+        },
+        {
+          "name": "ProjectParameters.json",
+          "sha256": "f1bb925a107ed882c9db9a5052d1acf814eac279c17ff7f2c7f9db2eb80d475b",
+          "bytes": 3714
+        },
+        {
+          "name": "StructuralMaterials.json",
+          "sha256": "cbc3beb1b9f1beafd4159c741c060a88a94f8e2eedb8f693c982c6f37968804f",
+          "bytes": 490
+        },
+        {
+          "name": "bracket.brep",
+          "sha256": "d94d6764f1a229976a427da3d54079d14917079076fe7de18881302f3f5820d7",
+          "bytes": 192
+        },
+        {
+          "name": "bracket.brep.edits.json",
+          "sha256": "6805ef9744674d6483fa1a6ba8b3119114338cba20de88b279c2938972ad5a3c",
+          "bytes": 510
+        },
+        {
+          "name": "bracket.brep.mesh.json",
+          "sha256": "62c7075b99d3abbba290722b14310645f89cd360472c9af31be4cafde5f7553d",
+          "bytes": 876
+        },
+        {
+          "name": "bracket.brep.parts.json",
+          "sha256": "4535d228236f4ce26de14998d8e7bd91401ae6a7aae99dca9246df5f2d87f45b",
+          "bytes": 724
+        },
+        {
+          "name": "kkss-convergence-v2.jsonl",
+          "sha256": "73373a61b7b82f0ceec7acff5abca0207568830cc0e9dea4278a5bfe7fc72e2b",
+          "bytes": 922
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "sha256": "eca72272cd58b5912901036134cea8d63479bfe8bc1cace90bfd32300f703042",
+          "bytes": 2136
+        },
+        {
+          "name": "mesh.mdpa",
+          "sha256": "179865218007380c36b8c84c8cf1472544430c355d4ca10daf02a9141d8c584b",
+          "bytes": 93512
+        },
+        {
+          "name": "mesh_adapted1.mdpa",
+          "sha256": "4d40df57376bb8faa21ec983d5a86eb7ab981c7e791e5c8acc718bc2a58ddd1f",
+          "bytes": 698000
+        },
+        {
+          "name": "mesh_adapted1_case.mdpa",
+          "sha256": "162a66726054c8458216708e3252cfece13d4a26dfc98553b7600abe61b2b27a",
+          "bytes": 697621
+        },
+        {
+          "name": "mesh_adapted2.mdpa",
+          "sha256": "ca59093308b76a8976ead37cb5740563a5788c883e2bc64195aa197feca562c2",
+          "bytes": 1598266
+        },
+        {
+          "name": "mesh_adapted2_case.mdpa",
+          "sha256": "7fdd2370faf5ace961bfc720c6f61e1acb2f997f96c422d5c03e6ab3af6b121f",
+          "bytes": 1597887
+        },
+        {
+          "name": "mesh_case.mdpa",
+          "sha256": "f0fb98c53065aecbcf7436e132f9f64771235aa590f7bdb4e79853ad4d725304",
+          "bytes": 88529
+        },
+        {
+          "name": "recipe.json",
+          "sha256": "57a86e13d75d1ed94c665644a1ccc3778775777aa8f6e97fef524051e6e25cbd",
+          "bytes": 3286
+        },
+        {
+          "name": "verification.json",
+          "sha256": "8c696af12f0c02f84400920e1286b52550ad5b7f9d00c634cc188935add9c047",
+          "bytes": 3760
+        },
+        {
+          "name": "README.md",
+          "sha256": "cd740ce0442c259aaaa9a4743305edf31344a7770be5c4b23190978c4e19e9a4",
+          "bytes": 6585
+        }
+      ]
+    },
+    {
+      "folder": "examples",
+      "id": "shake-table",
+      "title": "Shake-table sweep of a cantilever",
+      "family": "Structural mechanics",
+      "bytes": 634824,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": "LICENSE",
+          "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+          "bytes": 34523
+        },
+        {
+          "name": "MainKratos.py",
+          "sha256": "1b5047d3b43ff93e7af64e739c6c602ba7a5ff3f034324d50b723d1773b6d3cd",
+          "bytes": 10218
+        },
+        {
+          "name": "ProjectParameters.json",
+          "sha256": "50edcb1da57aa47cba029835a29add1718ed0cffba0567f4f608319c44f2db0d",
+          "bytes": 8687
+        },
+        {
+          "name": "StructuralMaterials.json",
+          "sha256": "c494aa3e00b41d09e96631b8a312131638f8616b692e7d651d2d741e449adedf",
+          "bytes": 578
+        },
+        {
+          "name": "cantilever-shake.stp",
+          "sha256": "b28fd918992b03d8cb905e178633d082e6e97738bcc8ceb32c7f910d61ab6ce8",
+          "bytes": 10339
+        },
+        {
+          "name": "cantilever-shake.stp.edits.json",
+          "sha256": "456c0a885680cdf2a40da0317bc4210b7c0b149c976ef2ad6189e8d0c3919ecf",
+          "bytes": 268
+        },
+        {
+          "name": "cantilever-shake.stp.mesh.json",
+          "sha256": "aa2aedd7df254ab62f6011696bc83dd10ae05f355857520bd578feb805322ec6",
+          "bytes": 886
+        },
+        {
+          "name": "cantilever-shake.stp.parts.json",
+          "sha256": "517a55f49e24a8b9202ab15a5d47a8d955d808149252c817ba552c59d1abcaa1",
+          "bytes": 513
+        },
+        {
+          "name": "kkss-convergence-v2.jsonl",
+          "sha256": "9350813cf57aea50eeccb115ff157ed95fe35856aa85fae60b58491945f4acc7",
+          "bytes": 33774
+        },
+        {
+          "name": "kkss_multistage_stages.py",
+          "sha256": "c051ad71b24034d00a28d82a766e4bcf193eea95650c3d4e91470c235150ce53",
+          "bytes": 6668
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "sha256": "0bb1c05da8eba553e4df92f477714282c5d59e07a908d979ec2ceb59f9797d60",
+          "bytes": 2227
+        },
+        {
+          "name": "mesh.mdpa",
+          "sha256": "1eb3ccb1d428a05eeef03dc157070fe51e925a2b8e079eaec846697987ed4bd7",
+          "bytes": 220734
+        },
+        {
+          "name": "mesh_case.mdpa",
+          "sha256": "deb8bb4751776a0bc0bb22c306591be93822a38a8f824fa21e08de98231a2afc",
+          "bytes": 288952
+        },
+        {
+          "name": "recipe.json",
+          "sha256": "3a4d78031dc63a6147763ee4df613d01e130363afa5e452d11fe770a69b52b35",
+          "bytes": 6885
+        },
+        {
+          "name": "verification.json",
+          "sha256": "666cbfdbd78fa6dfec4176a1d5a85a6661b9b06e709fe49d6f27f2e17aebfdb1",
+          "bytes": 3491
+        },
+        {
+          "name": "README.md",
+          "sha256": "922f518f5fa5bf9d92e4fdf5e0c02fb14335a4f703b252cf9292a0fd12906c81",
+          "bytes": 6081
+        }
+      ]
+    },
+    {
+      "folder": "examples",
+      "id": "thermal-stress-clamped",
+      "title": "Thermal stress in a clamped bar",
+      "family": "Thermal stress and thermo-elasticity",
+      "bytes": 521807,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": "LICENSE",
+          "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+          "bytes": 34523
+        },
+        {
+          "name": "MainKratos.py",
+          "sha256": "7a89983e1a4bf5ab591fb6181b336c92215c5746b37469eab174b59083edd7ca",
+          "bytes": 15784
+        },
+        {
+          "name": "ProjectParameters.json",
+          "sha256": "4e5d6c355cfafecf8d5b5f82ae74668aa2c68aad959edf89eb1b19429be39eb7",
+          "bytes": 4311
+        },
+        {
+          "name": "StructuralMaterials.json",
+          "sha256": "32361774fa78ed44b1e79fc90c3e792ee02a0e97d20d827d4edf02dcfe8b5148",
+          "bytes": 614
+        },
+        {
+          "name": "clamped-bar.stp",
+          "sha256": "b28fd918992b03d8cb905e178633d082e6e97738bcc8ceb32c7f910d61ab6ce8",
+          "bytes": 10339
+        },
+        {
+          "name": "clamped-bar.stp.edits.json",
+          "sha256": "e8244b819408e8853a13148cdf9a011cea14a829f98736606169f2d488b50b23",
+          "bytes": 263
+        },
+        {
+          "name": "clamped-bar.stp.mesh.json",
+          "sha256": "d6c176db492d01555e33b30dbac3ec7ec8433a3afe4d02a42a7c0253b3d7f64c",
+          "bytes": 881
+        },
+        {
+          "name": "clamped-bar.stp.parts.json",
+          "sha256": "fe3f17d4e4aea8026d4258bcf092dc107984ea51f1deddd6158c39f3e6aaa824",
+          "bytes": 724
+        },
+        {
+          "name": "kkss-convergence-v2.jsonl",
+          "sha256": "73373a61b7b82f0ceec7acff5abca0207568830cc0e9dea4278a5bfe7fc72e2b",
+          "bytes": 922
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "sha256": "b72464ca16c4a0c3c8211542c54f05fd02e296d9625796ae3d8cca6e0abd0336",
+          "bytes": 2325
+        },
+        {
+          "name": "mesh.mdpa",
+          "sha256": "80811f2c7a21443d523f1cc16f24e27cce09722fa4d8e1ca6d41e4b1aa7bf508",
+          "bytes": 222240
+        },
+        {
+          "name": "mesh_case.mdpa",
+          "sha256": "aab680ddb7bfc8b476c27090c7a5b9fc450d92b4db806fb85c081c946ee34b1b",
+          "bytes": 213734
+        },
+        {
+          "name": "recipe.json",
+          "sha256": "51ce5f2153e20ba552ff6fc448ce64f20e8efd5e8b98346349dd19d5ed5dee4b",
+          "bytes": 6931
+        },
+        {
+          "name": "verification.json",
+          "sha256": "15c55d47cf509e43461421e8d276f7676135a02e3950f11925cdab5879b67ac3",
+          "bytes": 2457
+        },
+        {
+          "name": "README.md",
+          "sha256": "331932122cf667bafd75be68acc5e16e502b0ac2642857eedfe4d21f7a527faf",
+          "bytes": 5759
+        }
+      ]
+    },
+    {
+      "folder": "examples",
+      "id": "thermal-stress-free",
+      "title": "Free thermal expansion of a bar",
+      "family": "Thermal stress and thermo-elasticity",
+      "bytes": 517017,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": "LICENSE",
+          "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+          "bytes": 34523
+        },
+        {
+          "name": "MainKratos.py",
+          "sha256": "7a89983e1a4bf5ab591fb6181b336c92215c5746b37469eab174b59083edd7ca",
+          "bytes": 15784
+        },
+        {
+          "name": "ProjectParameters.json",
+          "sha256": "3b0ab4ee3fc0b6f3fd0b50d7d960198305557fec9fab0831a3ec6f6bf9f4f553",
+          "bytes": 3541
+        },
+        {
+          "name": "StructuralMaterials.json",
+          "sha256": "32361774fa78ed44b1e79fc90c3e792ee02a0e97d20d827d4edf02dcfe8b5148",
+          "bytes": 614
+        },
+        {
+          "name": "free-bar.stp",
+          "sha256": "b28fd918992b03d8cb905e178633d082e6e97738bcc8ceb32c7f910d61ab6ce8",
+          "bytes": 10339
+        },
+        {
+          "name": "free-bar.stp.edits.json",
+          "sha256": "3def27e96071c6124b229ed39de30a79e7c0e7cbd761a5c6e2279b5c050d10e0",
+          "bytes": 260
+        },
+        {
+          "name": "free-bar.stp.mesh.json",
+          "sha256": "6e8c4380c83bd9f971a3b3f16a4253fa2e9df083b7841c7925bb76ae8e6d3c71",
+          "bytes": 878
+        },
+        {
+          "name": "free-bar.stp.parts.json",
+          "sha256": "697e52d22b4400330f87c9cf064f6f5ae57d7b67753bfb335132d2d19af14e8e",
+          "bytes": 503
+        },
+        {
+          "name": "kkss-convergence-v2.jsonl",
+          "sha256": "73373a61b7b82f0ceec7acff5abca0207568830cc0e9dea4278a5bfe7fc72e2b",
+          "bytes": 922
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "sha256": "cd2871c29208ef7bf87135b633ad9a47b4dbeb866a772516c3729968a8695335",
+          "bytes": 2128
+        },
+        {
+          "name": "mesh.mdpa",
+          "sha256": "580fc29521b369e561054d24ecc53276826030245c5a9ee7d40b968116162fe0",
+          "bytes": 220732
+        },
+        {
+          "name": "mesh_case.mdpa",
+          "sha256": "1e28be4b5c83a69c224d29b0efb55f8580835957a014d022613645da17ff5253",
+          "bytes": 212293
+        },
+        {
+          "name": "recipe.json",
+          "sha256": "b8b3ad2c2f33ee33f0db8d994bb87be6d46c9b61855f1c4be0751e639f1acc88",
+          "bytes": 6400
+        },
+        {
+          "name": "verification.json",
+          "sha256": "64fc8919842cd6b90c676b60e873716486bc46c264bacc1c9f3e8dcaac155c66",
+          "bytes": 2352
+        },
+        {
+          "name": "README.md",
+          "sha256": "f8826276169b76e167f22cd6a087208c40ed49dc78c5c931a55a7944a7c7ad00",
+          "bytes": 5748
+        }
+      ]
+    },
+    {
+      "folder": "examples",
+      "id": "thermal-stress-bimetal",
+      "title": "Bimetal strip curvature",
+      "family": "Thermal stress and thermo-elasticity",
+      "bytes": 578955,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": "LICENSE",
+          "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+          "bytes": 34523
+        },
+        {
+          "name": "MainKratos.py",
+          "sha256": "7a89983e1a4bf5ab591fb6181b336c92215c5746b37469eab174b59083edd7ca",
+          "bytes": 15784
+        },
+        {
+          "name": "ProjectParameters.json",
+          "sha256": "250443fafec281bf10157e654cea034f11ecb34785982aea1cd569dc356c6211",
+          "bytes": 4101
+        },
+        {
+          "name": "StructuralMaterials.json",
+          "sha256": "dc6e7dab0793aa85c374e53455333498dff9a8c005add9857e5cb3d6674a5476",
+          "bytes": 1195
+        },
+        {
+          "name": "bimetal.brep",
+          "sha256": "d94d6764f1a229976a427da3d54079d14917079076fe7de18881302f3f5820d7",
+          "bytes": 192
+        },
+        {
+          "name": "bimetal.brep.edits.json",
+          "sha256": "673c8c64ed36a226e588a3b791993858ff14e353b44517a0bbbfcbe88f7f8a89",
+          "bytes": 369
+        },
+        {
+          "name": "bimetal.brep.mesh.json",
+          "sha256": "bf034adb88f4764bb25fc467db4a875ed9f6c1cc329cf544fb599a5daf1ca033",
+          "bytes": 874
+        },
+        {
+          "name": "bimetal.brep.parts.json",
+          "sha256": "e73daba73f48586e0a538d6d6d69de1bc7da2b221ccd259f21e2d31311eafdea",
+          "bytes": 739
+        },
+        {
+          "name": "kkss-convergence-v2.jsonl",
+          "sha256": "73373a61b7b82f0ceec7acff5abca0207568830cc0e9dea4278a5bfe7fc72e2b",
+          "bytes": 922
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "sha256": "b9a54bacb761dbf1b36ca0c8f69324a817aa06fdae22e033fd09114f77e90943",
+          "bytes": 2620
+        },
+        {
+          "name": "mesh.mdpa",
+          "sha256": "3f391b3d80968aa118d89b0dc48f423cfc335b3119a82180fb2f6cddbc1f6b9b",
+          "bytes": 255049
+        },
+        {
+          "name": "mesh_case.mdpa",
+          "sha256": "afdf708c116462b7553bf65fd5894b1a05abf83ea86fcc76b84ac7d2571a85a1",
+          "bytes": 245306
+        },
+        {
+          "name": "recipe.json",
+          "sha256": "278f9b24e10480729e66237c188c9fa59b81decf0838b77a4f8fd6799c3c3688",
+          "bytes": 9043
+        },
+        {
+          "name": "verification.json",
+          "sha256": "345564db2d999836cc64f075dc390c549511a3aa645e17686ec6b3af8befc9f9",
+          "bytes": 2553
+        },
+        {
+          "name": "README.md",
+          "sha256": "b436ef683cb6e66c47c317e00e8faaf5e9318f80d69a6ca09b2827c58c0a4f0c",
+          "bytes": 5685
+        }
+      ]
+    },
+    {
+      "folder": "examples",
+      "id": "potential-flow",
+      "title": "Uniform potential flow",
+      "family": "Potential flow and shallow water",
+      "bytes": 65161,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": "FluidMaterials.json",
+          "sha256": "6d16aee01d82f777f6f50d783bd226896ec92b3e75652d827c66be796055d211",
+          "bytes": 25
+        },
+        {
+          "name": "LICENSE",
+          "sha256": "28dc85b7942fabff1cc9b4512947874c6eac0fa9f798578a02c0f564d8882971",
+          "bytes": 35335
+        },
+        {
+          "name": "MainKratos.py",
+          "sha256": "e9a2c95a61ec5e82463a556bcc175b8e6808f5bb2946d850046020bf63483369",
+          "bytes": 1655
+        },
+        {
+          "name": "ProjectParameters.json",
+          "sha256": "3964d61e4e3ba25e1c2884f8487ec7bebc286d331ee5875dfbdfcfa53efb6d98",
+          "bytes": 2708
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "sha256": "6eeda75b4a022d7e65d0c81a029166697006d2cd8ca423afbc540d0a4aae85d9",
+          "bytes": 685
+        },
+        {
+          "name": "mesh.mdpa",
+          "sha256": "89895aefa1479eeb79de0c6eadb470bb34fc8d79e753f9fc5acf292ab27fc9d7",
+          "bytes": 14756
+        },
+        {
+          "name": "recipe.json",
+          "sha256": "1a2c7a0651e2f8be128857abc8bdb0b495c5bbf46a51110c282941e66a997275",
+          "bytes": 1238
+        },
+        {
+          "name": "rectangle.brep",
+          "sha256": "d94d6764f1a229976a427da3d54079d14917079076fe7de18881302f3f5820d7",
+          "bytes": 192
+        },
+        {
+          "name": "rectangle.brep.edits.json",
+          "sha256": "26b5066c988ca2b04500b04ef1eabd9eba0d650c0c001ee78b640a80d27c9b75",
+          "bytes": 332
+        },
+        {
+          "name": "rectangle.brep.mesh.json",
+          "sha256": "8ce45dfb39674c9d847063e561a6bddb7d0bd05c5aa55cbd590c55bb9faa9dce",
+          "bytes": 426
+        },
+        {
+          "name": "rectangle.brep.parts.json",
+          "sha256": "03f0bf2738fa47e104f95672fce9a3c3c841ef08cd4c8bd118c14dd483af5b99",
+          "bytes": 458
+        },
+        {
+          "name": "verification.json",
+          "sha256": "254eaa7f71120b63020739132126a900a9f7515aa13a854447da4439d7d4f0f0",
+          "bytes": 1589
+        },
+        {
+          "name": "README.md",
+          "sha256": "c12efd95a26df61aaa11497a6f73b0b4c9869459ad198a67015fa06900a1fa9f",
+          "bytes": 5762
+        }
+      ]
+    },
+    {
+      "folder": "examples",
+      "id": "shallow-water",
+      "title": "Still-water basin",
+      "family": "Potential flow and shallow water",
+      "bytes": 67246,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": "LICENSE",
+          "sha256": "28dc85b7942fabff1cc9b4512947874c6eac0fa9f798578a02c0f564d8882971",
+          "bytes": 35335
+        },
+        {
+          "name": "MainKratos.py",
+          "sha256": "e9a2c95a61ec5e82463a556bcc175b8e6808f5bb2946d850046020bf63483369",
+          "bytes": 1655
+        },
+        {
+          "name": "ProjectParameters.json",
+          "sha256": "332eebf4da292fdceb6d45f8a92536f717a72f14168df0216631fb066d6fd98d",
+          "bytes": 3611
+        },
+        {
+          "name": "TopographyMaterials.json",
+          "sha256": "ba5fff817dc444723acd8815d5fc7621905afd0648b78ce1c0c6d4102d8548ae",
+          "bytes": 294
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "sha256": "7aa691728dd969e24d587e964798273ea64fac66fa6483e831ca2388abf1dc54",
+          "bytes": 1089
+        },
+        {
+          "name": "mesh.mdpa",
+          "sha256": "89895aefa1479eeb79de0c6eadb470bb34fc8d79e753f9fc5acf292ab27fc9d7",
+          "bytes": 14756
+        },
+        {
+          "name": "recipe.json",
+          "sha256": "45ee8d47b9895064160b40b970d44e822701cf67c26876e29b383cb7eb5f597e",
+          "bytes": 1533
+        },
+        {
+          "name": "rectangle.brep",
+          "sha256": "d94d6764f1a229976a427da3d54079d14917079076fe7de18881302f3f5820d7",
+          "bytes": 192
+        },
+        {
+          "name": "rectangle.brep.edits.json",
+          "sha256": "26b5066c988ca2b04500b04ef1eabd9eba0d650c0c001ee78b640a80d27c9b75",
+          "bytes": 332
+        },
+        {
+          "name": "rectangle.brep.mesh.json",
+          "sha256": "8ce45dfb39674c9d847063e561a6bddb7d0bd05c5aa55cbd590c55bb9faa9dce",
+          "bytes": 426
+        },
+        {
+          "name": "rectangle.brep.parts.json",
+          "sha256": "03f0bf2738fa47e104f95672fce9a3c3c841ef08cd4c8bd118c14dd483af5b99",
+          "bytes": 458
+        },
+        {
+          "name": "verification.json",
+          "sha256": "7832f7a21cfc172beb48d9eb506b8e4520ca842b1843a37455c8fb966044578a",
+          "bytes": 1784
+        },
+        {
+          "name": "README.md",
+          "sha256": "1cbfc8f01a768eb84d892ac75bda4039771ff9bad15a84c0edc618473504e6e5",
+          "bytes": 5781
+        }
+      ]
+    },
+    {
+      "folder": "examples",
+      "id": "fsi",
+      "title": "Fluid-structure interaction (Mok benchmark)",
+      "family": "Coupled and free-surface multiphysics",
+      "bytes": 1696840,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": "FluidMaterials.json",
+          "sha256": "cce8d2c0d3df036bd81bcb2737e6ed861864ca3fae2ed895de64c183a6f2457b",
+          "bytes": 443
+        },
+        {
+          "name": "LICENSE",
+          "sha256": "28dc85b7942fabff1cc9b4512947874c6eac0fa9f798578a02c0f564d8882971",
+          "bytes": 35335
+        },
+        {
+          "name": "MainKratos.py",
+          "sha256": "02fb3287ccdb8056f04b3d4ecc33dbfb1b1b7194c4394aa6d199f03b63e70de8",
+          "bytes": 9307
+        },
+        {
+          "name": "ProjectParameters.json",
+          "sha256": "b9d2dfc46388d6d72b2361abb602f99b8b0f26cbc83109f2f8e97b8c07276e0f",
+          "bytes": 12869
+        },
+        {
+          "name": "StructuralMaterials.json",
+          "sha256": "a3251c4c21804c455c380e7e84df53c05ce45b40f0516a886287a80824e438bf",
+          "bytes": 539
+        },
+        {
+          "name": "kkss-convergence-v2.jsonl",
+          "sha256": "c3617504932e79c47304bea042e7111eaa4195085f28043d07ae44603f679ae7",
+          "bytes": 376440
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "sha256": "b697eaa689edb0004f3529a05da81ee69fb24bc27a7204ab640e227fb2376dc2",
+          "bytes": 4480
+        },
+        {
+          "name": "mesh.mdpa",
+          "sha256": "d01cd75539f334d0e155091ddfe41c0df15dad1ca4fa9826389aa373b640f9dd",
+          "bytes": 656366
+        },
+        {
+          "name": "mesh_Fluid.mdpa",
+          "sha256": "4956926a13b6261c309c9b9b8d62b15afd8ab6ba64e0042bf61a7602a6af00cf",
+          "bytes": 520384
+        },
+        {
+          "name": "mesh_Structural.mdpa",
+          "sha256": "4243f170e952107598ae488d63e2c969134555339ca271b2fdd8227a7ea243cb",
+          "bytes": 49358
+        },
+        {
+          "name": "mok-channel.brep",
+          "sha256": "d94d6764f1a229976a427da3d54079d14917079076fe7de18881302f3f5820d7",
+          "bytes": 192
+        },
+        {
+          "name": "mok-channel.brep.edits.json",
+          "sha256": "11a0ee66f35c2d2fa85feb529681a9861865892b24c8a1ecd7dbf9215cbd1898",
+          "bytes": 3521
+        },
+        {
+          "name": "mok-channel.brep.mesh.json",
+          "sha256": "3e0fbf9d996a1222dffc2e642a09a77738a06a083bf137a998a3d4ced3e5d19f",
+          "bytes": 453
+        },
+        {
+          "name": "mok-channel.brep.parts.json",
+          "sha256": "faf730137441552d6222c90d92965235770506af5b6bf871b8eeb7dd64033a76",
+          "bytes": 2128
+        },
+        {
+          "name": "recipe.json",
+          "sha256": "8ddf932dcdd08fa11b89701365898737cbfa6e93397ae07ff27bb096e851cbde",
+          "bytes": 14372
+        },
+        {
+          "name": "verification.json",
+          "sha256": "8b9a06895d717ce02c07fb5d523b2ea3e7ffa20974fc3b6371c5a2ee3b7f983e",
+          "bytes": 2976
+        },
+        {
+          "name": "README.md",
+          "sha256": "d7cb1a7874c4c4e9596316b804c53279806e4f919f16ee665d86f67be6d7c243",
+          "bytes": 7677
+        }
+      ]
+    },
+    {
+      "folder": "examples",
+      "id": "cosim",
+      "title": "Partitioned coupling (weak CoSimulation with ALE)",
+      "family": "Coupled and free-surface multiphysics",
+      "bytes": 277163,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": "FluidMaterials.json",
+          "sha256": "29ed221e25e08dcb95e2c78afe16d46d0fe5160968a4e571ae43901feb142e87",
+          "bytes": 442
+        },
+        {
+          "name": "LICENSE",
+          "sha256": "28dc85b7942fabff1cc9b4512947874c6eac0fa9f798578a02c0f564d8882971",
+          "bytes": 35335
+        },
+        {
+          "name": "MainKratosCoSim.py",
+          "sha256": "7452459cace19a54d936529b26ca8633d432ccb9e6aaa2ffcb07d23108d3a20b",
+          "bytes": 8897
+        },
+        {
+          "name": "ProjectParametersCFD.json",
+          "sha256": "e472c2064846a25d6e9cf973cd0d6d0a70fe985360227df688ac2dc5ec625e53",
+          "bytes": 8044
+        },
+        {
+          "name": "ProjectParametersCSM.json",
+          "sha256": "d5650ffb00dfefaf7caf49321250c0c534593c6cab4c3be3b2f6e747f611ad19",
+          "bytes": 3442
+        },
+        {
+          "name": "ProjectParametersCoSim.json",
+          "sha256": "3bedc7bc3b79ce8ced102bee983c4cbe04053f2f80f7ab1a00df965ce4912e91",
+          "bytes": 3391
+        },
+        {
+          "name": "StructuralMaterials.json",
+          "sha256": "90b5774216a0383edb408f217ae896b487255a6cdb1316796d91b379cc9560ef",
+          "bytes": 491
+        },
+        {
+          "name": "coupled-channel.brep",
+          "sha256": "d94d6764f1a229976a427da3d54079d14917079076fe7de18881302f3f5820d7",
+          "bytes": 192
+        },
+        {
+          "name": "coupled-channel.brep.edits.json",
+          "sha256": "d6a2266553455d299a02489d3ea3c0f1e513b3f70a4c95d4929da006f6435609",
+          "bytes": 395
+        },
+        {
+          "name": "coupled-channel.brep.mesh.json",
+          "sha256": "ecd59229da473efcba5011eb8612a7315e84d4c9039cdb4de6f00afecd981b90",
+          "bytes": 460
+        },
+        {
+          "name": "coupled-channel.brep.parts.json",
+          "sha256": "d39b6d320b45b16a8b0ac468351f52b3b7b262bd54bd4f6d5335ea55482d392c",
+          "bytes": 1306
+        },
+        {
+          "name": "kkss-convergence-v2.jsonl",
+          "sha256": "d8ba4d652a555953183fd68f2f4d0f9a83c9f9cc553c46348ccf4f3dfeb854c6",
+          "bytes": 2225
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "sha256": "437f48aa09957289d4234abc05163baafbf5cee67991e8073668a5df8766e2b9",
+          "bytes": 4127
+        },
+        {
+          "name": "mesh.mdpa",
+          "sha256": "67208fc9af43180768462195b97293010b49cb76b4ce2425946d3ea00c533010",
+          "bytes": 95898
+        },
+        {
+          "name": "mesh_Fluid.mdpa",
+          "sha256": "9d63bfc2178bec349f73729052a47a08ae2797a360117945ac6e7e7dee3b9f63",
+          "bytes": 70748
+        },
+        {
+          "name": "mesh_Structural.mdpa",
+          "sha256": "3e6cfd1614673b66c045c57214836b21266b07cf4777fdfcae5e7b8547056a54",
+          "bytes": 21721
+        },
+        {
+          "name": "recipe.json",
+          "sha256": "44e00e9cb60968aa300c48825a3dd53d2fdac568294b94eaf9c89019ae6b1b06",
+          "bytes": 8965
+        },
+        {
+          "name": "verification.json",
+          "sha256": "2680c8b196f8747e773fb30f16a9b55062111785a8377634aced463f6bb9f0b3",
+          "bytes": 3243
+        },
+        {
+          "name": "README.md",
+          "sha256": "7e3c1ae62d8ec346243ec53467f807f5af9cdc93ca11b21324d4131b39f6cbd8",
+          "bytes": 7841
+        }
+      ]
+    },
+    {
+      "folder": "examples",
+      "id": "rans",
+      "title": "Turbulent flow around an obstacle (RANS k-epsilon)",
+      "family": "Fluid dynamics",
+      "bytes": 211647,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": "FluidMaterials.json",
+          "sha256": "fbfe771275a8f1fa9519fb2594f684ef1bcc7ad97ac40bfde411b8383041b096",
+          "bytes": 731
+        },
+        {
+          "name": "LICENSE",
+          "sha256": "28dc85b7942fabff1cc9b4512947874c6eac0fa9f798578a02c0f564d8882971",
+          "bytes": 35335
+        },
+        {
+          "name": "MainKratos.py",
+          "sha256": "2edb07babca83ecb68158f4a9995c58789d9f26e71c2bd2240bf9b855af31aa2",
+          "bytes": 3928
+        },
+        {
+          "name": "ProjectParameters.json",
+          "sha256": "e0dff1ee1ff9df59fef7750858cf7a917e9ee17c0a8f52a14f9ee81e1b68600b",
+          "bytes": 11389
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "sha256": "093c296d990db0a0e66d733aeafa270699381ff5068079c7bfe2bd6d73044157",
+          "bytes": 2599
+        },
+        {
+          "name": "mesh.mdpa",
+          "sha256": "419e1b8e5254b3a6108f7b2ba44e39efc8f4fe3dd8813a0ecbf1002a27ef63c1",
+          "bytes": 72232
+        },
+        {
+          "name": "mesh_case.mdpa",
+          "sha256": "28ce1300a43547cb2e859d943949a26a420bfff3042243cea15e52b4246775f7",
+          "bytes": 59557
+        },
+        {
+          "name": "obstacle-channel.brep",
+          "sha256": "d94d6764f1a229976a427da3d54079d14917079076fe7de18881302f3f5820d7",
+          "bytes": 192
+        },
+        {
+          "name": "obstacle-channel.brep.edits.json",
+          "sha256": "e4e1b47afb6ee64a1a36a0b18f808497f6520a02fd699a7aeded484e20efb0f1",
+          "bytes": 2283
+        },
+        {
+          "name": "obstacle-channel.brep.mesh.json",
+          "sha256": "d74538f8fd1d07b57aead58a2c7c794c9489bbea7795be0b7838f8acad008182",
+          "bytes": 459
+        },
+        {
+          "name": "obstacle-channel.brep.parts.json",
+          "sha256": "3047e9f93b863ead9d03611be283044aa99c9dec8e7fdbe6bdb5c1548f2c9209",
+          "bytes": 1339
+        },
+        {
+          "name": "obstacle-channel.svg",
+          "sha256": "bae623776f22d89533719ed1eb314f634d5c1d45cc3ee5e8ee66d4b4ad22dee0",
+          "bytes": 190
+        },
+        {
+          "name": "recipe.json",
+          "sha256": "2a418e7452aefc43fa9d34d0bf0a5d8be14c0fcad05fc127e67d017edcd17da7",
+          "bytes": 9058
+        },
+        {
+          "name": "verification.json",
+          "sha256": "29d2e77f58f3a96c05e04937dd653e3128e5f6b79d2630d837eee9e4aa7fcaaf",
+          "bytes": 3901
+        },
+        {
+          "name": "README.md",
+          "sha256": "c54c2e3bc25ff181de789d4903cbf2328d96440e6b67071ce75dcf37eac2ebab",
+          "bytes": 8454
+        }
+      ]
+    },
+    {
+      "folder": "examples",
+      "id": "eigen",
+      "title": "Structural eigenvalue (cantilever modes)",
+      "family": "Structural mechanics",
+      "bytes": 516994,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": "LICENSE",
+          "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+          "bytes": 34523
+        },
+        {
+          "name": "MainKratos.py",
+          "sha256": "614ca6a7c822a8e7003953799a154f7db3519ce49b082a2ae7d0929845bc69b9",
+          "bytes": 15604
+        },
+        {
+          "name": "ProjectParameters.json",
+          "sha256": "04d38fd57abfd8a3d0ac50a853f947eff42dcc918bf7e7577b8feb4f4723c1af",
+          "bytes": 2679
+        },
+        {
+          "name": "StructuralMaterials.json",
+          "sha256": "cbc3beb1b9f1beafd4159c741c060a88a94f8e2eedb8f693c982c6f37968804f",
+          "bytes": 490
+        },
+        {
+          "name": "cantilever.stp",
+          "sha256": "b28fd918992b03d8cb905e178633d082e6e97738bcc8ceb32c7f910d61ab6ce8",
+          "bytes": 10339
+        },
+        {
+          "name": "cantilever.stp.edits.json",
+          "sha256": "dab716d90755aef8c86f834d144d9fe1c079cf655d4bd992784990605b3997e5",
+          "bytes": 262
+        },
+        {
+          "name": "cantilever.stp.mesh.json",
+          "sha256": "99f4e6cea81f58375f611c14ddad325379b8ce1f2d9761288a526022ca57a0a2",
+          "bytes": 880
+        },
+        {
+          "name": "cantilever.stp.parts.json",
+          "sha256": "1981356f2ba94b0fbb56471dbf540f3bd67ee744a40eb9f2e854f82d8b4d282c",
+          "bytes": 507
+        },
+        {
+          "name": "kkss-convergence-v2.jsonl",
+          "sha256": "d6b916b57d73aa304008b848956de5e6f7ac7b468c8c0a1bddc5e47f750240da",
+          "bytes": 897
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "sha256": "e378fb695f55832ff0f9a202efffc7a39b6bb0414f448576a2d92385974afb93",
+          "bytes": 1915
+        },
+        {
+          "name": "mesh.mdpa",
+          "sha256": "1eb3ccb1d428a05eeef03dc157070fe51e925a2b8e079eaec846697987ed4bd7",
+          "bytes": 220734
+        },
+        {
+          "name": "mesh_case.mdpa",
+          "sha256": "9626cac394c6b224bced77fbe7d8e0212185dcf8e7c174a7cd67944d85e4075c",
+          "bytes": 212295
+        },
+        {
+          "name": "recipe.json",
+          "sha256": "d95aecc828a41bfd7590da53bb12763e71df5a76299ba76ed256284a809a7f63",
+          "bytes": 5612
+        },
+        {
+          "name": "verification.json",
+          "sha256": "9a07034e40e0d63f3715ea62a7168c647ff7e188b15fbad00401aeabbddcab71",
+          "bytes": 3612
+        },
+        {
+          "name": "README.md",
+          "sha256": "08154d3ceb6686ea5a40215c067de0a05e1431731035d0f9d7e20e0532779956",
+          "bytes": 6645
+        }
+      ]
+    },
+    {
+      "folder": "examples",
+      "id": "eigen-coarse",
+      "title": "Cantilever modes (coarse mesh)",
+      "family": "Structural mechanics",
+      "bytes": 122406,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": "LICENSE",
+          "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+          "bytes": 34523
+        },
+        {
+          "name": "MainKratos.py",
+          "sha256": "614ca6a7c822a8e7003953799a154f7db3519ce49b082a2ae7d0929845bc69b9",
+          "bytes": 15604
+        },
+        {
+          "name": "ProjectParameters.json",
+          "sha256": "04d38fd57abfd8a3d0ac50a853f947eff42dcc918bf7e7577b8feb4f4723c1af",
+          "bytes": 2679
+        },
+        {
+          "name": "StructuralMaterials.json",
+          "sha256": "cbc3beb1b9f1beafd4159c741c060a88a94f8e2eedb8f693c982c6f37968804f",
+          "bytes": 490
+        },
+        {
+          "name": "cantilever-coarse.stp",
+          "sha256": "b28fd918992b03d8cb905e178633d082e6e97738bcc8ceb32c7f910d61ab6ce8",
+          "bytes": 10339
+        },
+        {
+          "name": "cantilever-coarse.stp.edits.json",
+          "sha256": "c258a5f27168a80dcdb9e8a494b3e28361f457bab5f8b434e1c55d673637fdca",
+          "bytes": 269
+        },
+        {
+          "name": "cantilever-coarse.stp.mesh.json",
+          "sha256": "deba9724589960705655e6a54aa0682e5850e972d42510d9f58580559278c9af",
+          "bytes": 883
+        },
+        {
+          "name": "cantilever-coarse.stp.parts.json",
+          "sha256": "b1c6fad6e8adb1e4567c413c863a15a24353d834794723933e2e3cdf00705215",
+          "bytes": 514
+        },
+        {
+          "name": "kkss-convergence-v2.jsonl",
+          "sha256": "d6b916b57d73aa304008b848956de5e6f7ac7b468c8c0a1bddc5e47f750240da",
+          "bytes": 897
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "sha256": "e378fb695f55832ff0f9a202efffc7a39b6bb0414f448576a2d92385974afb93",
+          "bytes": 1915
+        },
+        {
+          "name": "mesh.mdpa",
+          "sha256": "f65fbe6f8e2238846a3f26fb3823c3e196b77c23c8043248a64c97765f6deda3",
+          "bytes": 20097
+        },
+        {
+          "name": "mesh_case.mdpa",
+          "sha256": "eb9384e92fa809a672dbba1a823128948dd19f902661d3852391c128e3d56534",
+          "bytes": 19264
+        },
+        {
+          "name": "recipe.json",
+          "sha256": "fba3a0fc12f18482364f4318943b3764b13cf6da3a962e4e7f83f8588ddaa62b",
+          "bytes": 5648
+        },
+        {
+          "name": "verification.json",
+          "sha256": "9e0a683e3bb58bc2ba3fdb314bae61432e90b40bd154993210b264e3d0f25850",
+          "bytes": 3634
+        },
+        {
+          "name": "README.md",
+          "sha256": "36d2d56225d0c8bbe0d2f0e62ec4dc3b654c0412a8d8d9167cd70e42012e556c",
+          "bytes": 5650
+        }
+      ]
+    },
+    {
+      "folder": "examples",
+      "id": "eigen-fine",
+      "title": "Cantilever modes (fine mesh)",
+      "family": "Structural mechanics",
+      "bytes": 3045188,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": "LICENSE",
+          "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+          "bytes": 34523
+        },
+        {
+          "name": "MainKratos.py",
+          "sha256": "614ca6a7c822a8e7003953799a154f7db3519ce49b082a2ae7d0929845bc69b9",
+          "bytes": 15604
+        },
+        {
+          "name": "ProjectParameters.json",
+          "sha256": "04d38fd57abfd8a3d0ac50a853f947eff42dcc918bf7e7577b8feb4f4723c1af",
+          "bytes": 2679
+        },
+        {
+          "name": "StructuralMaterials.json",
+          "sha256": "cbc3beb1b9f1beafd4159c741c060a88a94f8e2eedb8f693c982c6f37968804f",
+          "bytes": 490
+        },
+        {
+          "name": "cantilever-fine.stp",
+          "sha256": "b28fd918992b03d8cb905e178633d082e6e97738bcc8ceb32c7f910d61ab6ce8",
+          "bytes": 10339
+        },
+        {
+          "name": "cantilever-fine.stp.edits.json",
+          "sha256": "c5d662f3a67c36655eb8f8faff39c3dff027f74311238ff32c49ac130e26e656",
+          "bytes": 267
+        },
+        {
+          "name": "cantilever-fine.stp.mesh.json",
+          "sha256": "2546dc47311ec0ad2344921782ff14cf51531db73f1c3b2edb5c6375ac4fc287",
+          "bytes": 885
+        },
+        {
+          "name": "cantilever-fine.stp.parts.json",
+          "sha256": "58cd8df3cd381ea62a47b5c4e5bb68682a9c5d6d33044ad68adfb5524d0233cc",
+          "bytes": 512
+        },
+        {
+          "name": "kkss-convergence-v2.jsonl",
+          "sha256": "d6b916b57d73aa304008b848956de5e6f7ac7b468c8c0a1bddc5e47f750240da",
+          "bytes": 897
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "sha256": "e378fb695f55832ff0f9a202efffc7a39b6bb0414f448576a2d92385974afb93",
+          "bytes": 1915
+        },
+        {
+          "name": "mesh.mdpa",
+          "sha256": "071c6d297b1666aaadd4f39a39a668289f8aa6ef00167ea3f1910c2de19da602",
+          "bytes": 1510867
+        },
+        {
+          "name": "mesh_case.mdpa",
+          "sha256": "115672ca46937ce1c45a16c02d60f7e31cb55fd30952ae76ce2b0e3f77e2fbfd",
+          "bytes": 1451305
+        },
+        {
+          "name": "recipe.json",
+          "sha256": "7bf3c813faf1dafb1aade69c563dfa08b7455105c4e7eb911bc45f12afc3e788",
+          "bytes": 5619
+        },
+        {
+          "name": "verification.json",
+          "sha256": "3b42cb31ee5f8598af894f0455b6b8e8a9d58ff48796ef25ec4fd3cd467856aa",
+          "bytes": 3636
+        },
+        {
+          "name": "README.md",
+          "sha256": "9e5b90f1fb3ce7edb0bf841ea8af2d8b1b9fc17f1b545c6e3fe41558d064f807",
+          "bytes": 5650
+        }
+      ]
+    },
+    {
+      "folder": "examples",
+      "id": "eigen-free-free",
+      "title": "Free-free bar modes",
+      "family": "Structural mechanics",
+      "bytes": 511401,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": "LICENSE",
+          "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+          "bytes": 34523
+        },
+        {
+          "name": "MainKratos.py",
+          "sha256": "614ca6a7c822a8e7003953799a154f7db3519ce49b082a2ae7d0929845bc69b9",
+          "bytes": 15604
+        },
+        {
+          "name": "ProjectParameters.json",
+          "sha256": "037ec786a5aef7ae855b4d54791ec178cd5b84ed4b41b3b13cfc906270d5f110",
+          "bytes": 1901
+        },
+        {
+          "name": "StructuralMaterials.json",
+          "sha256": "cbc3beb1b9f1beafd4159c741c060a88a94f8e2eedb8f693c982c6f37968804f",
+          "bytes": 490
+        },
+        {
+          "name": "freefree-bar.stp",
+          "sha256": "b28fd918992b03d8cb905e178633d082e6e97738bcc8ceb32c7f910d61ab6ce8",
+          "bytes": 10339
+        },
+        {
+          "name": "freefree-bar.stp.edits.json",
+          "sha256": "5471c591ea7c9034022c3237e44d570e58a21c79bd5cab3b17b09c5f3c827124",
+          "bytes": 264
+        },
+        {
+          "name": "freefree-bar.stp.mesh.json",
+          "sha256": "9597bcbf38721bc11fe73feb6163fbb6b0419f26f5ac29f8b17b6d9ec8fe467d",
+          "bytes": 882
+        },
+        {
+          "name": "freefree-bar.stp.parts.json",
+          "sha256": "f273d1289a96c04fd222b12f09d4e39c78ca84f490b1b216f8b28ba8880aa18f",
+          "bytes": 288
+        },
+        {
+          "name": "kkss-convergence-v2.jsonl",
+          "sha256": "d6b916b57d73aa304008b848956de5e6f7ac7b468c8c0a1bddc5e47f750240da",
+          "bytes": 897
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "sha256": "a5d2e08e12a93e9ec8f4350c3b759cc999790f3c39f0ff6880cdc7edf32a0fb1",
+          "bytes": 1723
+        },
+        {
+          "name": "mesh.mdpa",
+          "sha256": "c92c0e50fe52677e3901f40464f1af7922f44e9076a70a30d0a3d44c7f1cdbdc",
+          "bytes": 219215
+        },
+        {
+          "name": "mesh_case.mdpa",
+          "sha256": "d3c097f050e7b4c47f7512dbb46788f3ea0acbfd822ebfb6b79d803af8ad4339",
+          "bytes": 210843
+        },
+        {
+          "name": "recipe.json",
+          "sha256": "d97b08ccb61d810293d5d097f6289798eefe31e0653cb9fc11aeabefd1a4eede",
+          "bytes": 5095
+        },
+        {
+          "name": "verification.json",
+          "sha256": "d38f9e5cc9ad88941476b1ffbc0e93ffaf254b28c132e1008719b7fbd50a9a8a",
+          "bytes": 3628
+        },
+        {
+          "name": "README.md",
+          "sha256": "ffdf3b6949b8d7a33db683f3fe11064805f183828c9cc1334cbf36fc08dccf21",
+          "bytes": 5709
+        }
+      ]
+    },
+    {
+      "folder": "examples",
+      "id": "two-fluids",
+      "title": "Two-fluid dam break (level set)",
+      "family": "Coupled and free-surface multiphysics",
+      "bytes": 640681,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": "FluidMaterials.json",
+          "sha256": "6a4f04096f7f0804c48aa3ab38b21047bfa845289eecab2ab92b4a21c3878ca3",
+          "bytes": 973
+        },
+        {
+          "name": "LICENSE",
+          "sha256": "28dc85b7942fabff1cc9b4512947874c6eac0fa9f798578a02c0f564d8882971",
+          "bytes": 35335
+        },
+        {
+          "name": "MainKratos.py",
+          "sha256": "7e796046fbc0eb088dc1e7522bf6a14c945d1ce2d2fe6be00f5b3575c2473ad2",
+          "bytes": 3910
+        },
+        {
+          "name": "ProjectParameters.json",
+          "sha256": "d3e837ef4b53d36ad803201a086b37c1958e18b0af834ec0846e746fd5f95808",
+          "bytes": 5596
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "sha256": "403e93f249f8288c2e62910d435bcbe0ff6b3eaabfb92d31511967d8e8c6bd0e",
+          "bytes": 2352
+        },
+        {
+          "name": "mesh.mdpa",
+          "sha256": "252f5598f433732b89ee48e9aa8180499d1fb8659f0ca19ed168a5136bb499a0",
+          "bytes": 288563
+        },
+        {
+          "name": "mesh_case.mdpa",
+          "sha256": "1b82db41d3bf9b73b19dbfc015592c743dd1886586ee2510a9b5853f7bbdfc1a",
+          "bytes": 288067
+        },
+        {
+          "name": "recipe.json",
+          "sha256": "532cb7580d990e0b68438f87a84aa8d8d30f7d3475a6a86ff8e6eb78e5f01a83",
+          "bytes": 5432
+        },
+        {
+          "name": "tank.brep",
+          "sha256": "d94d6764f1a229976a427da3d54079d14917079076fe7de18881302f3f5820d7",
+          "bytes": 192
+        },
+        {
+          "name": "tank.brep.edits.json",
+          "sha256": "64b89006fe2cdb95d443dfa7d8851717823f792708ffe680e29337bc64f998b3",
+          "bytes": 327
+        },
+        {
+          "name": "tank.brep.mesh.json",
+          "sha256": "c87586031a4ad9e81c02d8ffc4978bd392f1e023e8cf3d2cc2e0d32b633e2647",
+          "bytes": 447
+        },
+        {
+          "name": "tank.brep.parts.json",
+          "sha256": "884fb613bcdb940568fb90d21fc7ca46fc315a17445c56402e46e53bed655575",
+          "bytes": 600
+        },
+        {
+          "name": "verification.json",
+          "sha256": "aa5d98a57196c2c4a75e097f2c4aa9769067aead00b1817b698a65fa6ad5cc79",
+          "bytes": 2293
+        },
+        {
+          "name": "README.md",
+          "sha256": "83d804ff1097f55123f981e8c79c8413f274e02059183f7112ca934d55e7a681",
+          "bytes": 6594
+        }
+      ]
+    },
+    {
+      "folder": "examples",
+      "id": "wind-tunnel",
+      "title": "Virtual wind tunnel (sphere, RANS k-omega SST)",
+      "family": "Fluid dynamics",
+      "bytes": 9752248,
+      "mesh": "tunnel.mdpa",
+      "files": [
+        {
+          "name": "FluidMaterials.json",
+          "sha256": "c56be8b4bd672fe7d1a21d6e4a62bb4942ea9b4c009ca570bac0882d81590c6a",
+          "bytes": 726
+        },
+        {
+          "name": "LICENSE",
+          "sha256": "28dc85b7942fabff1cc9b4512947874c6eac0fa9f798578a02c0f564d8882971",
+          "bytes": 35335
+        },
+        {
+          "name": "MainKratos.py",
+          "sha256": "2edb07babca83ecb68158f4a9995c58789d9f26e71c2bd2240bf9b855af31aa2",
+          "bytes": 3928
+        },
+        {
+          "name": "ProjectParameters.json",
+          "sha256": "10b3d6b208d6c4a9e2790af2035c4654c6e13391e800a3f5ebafdfe505e89541",
+          "bytes": 14020
+        },
+        {
+          "name": "recipe.json",
+          "sha256": "4f39abe84806715f2abf780a96d9f7703673d6aa2bc515480b50ebd84e51ad35",
+          "bytes": 6707
+        },
+        {
+          "name": "sphere.brep",
+          "sha256": "d94d6764f1a229976a427da3d54079d14917079076fe7de18881302f3f5820d7",
+          "bytes": 192
+        },
+        {
+          "name": "sphere.brep.edits.json",
+          "sha256": "fc5b8640fa3eccd3df1cbfd7d8d4fc4ffd5626eb12913ee2d5a2a31408df1f85",
+          "bytes": 178
+        },
+        {
+          "name": "sphere.brep.mesh.json",
+          "sha256": "7f50d3ab421e874c601b3af665d0e907e5f59ef22bc6770b0167918eee0d7d6f",
+          "bytes": 449
+        },
+        {
+          "name": "sphere.brep.parts.json",
+          "sha256": "9babbe20ffb1e75ad1865083889c697fb073885c11853de201e988a79901129b",
+          "bytes": 230
+        },
+        {
+          "name": "tunnel.kratoscase.json",
+          "sha256": "f73094055c0bba39956e10274f18be274c5fabe032a7f354a45f064405817ce3",
+          "bytes": 3345
+        },
+        {
+          "name": "tunnel.kratosvwt.json",
+          "sha256": "7ed3c03272116a4fa92545e4c3f6f78631377d7a326ec6e1f65d97bc61bb28fb",
+          "bytes": 4320
+        },
+        {
+          "name": "tunnel.mdpa",
+          "sha256": "8b8a5d0decc389006e4882a6d874c9cd4514ae3e77e8f8e153821fedd749ddcb",
+          "bytes": 4239981
+        },
+        {
+          "name": "tunnel_body.stl",
+          "sha256": "0c7e7ef0b714c503d35b5c57b35423b7992f62362a23089cfdc50d99f3a2e5ea",
+          "bytes": 1193203
+        },
+        {
+          "name": "tunnel_case.mdpa",
+          "sha256": "52779e25a0d7c39ed0bc47b197ddf08c8660932a2909ba7cc8899ca3a55bcc00",
+          "bytes": 4239924
+        },
+        {
+          "name": "verification.json",
+          "sha256": "be2272ecabe6b79ce5b148ee48ee9b9a4ea9363d12e104b943a008d6fe19e338",
+          "bytes": 2750
+        },
+        {
+          "name": "README.md",
+          "sha256": "91ff3073a89d6c09677383800301b1693507bcdd32b185624bcad2c672eb8a32",
+          "bytes": 6960
+        }
+      ]
+    },
+    {
+      "folder": "native",
+      "id": "beam_eigenvalue_analysis",
+      "title": "Cantilever frequencies",
+      "family": "Structural mechanics",
+      "bytes": 61134,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": ".kratos/problemtypes/example.js",
+          "bytes": 8392,
+          "sha256": "5b6cf17d0d1f82aa8e858a39954683551fab1b5d84c4827191eb9c4259edf4bb"
+        },
+        {
+          "name": "MainKratos.py",
+          "bytes": 16443,
+          "sha256": "0dcc8f6c0f0c5ef928ea69ab91df22cf47a4980e15f3efc3fd7e0ddca5ea56fc"
+        },
+        {
+          "name": "ProjectParameters.json",
+          "bytes": 3278,
+          "sha256": "35e643b056e1d4c97ebe3d8efbf649622479c3093084ab572d0f6ddffc2a234a"
+        },
+        {
+          "name": "README.md",
+          "bytes": 1145,
+          "sha256": "cf49c6d5794418443e66fd2eb9b1db64968981fdff7369a4d83a3f12a0bf23cd"
+        },
+        {
+          "name": "StructuralMaterials.json",
+          "bytes": 645,
+          "sha256": "1ffcd743e02af585d13d45346a97e1935c57705add160bd2add4e16da40c5f6f"
+        },
+        {
+          "name": "kkss-preparation-v1.json",
+          "bytes": 5440,
+          "sha256": "912820d42a69540300324b789d192df28a68042047896da592fc98dd953b4186"
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "bytes": 995,
+          "sha256": "95933cc5328a0d55ca41664b2ac8082b257a605f289fbe5de44d2b6395ef11f2"
+        },
+        {
+          "name": "mesh.mdpa",
+          "bytes": 18484,
+          "sha256": "3bbb015d2580c3842c380ae6479993cacf8d6d5dbccc1fa0742cb78f0a019322"
+        },
+        {
+          "name": "model.step",
+          "bytes": 2041,
+          "sha256": "4ecb6b05a881c335068b5730ad43c225a609084b641c6f862f5b9507d9826d5a"
+        },
+        {
+          "name": "model.step.parts.json",
+          "bytes": 718,
+          "sha256": "624c2206879f7a313a3ae64688af3643b0006c2235f4913ebbcbc6922edf61f8"
+        },
+        {
+          "name": "verification.json",
+          "bytes": 1254,
+          "sha256": "d37d04558e96e7da0f09f9e39ed58cac635063a5707fcf05193e94f5d35c58a6"
+        },
+        {
+          "name": "LICENSE",
+          "bytes": 1721,
+          "sha256": "192f1bb016fe6e64589f29175f79f22f7cd568444cb314207baa16472cbb6569",
+          "shared": true
+        },
+        {
+          "name": "NOTICE.md",
+          "bytes": 578,
+          "sha256": "f178165f448f37af7fbdf7487110fe8734ac29b362fef29263c7c7609a7b30f3",
+          "shared": true
+        }
+      ]
+    },
+    {
+      "folder": "native",
+      "id": "beam_nonlinear_cantilever",
+      "title": "Nonlinear cantilever",
+      "family": "Structural mechanics",
+      "bytes": 50741,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": ".kratos/problemtypes/example.js",
+          "bytes": 9955,
+          "sha256": "26a6c269208ed4cc6f4271b78effaf16e0ec6d74bd93de216ae51532b5dc919b"
+        },
+        {
+          "name": "MainKratos.py",
+          "bytes": 16443,
+          "sha256": "0dcc8f6c0f0c5ef928ea69ab91df22cf47a4980e15f3efc3fd7e0ddca5ea56fc"
+        },
+        {
+          "name": "ProjectParameters.json",
+          "bytes": 5498,
+          "sha256": "36f8d0416cec3a127bc0d44a145b00874381a440465deeb41a21d95207fdb198"
+        },
+        {
+          "name": "README.md",
+          "bytes": 883,
+          "sha256": "219bd36c84e3d9fb525c6531c4f569e7f60ffb0b4a9355c1d1593586d369c743"
+        },
+        {
+          "name": "StructuralMaterials.json",
+          "bytes": 673,
+          "sha256": "b3fad8d66e24d89c930a114fabdfe17d6eecfbec687e8da56357cc24864c3738"
+        },
+        {
+          "name": "kkss-preparation-v1.json",
+          "bytes": 7651,
+          "sha256": "6a42cd07c73e3498c0758a1dfad61b9f9247a2ece23449a2eb747ac0d70606e9"
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "bytes": 1288,
+          "sha256": "beae434b61c9fd929e9f8fbf1a9407de8e2bae38fdc7de32be6f9a9b48f92aba"
+        },
+        {
+          "name": "mesh.mdpa",
+          "bytes": 1984,
+          "sha256": "66dbde31443d4036540ea7bf9d3568e79b2c2a0a1807d050d94203706f636131"
+        },
+        {
+          "name": "model.step",
+          "bytes": 2041,
+          "sha256": "0d261b1e1b0d3b569de22c190f54861da366b3c32cc911b7225d7ca81dfb04d5"
+        },
+        {
+          "name": "model.step.parts.json",
+          "bytes": 718,
+          "sha256": "494c1a75bbbbd170c31a3747d38acc33659771933877e04bbc3a14434cb1dc40"
+        },
+        {
+          "name": "verification.json",
+          "bytes": 1308,
+          "sha256": "347738837242bfe697a4d3b76ae1f937c0f45a81f980a1b5e3f813261bb36703"
+        },
+        {
+          "name": "LICENSE",
+          "bytes": 1721,
+          "sha256": "192f1bb016fe6e64589f29175f79f22f7cd568444cb314207baa16472cbb6569",
+          "shared": true
+        },
+        {
+          "name": "NOTICE.md",
+          "bytes": 578,
+          "sha256": "f178165f448f37af7fbdf7487110fe8734ac29b362fef29263c7c7609a7b30f3",
+          "shared": true
+        }
+      ]
+    },
+    {
+      "folder": "native",
+      "id": "beam_roll_up",
+      "title": "Beam roll-up",
+      "family": "Structural mechanics",
+      "bytes": 50401,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": ".kratos/problemtypes/example.js",
+          "bytes": 10110,
+          "sha256": "569ff606bac1b0135d75af413dd8af6bd19044bed46acd905103d01a2db1aeb6"
+        },
+        {
+          "name": "MainKratos.py",
+          "bytes": 16443,
+          "sha256": "0dcc8f6c0f0c5ef928ea69ab91df22cf47a4980e15f3efc3fd7e0ddca5ea56fc"
+        },
+        {
+          "name": "ProjectParameters.json",
+          "bytes": 5238,
+          "sha256": "d83de3bf88e29f9cb57882a6e4fc19c9d9ec2a539b05cbd3ce083d47bb579459"
+        },
+        {
+          "name": "README.md",
+          "bytes": 784,
+          "sha256": "2d4216206d68ae192a732062c1911d54b4678ea9156179271a640c19afefe0ae"
+        },
+        {
+          "name": "StructuralMaterials.json",
+          "bytes": 723,
+          "sha256": "b3d470c116ee146faf8835821a7c122c0698c2c679be1b478f4cbb5d2360a67e"
+        },
+        {
+          "name": "kkss-preparation-v1.json",
+          "bytes": 7444,
+          "sha256": "06608e974ba2892acce47abe96897e3c46c80672f8867fd68ee3eb97304c4d13"
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "bytes": 1317,
+          "sha256": "1a3bf656c779d9723fb55de9e68a6ebc73e43a1c88d84303c39e57a337543be6"
+        },
+        {
+          "name": "mesh.mdpa",
+          "bytes": 1998,
+          "sha256": "ca5582d9ba95fb216402cf18db7910d4386e220ae36f364386c439e2ff28f2cd"
+        },
+        {
+          "name": "model.step",
+          "bytes": 2041,
+          "sha256": "a18b02e6b508ef5fe860c0a82e845cb97e66e2551e67315b77f35b2c1c34a654"
+        },
+        {
+          "name": "model.step.parts.json",
+          "bytes": 718,
+          "sha256": "b2fcf0e7a6ad592d4f2594da6e9c3959c0983f3591b9094e354aa7237f7b2b0f"
+        },
+        {
+          "name": "verification.json",
+          "bytes": 1286,
+          "sha256": "80bf76b9fb482dc3a511485f9cc7b69496e54906441584933d1debd820d70828"
+        },
+        {
+          "name": "LICENSE",
+          "bytes": 1721,
+          "sha256": "192f1bb016fe6e64589f29175f79f22f7cd568444cb314207baa16472cbb6569",
+          "shared": true
+        },
+        {
+          "name": "NOTICE.md",
+          "bytes": 578,
+          "sha256": "f178165f448f37af7fbdf7487110fe8734ac29b362fef29263c7c7609a7b30f3",
+          "shared": true
+        }
+      ]
+    },
+    {
+      "folder": "native",
+      "id": "body_fitted_cylinder_100Re",
+      "title": "Flow past a cylinder at Re 100",
+      "family": "Fluid dynamics",
+      "bytes": 669326,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": ".kratos/problemtypes/example.js",
+          "bytes": 9731,
+          "sha256": "97545a4c82cb7d5e1ecd02ad0bea49654340536f72f7ed3ce5862fc808b13517"
+        },
+        {
+          "name": "FluidMaterials.json",
+          "bytes": 447,
+          "sha256": "c687935925d30f16dfcf77e6afc276bf08260c080b5b8448ae402ed40d9af5b2"
+        },
+        {
+          "name": "MainKratos.py",
+          "bytes": 16437,
+          "sha256": "e6e2a60ac64b585fc713f095e233d262469ee7b03cb0483ed292cb5faee98af7"
+        },
+        {
+          "name": "ProjectParameters.json",
+          "bytes": 6319,
+          "sha256": "3a258c242a1c5b1007a249e6f4e4d5a2ebf2dc7d3aa54077b63f7615fb787220"
+        },
+        {
+          "name": "README.md",
+          "bytes": 849,
+          "sha256": "5eabac5a5eee2e6d7637d239202f3f86e5398ef7158b58a7fcdee3f8040772c8"
+        },
+        {
+          "name": "kkss-preparation-v1.json",
+          "bytes": 8354,
+          "sha256": "62c307901e7de6b298b9646d730257d295ce663b944705be63b22c4e5e155b17"
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "bytes": 1364,
+          "sha256": "bdf79a76d7b91dcdf96506c1a018d0236039333c270144489e1e634529af7bd6"
+        },
+        {
+          "name": "mesh.mdpa",
+          "bytes": 615070,
+          "sha256": "354e7dfe040287757d7be083ab95ecbf875a89862e8441019a645e5cb227c28a"
+        },
+        {
+          "name": "model.step",
+          "bytes": 5968,
+          "sha256": "4a91f258f36002107977412771b5ab4821063f99f3ea426cc44751eedeaca50c"
+        },
+        {
+          "name": "model.step.parts.json",
+          "bytes": 1180,
+          "sha256": "2b02357db2f126d0a2490f9c68498ac1777a12c3788e17b25b187e0dbdbcc930"
+        },
+        {
+          "name": "verification.json",
+          "bytes": 1308,
+          "sha256": "ff53fd5bebf571032fd1ac00331aabe93a3a6929b0d951ff10e25738c913027e"
+        },
+        {
+          "name": "LICENSE",
+          "bytes": 1721,
+          "sha256": "192f1bb016fe6e64589f29175f79f22f7cd568444cb314207baa16472cbb6569",
+          "shared": true
+        },
+        {
+          "name": "NOTICE.md",
+          "bytes": 578,
+          "sha256": "f178165f448f37af7fbdf7487110fe8734ac29b362fef29263c7c7609a7b30f3",
+          "shared": true
+        }
+      ]
+    },
+    {
+      "folder": "native",
+      "id": "consolidation_2D",
+      "title": "Soil consolidation",
+      "family": "Poromechanics",
+      "bytes": 75707,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": ".kratos/problemtypes/example.js",
+          "bytes": 15705,
+          "sha256": "7251c1eb815d9aaa35a39263138f8e1a3012c28cfa63f73037abf477ef5c564e"
+        },
+        {
+          "name": "MainKratos.py",
+          "bytes": 16464,
+          "sha256": "7da7c8edfc24e858067338945ee316e706818a587264ee74250babf40c95858b"
+        },
+        {
+          "name": "PoroMaterials.json",
+          "bytes": 1377,
+          "sha256": "069fdfa02a654de10fbc2f2f33b1c2c566bfb9ff26f58be8ed27e6157b64adc3"
+        },
+        {
+          "name": "ProjectParameters.json",
+          "bytes": 8082,
+          "sha256": "a068a4ffeb7024570a11a577dfc007adf0f4bd8e9951046a93b426231ca9ab54"
+        },
+        {
+          "name": "README.md",
+          "bytes": 855,
+          "sha256": "05c4371cffddc77e71a7432c58c0eb0c729f45f6dcb44dc4e17f6b4754cba3d6"
+        },
+        {
+          "name": "kkss-preparation-v1.json",
+          "bytes": 10341,
+          "sha256": "13dc0f6451bdced31112af31eda2f719a9db5a9880978d8a3e3f94b72cc6fdea"
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "bytes": 1991,
+          "sha256": "e1b05baeb42190f26d9f835e724cc1497b7efa5eb5a271d94663dccf689425b2"
+        },
+        {
+          "name": "mesh.mdpa",
+          "bytes": 11589,
+          "sha256": "8398d4ba095a158b81f926e28f4ef04fbfcdc72a4b2819fa4e079705e7ad86fb"
+        },
+        {
+          "name": "model.step",
+          "bytes": 4562,
+          "sha256": "709ef4cf661f479ca47f2739d26b078b84f84f4cf2bde6436cd489c9ffcc2d1e"
+        },
+        {
+          "name": "model.step.parts.json",
+          "bytes": 1156,
+          "sha256": "dac86929e07a1fdf2483f006541b0035e06f3666e71b2a73a7f7897b36b12581"
+        },
+        {
+          "name": "verification.json",
+          "bytes": 1286,
+          "sha256": "b27cb4dbd7eb97496c04828290cfd309f6f44e90adf1ceaffec0a5db40714760"
+        },
+        {
+          "name": "LICENSE",
+          "bytes": 1721,
+          "sha256": "192f1bb016fe6e64589f29175f79f22f7cd568444cb314207baa16472cbb6569",
+          "shared": true
+        },
+        {
+          "name": "NOTICE.md",
+          "bytes": 578,
+          "sha256": "f178165f448f37af7fbdf7487110fe8734ac29b362fef29263c7c7609a7b30f3",
+          "shared": true
+        }
+      ]
+    },
+    {
+      "folder": "native",
+      "id": "low_mach_thermally_driven_cavity",
+      "title": "Thermally driven low-Mach cavity",
+      "family": "Fluid dynamics",
+      "bytes": 384649,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": ".kratos/problemtypes/example.js",
+          "bytes": 11023,
+          "sha256": "e352a63176b36a2237c4ea43e6233e79518282e8555c300090740c700c6ab054"
+        },
+        {
+          "name": "FluidMaterials.json",
+          "bytes": 556,
+          "sha256": "922279ad5edcba7fc0525dc2a0cb6a337fc44db487cb765798bb7991ec313f67"
+        },
+        {
+          "name": "MainKratos.py",
+          "bytes": 16464,
+          "sha256": "12b0f75008b9055af0ea3211c7a66dd73771e9aefaf77e496cf099730e085ac2"
+        },
+        {
+          "name": "ProjectParameters.json",
+          "bytes": 7067,
+          "sha256": "3521671e7b42b27906341dbcab6d5803a20bdc774a4aebe46d1cac80e51130e8"
+        },
+        {
+          "name": "README.md",
+          "bytes": 898,
+          "sha256": "d89c914fbb15dc16bf8a06012474ce473a3755703cacbd409ccbe140cdfb393b"
+        },
+        {
+          "name": "cavity_analysis.py",
+          "bytes": 1076,
+          "sha256": "c1be938daeeddfe67689257eb5de4d299edbb450bc0bd7cd30fce6db59a61462"
+        },
+        {
+          "name": "kkss-preparation-v1.json",
+          "bytes": 9230,
+          "sha256": "4c7df13b3e3960c82bdea31d51d6fe4d5d73906726ec2334192dcb2ccf8b31ef"
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "bytes": 1528,
+          "sha256": "aaefe7414903f8a3593fb844d7033a73b933c54785d616fbf3251552118a2a8b"
+        },
+        {
+          "name": "mesh.mdpa",
+          "bytes": 327332,
+          "sha256": "0aadc3a3f076a0ab4a88ab9c2a0e2e84f778fa933f7f0858784b6d673718a833"
+        },
+        {
+          "name": "model.step",
+          "bytes": 4562,
+          "sha256": "2427a75615433f2cfa2069da6ddf452d9249f67ef74523472509fadd9c522e57"
+        },
+        {
+          "name": "model.step.parts.json",
+          "bytes": 1156,
+          "sha256": "95338ed801a9ccdcfdc4876bde3e7143beb33725d9c99497a6f84134c2224f79"
+        },
+        {
+          "name": "verification.json",
+          "bytes": 1458,
+          "sha256": "052d32b00f1a7aeaea998c6c432d419dd94cfce1ea4a3ac4928705de9113d1cc"
+        },
+        {
+          "name": "LICENSE",
+          "bytes": 1721,
+          "sha256": "192f1bb016fe6e64589f29175f79f22f7cd568444cb314207baa16472cbb6569",
+          "shared": true
+        },
+        {
+          "name": "NOTICE.md",
+          "bytes": 578,
+          "sha256": "f178165f448f37af7fbdf7487110fe8734ac29b362fef29263c7c7609a7b30f3",
+          "shared": true
+        }
+      ]
+    },
+    {
+      "folder": "native",
+      "id": "naca0012_potential_incompressible_flow",
+      "title": "Incompressible NACA 0012",
+      "family": "Potential flow",
+      "bytes": 537954,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": ".kratos/problemtypes/example.js",
+          "bytes": 7150,
+          "sha256": "1a3f10ae8c91837e0c3d7c719cc14c0118084a44dcd1139a1cec0bdfedd55a39"
+        },
+        {
+          "name": "MainKratos.py",
+          "bytes": 16476,
+          "sha256": "2cbef42388deda3aed62b2c83fce5346630b71ddc7e2bac010670a158abd810e"
+        },
+        {
+          "name": "Materials.json",
+          "bytes": 25,
+          "sha256": "6d16aee01d82f777f6f50d783bd226896ec92b3e75652d827c66be796055d211"
+        },
+        {
+          "name": "ProjectParameters.json",
+          "bytes": 5609,
+          "sha256": "cb94e477a5597760e8b4c9c1f477affa46572b9525eae864eb688972f8f385ce"
+        },
+        {
+          "name": "README.md",
+          "bytes": 929,
+          "sha256": "478ccb4c97143d2345ceb12816cd6934a19ebe5a9d8723fb84a1f359d0296d1d"
+        },
+        {
+          "name": "kkss-preparation-v1.json",
+          "bytes": 7120,
+          "sha256": "21d03459db599431bab98a0d4e10dc106207187a65e6adf1b8fd65b46a0a7719"
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "bytes": 697,
+          "sha256": "f63bdb632aeba1cc7f510937c42ed35d64f2fa308f526fdb429b2557dda4ebf4"
+        },
+        {
+          "name": "mesh.mdpa",
+          "bytes": 451022,
+          "sha256": "e3046cd532a2f00c2c3b577d224e0291237de06727c6d776aa600a2d0d459931"
+        },
+        {
+          "name": "model.step",
+          "bytes": 44508,
+          "sha256": "3e6f9be763ab54ddc6f867ca39ab84d8c2b033c022487182a987b8df7e4c4a76"
+        },
+        {
+          "name": "model.step.parts.json",
+          "bytes": 797,
+          "sha256": "15c0aedfe1acae8de245092686abf763d12ec7e342e1485932ab2eff6b919586"
+        },
+        {
+          "name": "verification.json",
+          "bytes": 1322,
+          "sha256": "f92b3c5731e63db760715d787ee6b85fff7aa2b6eceff9b376804a4d8411ee20"
+        },
+        {
+          "name": "LICENSE",
+          "bytes": 1721,
+          "sha256": "192f1bb016fe6e64589f29175f79f22f7cd568444cb314207baa16472cbb6569",
+          "shared": true
+        },
+        {
+          "name": "NOTICE.md",
+          "bytes": 578,
+          "sha256": "f178165f448f37af7fbdf7487110fe8734ac29b362fef29263c7c7609a7b30f3",
+          "shared": true
+        }
+      ]
+    },
+    {
+      "folder": "native",
+      "id": "naca0012_transonic_scheme",
+      "title": "Transonic NACA 0012",
+      "family": "Potential flow",
+      "bytes": 535131,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": ".kratos/problemtypes/example.js",
+          "bytes": 6188,
+          "sha256": "1f8b470cc9be4aee384b34271a72f6667ded74da3fabb4e752763ebd2408aee1"
+        },
+        {
+          "name": "MainKratos.py",
+          "bytes": 16476,
+          "sha256": "2cbef42388deda3aed62b2c83fce5346630b71ddc7e2bac010670a158abd810e"
+        },
+        {
+          "name": "Materials.json",
+          "bytes": 25,
+          "sha256": "6d16aee01d82f777f6f50d783bd226896ec92b3e75652d827c66be796055d211"
+        },
+        {
+          "name": "ProjectParameters.json",
+          "bytes": 4739,
+          "sha256": "136c0089b441e9c2ad89e73f9965a4512e8da269c648ee03fb0402ae6cc952da"
+        },
+        {
+          "name": "README.md",
+          "bytes": 930,
+          "sha256": "f2c1da5affc71327066ca172e4be1a65f6a3e656967cddeddcdd556b486d7892"
+        },
+        {
+          "name": "kkss-preparation-v1.json",
+          "bytes": 6250,
+          "sha256": "78db77a11bd5a7869bc2dfeb575a389fa4b1ad084e8a84d7ed7ca5274ce94724"
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "bytes": 586,
+          "sha256": "c2541bd90de0026c565f6d71e1bdcc916350db56812b9eda05549910aef9030d"
+        },
+        {
+          "name": "mesh.mdpa",
+          "bytes": 451022,
+          "sha256": "e3046cd532a2f00c2c3b577d224e0291237de06727c6d776aa600a2d0d459931"
+        },
+        {
+          "name": "model.step",
+          "bytes": 44508,
+          "sha256": "9d4b8f88e9e0e8bd7e12419f4209fd0548a059378f5f12e291b1da4c13aae00a"
+        },
+        {
+          "name": "model.step.parts.json",
+          "bytes": 797,
+          "sha256": "57acec39307deafe041f7c7888f3edb112dd8ad6b4a75b9405fda9621781ef48"
+        },
+        {
+          "name": "verification.json",
+          "bytes": 1311,
+          "sha256": "b40dd885fbd46106e10e060c564b442f59a1891df075f9af54d21c93040ab888"
+        },
+        {
+          "name": "LICENSE",
+          "bytes": 1721,
+          "sha256": "192f1bb016fe6e64589f29175f79f22f7cd568444cb314207baa16472cbb6569",
+          "shared": true
+        },
+        {
+          "name": "NOTICE.md",
+          "bytes": 578,
+          "sha256": "f178165f448f37af7fbdf7487110fe8734ac29b362fef29263c7c7609a7b30f3",
+          "shared": true
+        }
+      ]
+    },
+    {
+      "folder": "native",
+      "id": "press_fit_2D",
+      "title": "Planar press fit",
+      "family": "Contact mechanics",
+      "bytes": 80066,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": ".kratos/problemtypes/example.js",
+          "bytes": 11204,
+          "sha256": "1a4c20b120f7041d723e9acb2eb07afb609714adae414423a76e4139c2776a3e"
+        },
+        {
+          "name": "MainKratos.py",
+          "bytes": 16510,
+          "sha256": "c82ec8096cc6f4aaca5f2395cd8dbcd320652818f49079e96a280f84d36ba6ae"
+        },
+        {
+          "name": "ProjectParameters.json",
+          "bytes": 7112,
+          "sha256": "ecc62600762fee05a41c1b8aa71ea4febc83e68b7ddf4fc0755fc356f754b644"
+        },
+        {
+          "name": "README.md",
+          "bytes": 946,
+          "sha256": "b90c0fc8d57c0b2b55369ccfeeeeb66439191cd745459b21ff6e1c9498e25f73"
+        },
+        {
+          "name": "StructuralMaterials.json",
+          "bytes": 993,
+          "sha256": "ad077af0c487edd8b29e1f2bf317495079acce0edc2eb71a02dde420fce1458f"
+        },
+        {
+          "name": "kkss-preparation-v1.json",
+          "bytes": 8850,
+          "sha256": "02ddce5ebc6ec525e3bd163cfd2c651bf5f66c65b0f1b00b5f7b0561e148d2ee"
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "bytes": 1433,
+          "sha256": "dd712531b5b6e857ec85912119b534011f52c57928704cb6b5851d6f93b71016"
+        },
+        {
+          "name": "mesh.mdpa",
+          "bytes": 15368,
+          "sha256": "612e232b2f4e77d1a857ff11ef64238f4f5dca55bb2468a5a4af421308833b05"
+        },
+        {
+          "name": "model.step",
+          "bytes": 12330,
+          "sha256": "3d50aecb1c683884a675566bf7ab6293a247aa7655f1a24b5576e142bd20d7ae"
+        },
+        {
+          "name": "model.step.parts.json",
+          "bytes": 1636,
+          "sha256": "7739a5d42a21edaf6541a404332d40a6e7df9754e62014bad891baa91adfffa7"
+        },
+        {
+          "name": "verification.json",
+          "bytes": 1385,
+          "sha256": "c6cfe34113175d7f3d0b5276a13e32512d13aad7aa66c2729ad6fd00ddc6536d"
+        },
+        {
+          "name": "LICENSE",
+          "bytes": 1721,
+          "sha256": "192f1bb016fe6e64589f29175f79f22f7cd568444cb314207baa16472cbb6569",
+          "shared": true
+        },
+        {
+          "name": "NOTICE.md",
+          "bytes": 578,
+          "sha256": "f178165f448f37af7fbdf7487110fe8734ac29b362fef29263c7c7609a7b30f3",
+          "shared": true
+        }
+      ]
+    },
+    {
+      "folder": "native",
+      "id": "press_fit_3D",
+      "title": "Solid press fit",
+      "family": "Contact mechanics",
+      "bytes": 148918,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": ".kratos/problemtypes/example.js",
+          "bytes": 11959,
+          "sha256": "eda3cd267b93e51c827aa1edd359f3c4af95bab4d1128fe61291c87a541f6d6a"
+        },
+        {
+          "name": "MainKratos.py",
+          "bytes": 16510,
+          "sha256": "c82ec8096cc6f4aaca5f2395cd8dbcd320652818f49079e96a280f84d36ba6ae"
+        },
+        {
+          "name": "ProjectParameters.json",
+          "bytes": 7413,
+          "sha256": "85222da9421d89889935ab788157248173ec7e106c982849aa3274e77fc8eced"
+        },
+        {
+          "name": "README.md",
+          "bytes": 930,
+          "sha256": "c900d829ccbb73610e4bfaa3b1594d1d359fd765367c80e25e8b2e31587d62f4"
+        },
+        {
+          "name": "StructuralMaterials.json",
+          "bytes": 971,
+          "sha256": "a136f992a638d6d33454eae10f641da0f58b8b4314358772863cac77de550620"
+        },
+        {
+          "name": "kkss-preparation-v1.json",
+          "bytes": 9290,
+          "sha256": "8cce44a7f75cb6d3c20f01c3e7a868d728428c05463525f066ad250331a6f208"
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "bytes": 1598,
+          "sha256": "709836e8c34d069c60d4e7e31f3f7a44b08cec4a73b7d9b7157359713c9a66ab"
+        },
+        {
+          "name": "mesh.mdpa",
+          "bytes": 54716,
+          "sha256": "5294ad60f7e5cbd23ccf109d5fd2c50a40576979a4fae3e444bc1bebd4f9c01e"
+        },
+        {
+          "name": "model.step",
+          "bytes": 39937,
+          "sha256": "6f2bdb8deb1c5bcc09d49dd4006d92679dc6101775911965c6119472cee2a8f7"
+        },
+        {
+          "name": "model.step.parts.json",
+          "bytes": 1915,
+          "sha256": "b657d9e91e2b5445dfcf47d2eec9ea96fb844739d4909351fe269443e5b211cc"
+        },
+        {
+          "name": "verification.json",
+          "bytes": 1380,
+          "sha256": "29397acdf9fb3d69a9f09910ad2ba2a12443ad5743db751e2e59dcf5dcb83b9b"
+        },
+        {
+          "name": "LICENSE",
+          "bytes": 1721,
+          "sha256": "192f1bb016fe6e64589f29175f79f22f7cd568444cb314207baa16472cbb6569",
+          "shared": true
+        },
+        {
+          "name": "NOTICE.md",
+          "bytes": 578,
+          "sha256": "f178165f448f37af7fbdf7487110fe8734ac29b362fef29263c7c7609a7b30f3",
+          "shared": true
+        }
+      ]
+    },
+    {
+      "folder": "native",
+      "id": "self_contact",
+      "title": "Compression of an S-shaped strip",
+      "family": "Contact mechanics",
+      "bytes": 959509,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": ".kratos/problemtypes/example.js",
+          "bytes": 8018,
+          "sha256": "166c9327a326f47a16b25118898aab22e19b6d31d3ab693faebd599354c45b05"
+        },
+        {
+          "name": "MainKratos.py",
+          "bytes": 16510,
+          "sha256": "c82ec8096cc6f4aaca5f2395cd8dbcd320652818f49079e96a280f84d36ba6ae"
+        },
+        {
+          "name": "ProjectParameters.json",
+          "bytes": 5057,
+          "sha256": "954a4a055773a2879cc7515f3bcb1c282c2ccaec7443d3a0c0dcf51f6185c921"
+        },
+        {
+          "name": "README.md",
+          "bytes": 1028,
+          "sha256": "2fb66f8dfd51b314a0941f3bfe35a5607dc59172c79434a3b37bbd789eb26511"
+        },
+        {
+          "name": "StructuralMaterials.json",
+          "bytes": 503,
+          "sha256": "9820deeaac447fecd02ac642b07a3e99b9c042ff407527506d63aca54189bc31"
+        },
+        {
+          "name": "kkss-preparation-v1.json",
+          "bytes": 6781,
+          "sha256": "607ba2687444d9ab1ace06e06b12b4907a7abf0a3f8281c4f3e3f08a2bfa4ee8"
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "bytes": 947,
+          "sha256": "617d67326c714dbe3b26fd429848ef00c1d88b330ee523c0e621364af5a6e26c"
+        },
+        {
+          "name": "mesh.mdpa",
+          "bytes": 824314,
+          "sha256": "1a33fd1c0461423496278806cbcc64548b44c1a4d08d3642a7cdcf7fd5335e01"
+        },
+        {
+          "name": "model.step",
+          "bytes": 91455,
+          "sha256": "fe518a76d65dc2e72afdfa12e7c6f09d5e7c44d4dbe4bae0e6c5764475f1f809"
+        },
+        {
+          "name": "model.step.parts.json",
+          "bytes": 1213,
+          "sha256": "14afb411c0b0e4bfa210ab60342c06bddf1864fcf4e9956607ac597ff615a3dd"
+        },
+        {
+          "name": "verification.json",
+          "bytes": 1384,
+          "sha256": "e8e1f0f6350ce818a117878bc2e9d148877ce609c358a10b9ace2fc6a4779b28"
+        },
+        {
+          "name": "LICENSE",
+          "bytes": 1721,
+          "sha256": "192f1bb016fe6e64589f29175f79f22f7cd568444cb314207baa16472cbb6569",
+          "shared": true
+        },
+        {
+          "name": "NOTICE.md",
+          "bytes": 578,
+          "sha256": "f178165f448f37af7fbdf7487110fe8734ac29b362fef29263c7c7609a7b30f3",
+          "shared": true
+        }
+      ]
+    },
+    {
+      "folder": "native",
+      "id": "solitary_wave",
+      "title": "Solitary wave",
+      "family": "Shallow water",
+      "bytes": 537424,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": ".kratos/problemtypes/example.js",
+          "bytes": 8208,
+          "sha256": "71b3df021aaf1df50e9a2e7bfcd8828d9f090443526eaaec9cf72ebd74bbcb52"
+        },
+        {
+          "name": "MainKratos.py",
+          "bytes": 16436,
+          "sha256": "f1879af3a41a535442cc79e2f14f7845f3a7632f1247e7faa9ae5ae82e79d1cb"
+        },
+        {
+          "name": "ProjectParameters.json",
+          "bytes": 5949,
+          "sha256": "01d7d816e969bb59ee4eb754427985500f9978d8497df37ea5ca813a727d5e6f"
+        },
+        {
+          "name": "README.md",
+          "bytes": 843,
+          "sha256": "54eb135b01274d34573d017be7df438fe0119c57fd8a00ffe1350b4a187a7a3f"
+        },
+        {
+          "name": "TopographyMaterials.json",
+          "bytes": 314,
+          "sha256": "e99e9e4a5c556dcd0f5af1e46b98fd7a65fcdff6e7a8f7b39ff66ee411f4d643"
+        },
+        {
+          "name": "kkss-preparation-v1.json",
+          "bytes": 7540,
+          "sha256": "5b4e6181023315ce3fe9a9e4b3c195b7b9f7801c555ad2ad524c193d41da944e"
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "bytes": 1023,
+          "sha256": "803cb1d38073025c59ec2b5bfe0e46b98136e8c4f5a14328d6cba51c2252440e"
+        },
+        {
+          "name": "mesh.mdpa",
+          "bytes": 487727,
+          "sha256": "14dd40ba54123c2eb9b9993538dcd764034b82ae3f9fb5f0e12d1d820b98fdbe"
+        },
+        {
+          "name": "model.step",
+          "bytes": 4574,
+          "sha256": "ca9076b18ae2c4bd54a84daff7c3c1c0ecdf1060c620182c6b4e5393a930c4b9"
+        },
+        {
+          "name": "model.step.parts.json",
+          "bytes": 1156,
+          "sha256": "cb5c224de8e655778988e681f2525e0afdf3b2130a7261860ebebccdd57d0712"
+        },
+        {
+          "name": "verification.json",
+          "bytes": 1355,
+          "sha256": "771d6bc9da2c58a5ce2e4008463a9c466ddf8c63c61c8a77549c21f44a492cf0"
+        },
+        {
+          "name": "LICENSE",
+          "bytes": 1721,
+          "sha256": "192f1bb016fe6e64589f29175f79f22f7cd568444cb314207baa16472cbb6569",
+          "shared": true
+        },
+        {
+          "name": "NOTICE.md",
+          "bytes": 578,
+          "sha256": "f178165f448f37af7fbdf7487110fe8734ac29b362fef29263c7c7609a7b30f3",
+          "shared": true
+        }
+      ]
+    },
+    {
+      "folder": "native",
+      "id": "undrained_soil_column_2D",
+      "title": "Undrained soil column",
+      "family": "Poromechanics",
+      "bytes": 77742,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": ".kratos/problemtypes/example.js",
+          "bytes": 16348,
+          "sha256": "bbd7d73fdcb6f2d06d396f36551d840cdfb5ebd6f8c320cd9268849191d3b8ab"
+        },
+        {
+          "name": "MainKratos.py",
+          "bytes": 16464,
+          "sha256": "7da7c8edfc24e858067338945ee316e706818a587264ee74250babf40c95858b"
+        },
+        {
+          "name": "PoroMaterials.json",
+          "bytes": 1390,
+          "sha256": "c158cb5d5991630ae46d4a553415c140c03ae4c96776546f31141b7c2847fe95"
+        },
+        {
+          "name": "ProjectParameters.json",
+          "bytes": 8377,
+          "sha256": "8ca13fdee67fc55ab27ed32f0f32d79a54d8f22349543caf1f64b9ae7cb110eb"
+        },
+        {
+          "name": "README.md",
+          "bytes": 889,
+          "sha256": "f6b99ddda5f2d6dca51acfab7c70d20971d972f8cd298cd0c0de2a8bc22a146a"
+        },
+        {
+          "name": "kkss-preparation-v1.json",
+          "bytes": 10774,
+          "sha256": "d77ec2c9a02c1481a765a55ba02fdb82af274e969ee02ce0c7bb5a7e1af7d414"
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "bytes": 2161,
+          "sha256": "8ef11bb54a643c7d869f9c393efa279e201cd383fbbbf11edc148c2ea0ecec33"
+        },
+        {
+          "name": "mesh.mdpa",
+          "bytes": 11998,
+          "sha256": "a086af8d9a080be90f4709f5de3e0633f0038ba6aac5c35661873b2c0088b651"
+        },
+        {
+          "name": "model.step",
+          "bytes": 4579,
+          "sha256": "754355873bc2eb936a741052d8b784f29e07ed02ae76ce9a5deb63614e34bb3c"
+        },
+        {
+          "name": "model.step.parts.json",
+          "bytes": 1156,
+          "sha256": "c75b89a73e0d79d6569646446d017b582bf5ce61d8622b4de452c7faf1bfff99"
+        },
+        {
+          "name": "verification.json",
+          "bytes": 1307,
+          "sha256": "491cead576c962cb0fd20ea1b4a7f6fe9fda8a14e2ad938f6a3ef96c029e0a04"
+        },
+        {
+          "name": "LICENSE",
+          "bytes": 1721,
+          "sha256": "192f1bb016fe6e64589f29175f79f22f7cd568444cb314207baa16472cbb6569",
+          "shared": true
+        },
+        {
+          "name": "NOTICE.md",
+          "bytes": 578,
+          "sha256": "f178165f448f37af7fbdf7487110fe8734ac29b362fef29263c7c7609a7b30f3",
+          "shared": true
+        }
+      ]
+    }
+  ]
+}
