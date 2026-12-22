@@ -1,0 +1,167 @@
+{
+    "analysis_stage": "KratosMultiphysics.ShallowWaterApplication.shallow_water_analysis",
+    "problem_data": {
+        "problem_name": "mesh",
+        "parallel_type": "OpenMP",
+        "echo_level": 1,
+        "start_time": 0,
+        "end_time": 60
+    },
+    "solver_settings": {
+        "solver_type": "boussinesq_solver",
+        "model_part_name": "main_model_part",
+        "domain_size": 2,
+        "gravity": 9.81,
+        "time_integration_scheme": "Adams-Moulton",
+        "time_integration_order": 4,
+        "material_import_settings": {
+            "materials_filename": "TopographyMaterials.json"
+        },
+        "maximum_iterations": 5,
+        "echo_level": 0,
+        "stabilization_factor": 0.005,
+        "shock_capturing_factor": 0,
+        "linear_solver_settings": {
+            "solver_type": "amgcl"
+        },
+        "time_stepping": {
+            "automatic_time_step": true,
+            "adaptive_time_step": false,
+            "courant_number": 0.5
+        }
+    },
+    "processes": {
+        "topography_process_list": [
+            {
+                "kratos_module": "KratosMultiphysics.ShallowWaterApplication",
+                "python_module": "set_topography_process",
+                "Parameters": {
+                    "model_part_name": "main_model_part.Topography_topography1",
+                    "value": "-1.0"
+                }
+            },
+            {
+                "kratos_module": "KratosMultiphysics.ShallowWaterApplication",
+                "python_module": "set_topography_process",
+                "Parameters": {
+                    "model_part_name": "main_model_part.Topography_topography2",
+                    "value": "-1.0"
+                }
+            }
+        ],
+        "initial_conditions_process_list": [
+            {
+                "kratos_module": "KratosMultiphysics.ShallowWaterApplication.benchmarks",
+                "python_module": "solitary_wave_benchmark",
+                "Parameters": {
+                    "model_part_name": "main_model_part",
+                    "variables_list": [],
+                    "exact_variables_list": [],
+                    "error_variables_list": [],
+                    "benchmark_settings": {
+                        "boundary_model_part_name": "main_model_part.ImposedVelocity_left",
+                        "wave_specifications": {
+                            "wave_theory": "boussinesq",
+                            "get_depth_from_model_part": true,
+                            "amplitude": 0.1,
+                            "x_shift": 0,
+                            "t_shift": 0
+                        }
+                    }
+                }
+            }
+        ],
+        "boundary_conditions_process_list": [
+            {
+                "python_module": "assign_vector_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "Parameters": {
+                    "model_part_name": "main_model_part.ImposedVelocity_walls",
+                    "variable_name": "VELOCITY",
+                    "interval": [
+                        0,
+                        "End"
+                    ],
+                    "constrained": [
+                        false,
+                        true,
+                        false
+                    ],
+                    "value": [
+                        null,
+                        0,
+                        null
+                    ]
+                }
+            },
+            {
+                "python_module": "assign_vector_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "Parameters": {
+                    "model_part_name": "main_model_part.ImposedVelocity_right",
+                    "variable_name": "VELOCITY",
+                    "interval": [
+                        0,
+                        "End"
+                    ],
+                    "constrained": [
+                        true,
+                        false,
+                        false
+                    ],
+                    "value": [
+                        0,
+                        null,
+                        null
+                    ]
+                }
+            }
+        ],
+        "auxiliary_process_list": [
+            {
+                "python_module": "timer_process",
+                "kratos_module": "KratosMultiphysics"
+            }
+        ]
+    },
+    "output_processes": {
+        "gid_output": [],
+        "vtk_output": [
+            {
+                "python_module": "vtk_output_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "VtkOutputProcess",
+                "help": "This process writes postprocessing files for Paraview",
+                "Parameters": {
+                    "model_part_name": "main_model_part",
+                    "output_control_type": "step",
+                    "output_interval": 50,
+                    "file_format": "ascii",
+                    "output_precision": 7,
+                    "output_sub_model_parts": false,
+                    "output_path": "vtk_output",
+                    "save_output_files_in_folder": true,
+                    "nodal_solution_step_data_variables": [
+                        "FREE_SURFACE_ELEVATION",
+                        "VELOCITY",
+                        "TOPOGRAPHY"
+                    ],
+                    "nodal_data_value_variables": [],
+                    "element_data_value_variables": [],
+                    "condition_data_value_variables": [],
+                    "gauss_point_variables_extrapolated_to_nodes": []
+                }
+            }
+        ]
+    },
+    "modelers": [
+        {
+            "kratos_module": "KratosMultiphysics",
+            "modeler_name": "import_mdpa_modeler",
+            "Parameters": {
+                "model_part_name": "main_model_part",
+                "input_filename": "mesh"
+            }
+        }
+    ]
+}

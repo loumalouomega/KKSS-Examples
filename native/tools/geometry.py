@@ -1,0 +1,160 @@
+"""Reconstruct reference geometry in KKSS millimetres. Run after build.mjs."""
+
+import collections
+import itertools
+import re
+from pathlib import Path
+
+from OCP.BRep import BRep_Builder
+from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeEdge as Edge
+from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeFace as Face
+from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeWire as Wire
+from OCP.BRepCheck import BRepCheck_Analyzer
+from OCP.BRepPrimAPI import BRepPrimAPI_MakePrism
+from OCP.GeomAPI import GeomAPI_Interpolate
+from OCP.gp import gp_Ax2, gp_Circ, gp_Dir, gp_Pnt, gp_Vec
+from OCP.IFSelect import IFSelect_RetDone
+from OCP.STEPControl import STEPControl_AsIs, STEPControl_Writer
+from OCP.TColgp import TColgp_HArray1OfPnt
+from OCP.TopoDS import TopoDS_Compound
+
+
+def nodes(text):
+    return {
+        int(i): tuple(map(float, p))
+        for l in text.split("Begin Nodes")[1].split("End Nodes")[0].strip().splitlines()
+        if l.strip()
+        for i, *p in [l.split()]
+    }
+
+
+def outline(text, pts):
+    counts = collections.Counter()
+    for line in (
+        text.split("Begin Elements")[1].split("End Elements")[0].splitlines()[1:]
+    ):
+        face = [int(i) for i in line.split()[2:] if pts[int(i)][2] < 1e-7]
+        if len(face) == 3:
+            counts.update(itertools.combinations(sorted(face), 2))
+    adj = collections.defaultdict(list)
+    for (a, b), count in counts.items():
+        if count == 1:
+            adj[a].append(b)
+            adj[b].append(a)
+    start = min(adj, key=lambda k: pts[k][:2])
+    ids = [start]
+    while len(ids) < len(adj):
+        ids.append(next(i for i in adj[ids[-1]] if i not in ids))
+    return [pts[i][:2] for i in ids]
+
+
+def point(x, y):
+    return gp_Pnt(x * 1000, y * 1000, 0)
+
+
+def segment(samples):
+    if len(samples) == 2:
+        return Edge(*(point(*p) for p in samples)).Edge()
+    array = TColgp_HArray1OfPnt(1, len(samples))
+    for i, p in enumerate(samples, 1):
+        array.SetValue(i, point(*p))
+    curve = GeomAPI_Interpolate(array, False, 1e-8)
+    curve.Perform()
+    return Edge(curve.Curve()).Edge()
+
+
+def wire(paths):
+    result = Wire()
+    for path in paths:
+        result.Add(segment(path))
+    return result.Wire()
+
+
+def polygon(*pts):
+    return wire(zip_pairs(pts))
+
+
+def zip_pairs(pts):
+    return zip(pts, pts[1:] + pts[:1])
+
+
+def rectangle(w, h, bottom=0):
+    return polygon((0, bottom), (w, bottom), (w, h), (0, h))
+
+
+def prism(face, depth):
+    return BRepPrimAPI_MakePrism(face, gp_Vec(0, 0, 1000 * depth)).Shape()
+
+
+def geometry(name, text):
+    if name.startswith("beam"):
+        return segment([(0, 0), (2 if "cantilever" in name else 1, 0)])
+    if name.startswith("press_fit"):
+        result = TopoDS_Compound()
+        builder = BRep_Builder()
+        builder.MakeCompound(result)
+        base = polygon((0, 0), (1.9, 0), (1.9, 0.3), (1, 0.3), (0.8, 0.25), (0, 0.25))
+        for loop in [base, rectangle(0.45, 0.45, 0.25)]:
+            face = Face(loop).Face()
+            builder.Add(result, prism(face, 0.25) if name.endswith("3D") else face)
+        return result
+    if name == "self_contact":
+        # The end section contains two curved bends and eight straight runs.
+        section = outline(text, nodes(text))
+        if len(section) != 280:
+            raise ValueError("Unexpected strip topology")
+        section += section[:14]
+        breaks = [13, 42, 43, 72, 96, 127, 153, 182, 183, 212, 236, 267, 293]
+        paths = []
+        for i, j in itertools.pairwise(breaks):
+            a, b = section[i], section[j]
+            paths.append(
+                [a, b]
+                if min(abs(a[k] - b[k]) for k in (0, 1)) < 1e-8 and j - i in (1, 29, 31)
+                else section[i : j + 1]
+            )
+        return prism(Face(wire(paths)).Face(), 0.1)
+    if name.startswith("naca"):
+        pts = nodes(text)
+        ids = (
+            text.split("Begin SubModelPart Body2D_Body")[1]
+            .split("Begin SubModelPartNodes")[1]
+            .split("End SubModelPartNodes")[0]
+        )
+        body = [pts[int(i)][:2] for i in ids.split()]
+        ends = [min(body), max(body)]
+        upper = sorted(ends + [p for p in body if p not in ends and p[1] > 0])
+        lower = sorted(
+            ends + [p for p in body if p not in ends and p[1] <= 0], reverse=True
+        )
+        face = Face(polygon((-50, -50), (50, -50), (50, 50), (-50, 50)))
+        face.Add(wire([upper, lower]))
+        return face.Face()
+    if name.startswith("body_fitted"):
+        face = Face(rectangle(5, 1))
+        axis = gp_Ax2(point(1.25, 0.5), gp_Dir(0, 0, -1))
+        face.Add(Wire(Edge(gp_Circ(axis, 100)).Edge()).Wire())
+        return face.Face()
+    w, h = {
+        "solitary_wave": (200, 1),
+        "undrained_soil_column_2D": (1, 30),
+        "consolidation_2D": (1, 1),
+        "low_mach_thermally_driven_cavity": (1, 1),
+    }[name]
+    return Face(rectangle(w, h)).Face()
+
+
+for mesh in sorted(Path("native").glob("*/mesh.mdpa")):
+    shape = geometry(mesh.parent.name, mesh.read_text())
+    if not BRepCheck_Analyzer(shape).IsValid():
+        raise ValueError(mesh)
+    step = mesh.with_name("model.step")
+    writer = STEPControl_Writer()
+    writer.Transfer(shape, STEPControl_AsIs)
+    if writer.Write(str(step)) != IFSelect_RetDone:
+        raise ValueError(step)
+    step.write_text(
+        re.sub(
+            r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d", "2000-01-01T00:00:00", step.read_text()
+        ).replace(" \n", "\n")
+    )

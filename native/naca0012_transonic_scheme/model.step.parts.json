@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "source": "model.step",
+  "parts": [
+    {
+      "id": "279fc403-754c-4b07-bc8e-bfc2485cfc3c",
+      "name": "Domain",
+      "color": "#e6194b",
+      "volumes": [],
+      "surfaces": [
+        "face-0"
+      ],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "c1b9140f-4ede-4c38-8666-59173144302e",
+      "name": "FarField",
+      "color": "#3cb44b",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [
+        "edge-0",
+        "edge-1",
+        "edge-2",
+        "edge-3"
+      ],
+      "points": []
+    },
+    {
+      "id": "b63e4b8e-37a3-4c1b-96fc-89e158928cc6",
+      "name": "Airfoil",
+      "color": "#4363d8",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [
+        "edge-4",
+        "edge-5"
+      ],
+      "points": []
+    }
+  ]
+}

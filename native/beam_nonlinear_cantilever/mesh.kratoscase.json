@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "problemtypeId": "example_beam_nonlinear_cantilever",
+  "values": {
+    "problem": {
+      "endTime": 1,
+      "timeStep": 0.0005
+    }
+  },
+  "assignments": [
+    {
+      "conditionId": "bc0",
+      "smpPath": "DISPLACEMENT_dirichletXYZ",
+      "values": {
+        "value_x": 0,
+        "value_y": 0,
+        "value_z": 0
+      }
+    },
+    {
+      "conditionId": "bc1",
+      "smpPath": "DISPLACEMENT_dirichletZ",
+      "values": {
+        "value_z": 0
+      }
+    },
+    {
+      "conditionId": "bc2",
+      "smpPath": "ROTATION_dirrot",
+      "values": {
+        "value_x": 0,
+        "value_y": 0,
+        "value_z": 0
+      }
+    },
+    {
+      "conditionId": "bc3",
+      "smpPath": "PointLoad2D_neumann",
+      "values": {
+        "modulus": "1000*t"
+      }
+    }
+  ],
+  "materials": [
+    {
+      "lawId": "material1",
+      "smpPath": "Parts_structure",
+      "values": {
+        "DENSITY": 7850,
+        "YOUNG_MODULUS": 210000000000,
+        "POISSON_RATIO": 0.3,
+        "CROSS_AREA": 0.01,
+        "TORSIONAL_INERTIA": 0.00001,
+        "I22": 0.00001,
+        "I33": 0.00001
+      }
+    }
+  ],
+  "output": {
+    "format": "ascii",
+    "controlType": "step",
+    "interval": 100,
+    "nodalVariables": [
+      "DISPLACEMENT",
+      "ROTATION"
+    ]
+  }
+}

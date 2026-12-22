@@ -1,0 +1,260 @@
+{
+  "version": 1,
+  "producer": {
+    "name": "vscode-mdpa.case-generator",
+    "source": "js",
+    "scriptRevision": "0dcc8f6c0f0c5ef928ea69ab91df22cf47a4980e15f3efc3fd7e0ddca5ea56fc"
+  },
+  "problemtype": "example_beam_roll_up",
+  "sourceMesh": {
+    "name": "mesh.mdpa",
+    "revision": "ca5582d9ba95fb216402cf18db7910d4386e220ae36f364386c439e2ff28f2cd"
+  },
+  "solverMesh": {
+    "name": "mesh.mdpa",
+    "revision": "ca5582d9ba95fb216402cf18db7910d4386e220ae36f364386c439e2ff28f2cd"
+  },
+  "primaryDocument": "ProjectParameters.json",
+  "driverScript": "MainKratos.py",
+  "applications": [
+    "StructuralMechanicsApplication"
+  ],
+  "settings": {
+    "version": 1,
+    "problemtypeId": "example_beam_roll_up",
+    "values": {
+      "problem": {
+        "endTime": 1500,
+        "timeStep": 1
+      }
+    },
+    "assignments": [
+      {
+        "conditionId": "bc0",
+        "smpPath": "DISPLACEMENT_dirichletXYZ",
+        "values": {
+          "value_x": 0,
+          "value_y": 0,
+          "value_z": 0
+        }
+      },
+      {
+        "conditionId": "bc1",
+        "smpPath": "DISPLACEMENT_dirichletZ",
+        "values": {
+          "value_z": 0
+        }
+      },
+      {
+        "conditionId": "bc2",
+        "smpPath": "ROTATION_dirrot",
+        "values": {
+          "value_x": 0,
+          "value_y": 0,
+          "value_z": 0
+        }
+      },
+      {
+        "conditionId": "bc3",
+        "smpPath": "PointLoad3D_neumann",
+        "values": {
+          "value_x": 0,
+          "value_y": 0,
+          "value_z": "25000*t"
+        }
+      }
+    ],
+    "materials": [
+      {
+        "smpPath": "Parts_structure",
+        "lawId": "material1",
+        "values": {
+          "DENSITY": 7850,
+          "YOUNG_MODULUS": 210000000000,
+          "POISSON_RATIO": 0.3,
+          "CROSS_AREA": 0.01,
+          "TORSIONAL_INERTIA": 0.00001,
+          "I22": 0.00001,
+          "I33": 0.00001
+        }
+      }
+    ],
+    "output": {
+      "format": "ascii",
+      "controlType": "step",
+      "interval": 25,
+      "nodalVariables": [
+        "DISPLACEMENT",
+        "ROTATION"
+      ]
+    }
+  },
+  "settingsRevision": "5612a1338f68c6e730f8654dd8cbcb901d240f0cd49bfa15aba87837de903ecb",
+  "effectiveParameters": {
+    "analysis_stage": "KratosMultiphysics.StructuralMechanicsApplication.structural_mechanics_analysis",
+    "problem_data": {
+      "problem_name": "mesh",
+      "parallel_type": "OpenMP",
+      "echo_level": 1,
+      "start_time": 0,
+      "end_time": 1500
+    },
+    "solver_settings": {
+      "solver_type": "Static",
+      "echo_level": 0,
+      "analysis_type": "non_linear",
+      "model_import_settings": {
+        "input_type": "mdpa",
+        "input_filename": "mesh"
+      },
+      "material_import_settings": {
+        "materials_filename": "StructuralMaterials.json"
+      },
+      "line_search": false,
+      "compute_reactions": true,
+      "convergence_criterion": "displacement_criterion",
+      "displacement_relative_tolerance": 1e-12,
+      "displacement_absolute_tolerance": 1e-12,
+      "residual_relative_tolerance": 1e-12,
+      "residual_absolute_tolerance": 1e-12,
+      "max_iteration": 100,
+      "rotation_dofs": true,
+      "model_part_name": "Structure",
+      "domain_size": 3,
+      "time_stepping": {
+        "time_step": 1
+      }
+    },
+    "processes": {
+      "constraints_process_list": [
+        {
+          "python_module": "assign_vector_variable_process",
+          "kratos_module": "KratosMultiphysics",
+          "help": "This process fixes the selected components of a given vector variable",
+          "process_name": "AssignVectorVariableProcess",
+          "Parameters": {
+            "model_part_name": "Structure.DISPLACEMENT_dirichletXYZ",
+            "variable_name": "DISPLACEMENT",
+            "value": [
+              0,
+              0,
+              0
+            ],
+            "interval": [
+              0,
+              "End"
+            ]
+          }
+        },
+        {
+          "python_module": "assign_vector_variable_process",
+          "kratos_module": "KratosMultiphysics",
+          "help": "This process fixes the selected components of a given vector variable",
+          "process_name": "AssignVectorVariableProcess",
+          "Parameters": {
+            "model_part_name": "Structure.DISPLACEMENT_dirichletZ",
+            "variable_name": "DISPLACEMENT",
+            "value": [
+              null,
+              null,
+              0
+            ],
+            "interval": [
+              0,
+              "End"
+            ]
+          }
+        },
+        {
+          "python_module": "assign_vector_variable_process",
+          "kratos_module": "KratosMultiphysics",
+          "help": "This process fixes the selected components of a given vector variable",
+          "process_name": "AssignVectorVariableProcess",
+          "Parameters": {
+            "model_part_name": "Structure.ROTATION_dirrot",
+            "variable_name": "ROTATION",
+            "value": [
+              0,
+              0,
+              0
+            ],
+            "interval": [
+              0,
+              "End"
+            ]
+          }
+        }
+      ],
+      "loads_process_list": [
+        {
+          "python_module": "assign_vector_variable_process",
+          "kratos_module": "KratosMultiphysics",
+          "process_name": "AssignVectorVariableProcess",
+          "Parameters": {
+            "model_part_name": "Structure.PointLoad3D_neumann",
+            "variable_name": "POINT_MOMENT",
+            "constrained": false,
+            "value": [
+              0,
+              0,
+              "25000*t"
+            ]
+          }
+        }
+      ]
+    },
+    "output_processes": {
+      "gid_output": [],
+      "vtk_output": [
+        {
+          "python_module": "vtk_output_process",
+          "kratos_module": "KratosMultiphysics",
+          "process_name": "VtkOutputProcess",
+          "help": "This process writes postprocessing files for Paraview",
+          "Parameters": {
+            "model_part_name": "Structure",
+            "output_control_type": "step",
+            "output_interval": 25,
+            "file_format": "ascii",
+            "output_precision": 7,
+            "output_sub_model_parts": false,
+            "output_path": "vtk_output",
+            "save_output_files_in_folder": true,
+            "nodal_solution_step_data_variables": [
+              "DISPLACEMENT",
+              "ROTATION"
+            ],
+            "nodal_data_value_variables": [],
+            "element_data_value_variables": [],
+            "condition_data_value_variables": [],
+            "gauss_point_variables_extrapolated_to_nodes": []
+          }
+        }
+      ]
+    }
+  },
+  "units": {
+    "state": "undeclared",
+    "reason": "This case has no declared unit system. Mesh, material and load values must use consistent units; no conversion was inferred."
+  },
+  "findings": [
+    {
+      "severity": "warning",
+      "message": "Problemtype \"example_beam_roll_up\" does not support domain size 2; using 3."
+    }
+  ],
+  "inputs": [
+    {
+      "name": "ProjectParameters.json",
+      "revision": "d83de3bf88e29f9cb57882a6e4fc19c9d9ec2a539b05cbd3ce083d47bb579459"
+    },
+    {
+      "name": "StructuralMaterials.json",
+      "revision": "b3d470c116ee146faf8835821a7c122c0698c2c679be1b478f4cbb5d2360a67e"
+    },
+    {
+      "name": "MainKratos.py",
+      "revision": "0dcc8f6c0f0c5ef928ea69ab91df22cf47a4980e15f3efc3fd7e0ddca5ea56fc"
+    }
+  ]
+}

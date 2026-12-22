@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "source": "model.step",
+  "parts": [
+    {
+      "id": "e898091a-9d68-4a7e-8d82-462f97919a19",
+      "name": "Domain",
+      "color": "#e6194b",
+      "volumes": [],
+      "surfaces": [
+        "face-0"
+      ],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "c4a16f4c-6eed-4c31-b68e-8ea55c31fb1f",
+      "name": "Walls",
+      "color": "#3cb44b",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [
+        "edge-0",
+        "edge-2"
+      ],
+      "points": []
+    },
+    {
+      "id": "1c191ded-54f1-4b4d-bcd8-ce5455997a29",
+      "name": "Outlet",
+      "color": "#4363d8",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [
+        "edge-1"
+      ],
+      "points": []
+    },
+    {
+      "id": "bfd51771-2921-4abf-ac17-2a3986218d44",
+      "name": "Inlet",
+      "color": "#f58231",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [
+        "edge-3"
+      ],
+      "points": []
+    },
+    {
+      "id": "9c22f469-c051-479d-bc91-ba03b0abf283",
+      "name": "Cylinder",
+      "color": "#911eb4",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [
+        "edge-4"
+      ],
+      "points": []
+    }
+  ]
+}

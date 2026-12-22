@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "problemtypeId": "example_solitary_wave",
+  "values": {
+    "problem": {
+      "endTime": 60
+    }
+  },
+  "assignments": [
+    {
+      "conditionId": "bc0",
+      "smpPath": "Topography_topography1",
+      "values": {
+        "value": "-1.0"
+      }
+    },
+    {
+      "conditionId": "bc1",
+      "smpPath": "Topography_topography2",
+      "values": {
+        "value": "-1.0"
+      }
+    },
+    {
+      "conditionId": "bc2",
+      "smpPath": "ImposedVelocity_walls",
+      "values": {
+        "value_y": 0
+      }
+    },
+    {
+      "conditionId": "bc3",
+      "smpPath": "ImposedVelocity_right",
+      "values": {
+        "value_x": 0
+      }
+    }
+  ],
+  "materials": [
+    {
+      "lawId": "material1",
+      "smpPath": "ShallowWaterParts_channel",
+      "values": {
+        "MANNING": 0.009
+      }
+    }
+  ],
+  "output": {
+    "format": "ascii",
+    "controlType": "step",
+    "interval": 50,
+    "nodalVariables": [
+      "FREE_SURFACE_ELEVATION",
+      "VELOCITY",
+      "TOPOGRAPHY"
+    ]
+  }
+}

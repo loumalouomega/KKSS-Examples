@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "problemtypeId": "example_self_contact",
+  "values": {
+    "problem": {
+      "endTime": 0.54,
+      "timeStep": 0.54
+    }
+  },
+  "assignments": [
+    {
+      "conditionId": "bc0",
+      "smpPath": "DISPLACEMENT_Displacement_Auto1",
+      "values": {
+        "value_x": 0,
+        "value_y": 0,
+        "value_z": 0
+      }
+    },
+    {
+      "conditionId": "bc1",
+      "smpPath": "DISPLACEMENT_Displacement_Auto2",
+      "values": {
+        "value_x": 0,
+        "value_y": "-0.1*t",
+        "value_z": 0
+      }
+    }
+  ],
+  "materials": [
+    {
+      "lawId": "material1",
+      "smpPath": "Parts_Solid_Auto1",
+      "values": {
+        "DENSITY": 7850,
+        "YOUNG_MODULUS": 206900000000,
+        "POISSON_RATIO": 0.29
+      }
+    }
+  ],
+  "output": {
+    "format": "ascii",
+    "controlType": "step",
+    "interval": 1,
+    "nodalVariables": [
+      "DISPLACEMENT",
+      "REACTION",
+      "WEIGHTED_GAP"
+    ]
+  }
+}
