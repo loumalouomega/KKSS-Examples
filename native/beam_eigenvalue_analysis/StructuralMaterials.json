@@ -1,0 +1,23 @@
+{
+    "properties": [
+        {
+            "model_part_name": "Structure.Parts_domain",
+            "properties_id": 1,
+            "Material": {
+                "constitutive_law": {
+                    "name": "BeamConstitutiveLaw"
+                },
+                "Variables": {
+                    "DENSITY": 1.0,
+                    "YOUNG_MODULUS": 100000000.0,
+                    "POISSON_RATIO": 0.29,
+                    "CROSS_AREA": 1.0,
+                    "TORSIONAL_INERTIA": 0.01,
+                    "I22": 0.01,
+                    "I33": 1e-8
+                },
+                "Tables": {}
+            }
+        }
+    ]
+}

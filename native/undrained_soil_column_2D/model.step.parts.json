@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "source": "model.step",
+  "parts": [
+    {
+      "id": "1fb42810-c167-4230-860c-58c7eef580c0",
+      "name": "Domain",
+      "color": "#e6194b",
+      "volumes": [],
+      "surfaces": [
+        "face-0"
+      ],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "5dfb08b9-e760-421b-bbae-c38c733b2f23",
+      "name": "Bottom",
+      "color": "#3cb44b",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [
+        "edge-0"
+      ],
+      "points": []
+    },
+    {
+      "id": "f9f033f0-7c2b-45d0-8282-44d1cf0170c8",
+      "name": "Right",
+      "color": "#4363d8",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [
+        "edge-1"
+      ],
+      "points": []
+    },
+    {
+      "id": "746a2919-2356-48f5-80b9-29de08dc62cd",
+      "name": "Top",
+      "color": "#f58231",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [
+        "edge-2"
+      ],
+      "points": []
+    },
+    {
+      "id": "ddd06801-28d7-4f55-a1ed-b2b41b851921",
+      "name": "Left",
+      "color": "#911eb4",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [
+        "edge-3"
+      ],
+      "points": []
+    }
+  ]
+}

@@ -1,0 +1,286 @@
+{
+  "version": 1,
+  "producer": {
+    "name": "vscode-mdpa.case-generator",
+    "source": "js",
+    "scriptRevision": "e6e2a60ac64b585fc713f095e233d262469ee7b03cb0483ed292cb5faee98af7"
+  },
+  "problemtype": "example_body_fitted_cylinder_100Re",
+  "sourceMesh": {
+    "name": "mesh.mdpa",
+    "revision": "354e7dfe040287757d7be083ab95ecbf875a89862e8441019a645e5cb227c28a"
+  },
+  "solverMesh": {
+    "name": "mesh.mdpa",
+    "revision": "354e7dfe040287757d7be083ab95ecbf875a89862e8441019a645e5cb227c28a"
+  },
+  "primaryDocument": "ProjectParameters.json",
+  "driverScript": "MainKratos.py",
+  "applications": [
+    "FluidDynamicsApplication"
+  ],
+  "settings": {
+    "version": 1,
+    "problemtypeId": "example_body_fitted_cylinder_100Re",
+    "values": {
+      "problem": {
+        "endTime": 45,
+        "timeStep": 0.1
+      }
+    },
+    "assignments": [
+      {
+        "conditionId": "bc0",
+        "smpPath": "AutomaticInlet2D_Inlet",
+        "values": {
+          "modulus": "6*y*(1-y)*sin(pi*t*0.5)"
+        }
+      },
+      {
+        "conditionId": "bc1",
+        "smpPath": "AutomaticInlet2D_Inlet",
+        "values": {
+          "modulus": "6*y*(1-y)"
+        }
+      },
+      {
+        "conditionId": "bc2",
+        "smpPath": "Outlet2D_Outlet",
+        "values": {
+          "value": 0
+        }
+      },
+      {
+        "conditionId": "bc3",
+        "smpPath": "NoSlip2D_No_Slip_Walls",
+        "values": {}
+      },
+      {
+        "conditionId": "bc4",
+        "smpPath": "NoSlip2D_No_Slip_Cylinder",
+        "values": {}
+      },
+      {
+        "conditionId": "bc5",
+        "smpPath": "Parts_Fluid",
+        "values": {
+          "modulus": 0
+        }
+      },
+      {
+        "conditionId": "bc6",
+        "smpPath": "Drag_No_Slip_Cylinder",
+        "values": {}
+      }
+    ],
+    "materials": [
+      {
+        "smpPath": "Parts_Fluid",
+        "lawId": "material1",
+        "values": {
+          "DENSITY": 1,
+          "DYNAMIC_VISCOSITY": 0.002
+        }
+      }
+    ],
+    "output": {
+      "format": "ascii",
+      "controlType": "step",
+      "interval": 15,
+      "nodalVariables": [
+        "VELOCITY",
+        "PRESSURE"
+      ]
+    }
+  },
+  "settingsRevision": "b4955b647cd849fd27587359c92f1c80665dff3cd3b7d175527def1f91b8fdbe",
+  "effectiveParameters": {
+    "analysis_stage": "KratosMultiphysics.FluidDynamicsApplication.fluid_dynamics_analysis",
+    "problem_data": {
+      "problem_name": "mesh",
+      "parallel_type": "OpenMP",
+      "echo_level": 1,
+      "start_time": 0,
+      "end_time": 45
+    },
+    "solver_settings": {
+      "model_part_name": "FluidModelPart",
+      "domain_size": 2,
+      "solver_type": "Monolithic",
+      "model_import_settings": {
+        "input_type": "mdpa",
+        "input_filename": "mesh"
+      },
+      "material_import_settings": {
+        "materials_filename": "FluidMaterials.json"
+      },
+      "echo_level": 0,
+      "compute_reactions": false,
+      "maximum_iterations": 10,
+      "relative_velocity_tolerance": 0.001,
+      "absolute_velocity_tolerance": 0.00001,
+      "relative_pressure_tolerance": 0.001,
+      "absolute_pressure_tolerance": 0.00001,
+      "volume_model_part_name": "Parts_Fluid",
+      "skin_parts": [
+        "AutomaticInlet2D_Inlet",
+        "Outlet2D_Outlet",
+        "NoSlip2D_No_Slip_Walls",
+        "NoSlip2D_No_Slip_Cylinder"
+      ],
+      "no_skin_parts": [
+        "Drag_No_Slip_Cylinder"
+      ],
+      "time_stepping": {
+        "automatic_time_step": false,
+        "time_step": 0.1
+      },
+      "formulation": {
+        "element_type": "vms",
+        "use_orthogonal_subscales": false,
+        "dynamic_tau": 1
+      }
+    },
+    "processes": {
+      "initial_conditions_process_list": [],
+      "boundary_conditions_process_list": [
+        {
+          "python_module": "apply_inlet_process",
+          "kratos_module": "KratosMultiphysics.FluidDynamicsApplication",
+          "Parameters": {
+            "model_part_name": "FluidModelPart.AutomaticInlet2D_Inlet",
+            "variable_name": "VELOCITY",
+            "modulus": "6*y*(1-y)*sin(pi*t*0.5)",
+            "direction": "automatic_inwards_normal",
+            "interval": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "python_module": "apply_inlet_process",
+          "kratos_module": "KratosMultiphysics.FluidDynamicsApplication",
+          "Parameters": {
+            "model_part_name": "FluidModelPart.AutomaticInlet2D_Inlet",
+            "variable_name": "VELOCITY",
+            "modulus": "6*y*(1-y)",
+            "direction": "automatic_inwards_normal",
+            "interval": [
+              1,
+              "End"
+            ]
+          }
+        },
+        {
+          "python_module": "apply_outlet_process",
+          "kratos_module": "KratosMultiphysics.FluidDynamicsApplication",
+          "Parameters": {
+            "model_part_name": "FluidModelPart.Outlet2D_Outlet",
+            "variable_name": "PRESSURE",
+            "constrained": true,
+            "value": 0,
+            "hydrostatic_outlet": false,
+            "h_top": 0
+          }
+        },
+        {
+          "python_module": "apply_noslip_process",
+          "kratos_module": "KratosMultiphysics.FluidDynamicsApplication",
+          "Parameters": {
+            "model_part_name": "FluidModelPart.NoSlip2D_No_Slip_Walls"
+          }
+        },
+        {
+          "python_module": "apply_noslip_process",
+          "kratos_module": "KratosMultiphysics.FluidDynamicsApplication",
+          "Parameters": {
+            "model_part_name": "FluidModelPart.NoSlip2D_No_Slip_Cylinder"
+          }
+        }
+      ],
+      "gravity": [
+        {
+          "python_module": "assign_vector_by_direction_process",
+          "kratos_module": "KratosMultiphysics",
+          "process_name": "AssignVectorByDirectionProcess",
+          "Parameters": {
+            "model_part_name": "FluidModelPart.Parts_Fluid",
+            "variable_name": "BODY_FORCE",
+            "modulus": 0,
+            "constrained": false,
+            "direction": [
+              0,
+              -1,
+              0
+            ]
+          }
+        }
+      ],
+      "auxiliar_process_list": [
+        {
+          "python_module": "compute_body_fitted_flow_forces_and_moments_process",
+          "kratos_module": "KratosMultiphysics.FluidDynamicsApplication",
+          "process_name": "ComputeBodyFittedFlowForcesAndMomentsProcess",
+          "Parameters": {
+            "model_part_name": "FluidModelPart.Drag_No_Slip_Cylinder",
+            "interval": [
+              0,
+              "End"
+            ],
+            "write_forces_output_file": true,
+            "print_to_screen": false
+          }
+        }
+      ]
+    },
+    "output_processes": {
+      "gid_output": [],
+      "vtk_output": [
+        {
+          "python_module": "vtk_output_process",
+          "kratos_module": "KratosMultiphysics",
+          "process_name": "VtkOutputProcess",
+          "help": "This process writes postprocessing files for Paraview",
+          "Parameters": {
+            "model_part_name": "FluidModelPart",
+            "output_control_type": "step",
+            "output_interval": 15,
+            "file_format": "ascii",
+            "output_precision": 7,
+            "output_sub_model_parts": false,
+            "output_path": "vtk_output",
+            "save_output_files_in_folder": true,
+            "nodal_solution_step_data_variables": [
+              "VELOCITY",
+              "PRESSURE"
+            ],
+            "nodal_data_value_variables": [],
+            "element_data_value_variables": [],
+            "condition_data_value_variables": [],
+            "gauss_point_variables_extrapolated_to_nodes": []
+          }
+        }
+      ]
+    }
+  },
+  "units": {
+    "state": "undeclared",
+    "reason": "This case has no declared unit system. Mesh, material and load values must use consistent units; no conversion was inferred."
+  },
+  "findings": [],
+  "inputs": [
+    {
+      "name": "ProjectParameters.json",
+      "revision": "3a258c242a1c5b1007a249e6f4e4d5a2ebf2dc7d3aa54077b63f7615fb787220"
+    },
+    {
+      "name": "FluidMaterials.json",
+      "revision": "c687935925d30f16dfcf77e6afc276bf08260c080b5b8448ae402ed40d9af5b2"
+    },
+    {
+      "name": "MainKratos.py",
+      "revision": "e6e2a60ac64b585fc713f095e233d262469ee7b03cb0483ed292cb5faee98af7"
+    }
+  ]
+}

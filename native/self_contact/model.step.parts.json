@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "source": "model.step",
+  "parts": [
+    {
+      "id": "042b6cd5-0701-436e-8474-c84b1852e257",
+      "name": "Strip",
+      "color": "#e6194b",
+      "volumes": [
+        "solid-0"
+      ],
+      "surfaces": [],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "00f1c048-a5a4-415a-bc1c-f6fe8b2241ce",
+      "name": "Loading",
+      "color": "#3cb44b",
+      "volumes": [],
+      "surfaces": [
+        "face-0"
+      ],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "02a2b1a2-5de7-4b4f-8a6a-b72b5ac0af80",
+      "name": "UpperContact",
+      "color": "#4363d8",
+      "volumes": [],
+      "surfaces": [
+        "face-2",
+        "face-4"
+      ],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "53143365-e450-48be-a070-392e869058c7",
+      "name": "Support",
+      "color": "#f58231",
+      "volumes": [],
+      "surfaces": [
+        "face-6"
+      ],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "067d7ba0-71c4-41ad-a1f2-321d3160e39d",
+      "name": "LowerContact",
+      "color": "#911eb4",
+      "volumes": [],
+      "surfaces": [
+        "face-8",
+        "face-10"
+      ],
+      "lines": [],
+      "points": []
+    }
+  ]
+}

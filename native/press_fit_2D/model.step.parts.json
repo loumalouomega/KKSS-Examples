@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "source": "model.step",
+  "parts": [
+    {
+      "id": "0cc19942-6382-4ad9-98c9-83f125d2818f",
+      "name": "Base",
+      "color": "#e6194b",
+      "volumes": [],
+      "surfaces": [
+        "face-0"
+      ],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "161a6aba-4ea0-4b2a-9778-4e62a47e94e7",
+      "name": "Slider",
+      "color": "#3cb44b",
+      "volumes": [],
+      "surfaces": [
+        "face-1"
+      ],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "2f733db8-babd-403e-ba67-ede991d99ddd",
+      "name": "Support",
+      "color": "#4363d8",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [
+        "edge-0"
+      ],
+      "points": []
+    },
+    {
+      "id": "d6083d1a-9772-4d55-899f-ef3302b0a202",
+      "name": "Master",
+      "color": "#f58231",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [
+        "edge-2",
+        "edge-3",
+        "edge-4"
+      ],
+      "points": []
+    },
+    {
+      "id": "1c30ae09-f0f0-4819-be22-3eff5373dfde",
+      "name": "Slave",
+      "color": "#911eb4",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [
+        "edge-6"
+      ],
+      "points": []
+    },
+    {
+      "id": "6f6ae92f-0e74-4e3d-9835-ad0d9c8dd32d",
+      "name": "Loading",
+      "color": "#42d4f4",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [
+        "edge-8"
+      ],
+      "points": []
+    },
+    {
+      "id": "c0128b2b-940d-45be-b812-833da2cb9e25",
+      "name": "Drive",
+      "color": "#f032e6",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [
+        "edge-9"
+      ],
+      "points": []
+    }
+  ]
+}

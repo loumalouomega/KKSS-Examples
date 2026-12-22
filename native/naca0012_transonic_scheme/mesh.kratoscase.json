@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "problemtypeId": "example_naca0012_transonic_scheme",
+  "values": {
+    "problem": {
+      "endTime": 1
+    }
+  },
+  "assignments": [
+    {
+      "conditionId": "bc0",
+      "smpPath": "PotentialWallCondition2D_Far_field_Auto1",
+      "values": {
+        "angle_of_attack": 0,
+        "mach_infinity": 0.8,
+        "free_stream_density": 1.225
+      }
+    }
+  ],
+  "materials": [],
+  "output": {
+    "format": "ascii",
+    "controlType": "step",
+    "interval": 1,
+    "nodalVariables": [
+      "VELOCITY_POTENTIAL",
+      "AUXILIARY_VELOCITY_POTENTIAL"
+    ]
+  }
+}

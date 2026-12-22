@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "problemtypeId": "example_body_fitted_cylinder_100Re",
+  "values": {
+    "problem": {
+      "endTime": 45,
+      "timeStep": 0.1
+    }
+  },
+  "assignments": [
+    {
+      "conditionId": "bc0",
+      "smpPath": "AutomaticInlet2D_Inlet",
+      "values": {
+        "modulus": "6*y*(1-y)*sin(pi*t*0.5)"
+      }
+    },
+    {
+      "conditionId": "bc1",
+      "smpPath": "AutomaticInlet2D_Inlet",
+      "values": {
+        "modulus": "6*y*(1-y)"
+      }
+    },
+    {
+      "conditionId": "bc2",
+      "smpPath": "Outlet2D_Outlet",
+      "values": {
+        "value": 0
+      }
+    },
+    {
+      "conditionId": "bc3",
+      "smpPath": "NoSlip2D_No_Slip_Walls",
+      "values": {}
+    },
+    {
+      "conditionId": "bc4",
+      "smpPath": "NoSlip2D_No_Slip_Cylinder",
+      "values": {}
+    },
+    {
+      "conditionId": "bc5",
+      "smpPath": "Parts_Fluid",
+      "values": {
+        "modulus": 0
+      }
+    },
+    {
+      "conditionId": "bc6",
+      "smpPath": "Drag_No_Slip_Cylinder",
+      "values": {}
+    }
+  ],
+  "materials": [
+    {
+      "lawId": "material1",
+      "smpPath": "Parts_Fluid",
+      "values": {
+        "DENSITY": 1,
+        "DYNAMIC_VISCOSITY": 0.002
+      }
+    }
+  ],
+  "output": {
+    "format": "ascii",
+    "controlType": "step",
+    "interval": 15,
+    "nodalVariables": [
+      "VELOCITY",
+      "PRESSURE"
+    ]
+  }
+}

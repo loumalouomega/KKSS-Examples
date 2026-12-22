@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "source": "model.step",
+  "parts": [
+    {
+      "id": "872b5212-b315-4553-b7a9-2eebfbbf1b69",
+      "name": "Base",
+      "color": "#e6194b",
+      "volumes": [
+        "solid-0"
+      ],
+      "surfaces": [],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "2a8486e5-5904-4980-a75a-01e0f7a4ba56",
+      "name": "Support",
+      "color": "#3cb44b",
+      "volumes": [],
+      "surfaces": [
+        "face-0"
+      ],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "3470af94-2ac5-4610-9312-18f537e59076",
+      "name": "Master",
+      "color": "#4363d8",
+      "volumes": [],
+      "surfaces": [
+        "face-2",
+        "face-3",
+        "face-4"
+      ],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "740059b2-5dc9-4eac-8614-f1622a4eeb93",
+      "name": "Sides",
+      "color": "#f58231",
+      "volumes": [],
+      "surfaces": [
+        "face-6",
+        "face-7",
+        "face-12",
+        "face-13"
+      ],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "fb315480-043b-4cf2-bfa5-a6ca30c6db0f",
+      "name": "Slider",
+      "color": "#911eb4",
+      "volumes": [
+        "solid-1"
+      ],
+      "surfaces": [],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "46821087-ec77-4778-9f47-110a51a9780a",
+      "name": "Slave",
+      "color": "#42d4f4",
+      "volumes": [],
+      "surfaces": [
+        "face-8"
+      ],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "0a872f7e-650b-4d8c-8b5f-55c44ec7c959",
+      "name": "Loading",
+      "color": "#f032e6",
+      "volumes": [],
+      "surfaces": [
+        "face-10"
+      ],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "91e467a4-2748-4a0c-92bd-9c920499cfeb",
+      "name": "Drive",
+      "color": "#bfef45",
+      "volumes": [],
+      "surfaces": [
+        "face-11"
+      ],
+      "lines": [],
+      "points": []
+    }
+  ]
+}

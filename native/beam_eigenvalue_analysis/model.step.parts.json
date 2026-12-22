@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "source": "model.step",
+  "parts": [
+    {
+      "id": "a0a33c13-d9c1-420a-a42b-be8ac312cf07",
+      "name": "Beam",
+      "color": "#e6194b",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [
+        "edge-0"
+      ],
+      "points": []
+    },
+    {
+      "id": "3b5122ce-04cd-4b42-8bdc-1fd89f7a4d94",
+      "name": "Clamp",
+      "color": "#3cb44b",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [],
+      "points": [
+        "point-0"
+      ]
+    },
+    {
+      "id": "5ea21ddc-8bf1-4546-a6ec-2b61d1cd1f8d",
+      "name": "Tip",
+      "color": "#4363d8",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [],
+      "points": [
+        "point-1"
+      ]
+    }
+  ]
+}

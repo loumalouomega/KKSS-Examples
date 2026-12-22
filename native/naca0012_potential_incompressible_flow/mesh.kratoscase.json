@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "problemtypeId": "example_naca0012_potential_incompressible_flow",
+  "values": {
+    "problem": {
+      "endTime": 1
+    }
+  },
+  "assignments": [
+    {
+      "conditionId": "bc0",
+      "smpPath": "PotentialWallCondition2D_Far_field_Auto1",
+      "values": {
+        "angle_of_attack": 5,
+        "mach_infinity": 0.0588235,
+        "free_stream_density": 1.225
+      }
+    },
+    {
+      "conditionId": "bc1",
+      "smpPath": "Body2D_Body",
+      "values": {}
+    }
+  ],
+  "materials": [],
+  "output": {
+    "format": "ascii",
+    "controlType": "step",
+    "interval": 1,
+    "nodalVariables": [
+      "VELOCITY_POTENTIAL",
+      "AUXILIARY_VELOCITY_POTENTIAL"
+    ]
+  }
+}

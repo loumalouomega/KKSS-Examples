@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "problemtypeId": "example_low_mach_thermally_driven_cavity",
+  "values": {
+    "problem": {
+      "endTime": 30,
+      "timeStep": 0.25
+    }
+  },
+  "assignments": [
+    {
+      "conditionId": "bc0",
+      "smpPath": "NoSlip2D_Left",
+      "values": {}
+    },
+    {
+      "conditionId": "bc1",
+      "smpPath": "NoSlip2D_Right",
+      "values": {}
+    },
+    {
+      "conditionId": "bc2",
+      "smpPath": "NoSlip2D_Top",
+      "values": {}
+    },
+    {
+      "conditionId": "bc3",
+      "smpPath": "NoSlip2D_Bottom",
+      "values": {}
+    },
+    {
+      "conditionId": "bc4",
+      "smpPath": "NoSlip2D_Left",
+      "values": {
+        "value": 960
+      }
+    },
+    {
+      "conditionId": "bc5",
+      "smpPath": "NoSlip2D_Right",
+      "values": {
+        "value": 240
+      }
+    },
+    {
+      "conditionId": "bc6",
+      "smpPath": "PressureConstraints2D_TopRightCorner",
+      "values": {
+        "value": 0
+      }
+    },
+    {
+      "conditionId": "bc7",
+      "smpPath": "FluidParts_Fluid",
+      "values": {
+        "modulus": 2.40690342
+      }
+    }
+  ],
+  "materials": [
+    {
+      "lawId": "material1",
+      "smpPath": "FluidParts_Fluid",
+      "values": {
+        "CONDUCTIVITY": 1.41479,
+        "SPECIFIC_HEAT": 1004.5,
+        "DYNAMIC_VISCOSITY": 0.001,
+        "HEAT_CAPACITY_RATIO": 1.4
+      }
+    }
+  ],
+  "output": {
+    "format": "ascii",
+    "controlType": "step",
+    "interval": 10,
+    "nodalVariables": [
+      "TEMPERATURE",
+      "VELOCITY",
+      "PRESSURE"
+    ]
+  }
+}

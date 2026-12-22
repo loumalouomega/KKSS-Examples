@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "producer": {
+    "name": "vscode-mdpa.case-generator",
+    "source": "js",
+    "scriptRevision": "0dcc8f6c0f0c5ef928ea69ab91df22cf47a4980e15f3efc3fd7e0ddca5ea56fc"
+  },
+  "problemtype": "example_beam_eigenvalue_analysis",
+  "sourceMesh": {
+    "name": "mesh.mdpa",
+    "revision": "3bbb015d2580c3842c380ae6479993cacf8d6d5dbccc1fa0742cb78f0a019322"
+  },
+  "solverMesh": {
+    "name": "mesh.mdpa",
+    "revision": "3bbb015d2580c3842c380ae6479993cacf8d6d5dbccc1fa0742cb78f0a019322"
+  },
+  "primaryDocument": "ProjectParameters.json",
+  "driverScript": "MainKratos.py",
+  "applications": [
+    "StructuralMechanicsApplication"
+  ],
+  "settings": {
+    "version": 1,
+    "problemtypeId": "example_beam_eigenvalue_analysis",
+    "values": {
+      "problem": {
+        "endTime": 1,
+        "timeStep": 1.1,
+        "modes": 5
+      }
+    },
+    "assignments": [
+      {
+        "conditionId": "bc0",
+        "smpPath": "DISPLACEMENT_dirichlet",
+        "values": {
+          "value_x": 0,
+          "value_y": 0,
+          "value_z": 0
+        }
+      },
+      {
+        "conditionId": "bc1",
+        "smpPath": "ROTATION_dirichlet",
+        "values": {
+          "value_x": 0,
+          "value_y": 0,
+          "value_z": 0
+        }
+      }
+    ],
+    "materials": [
+      {
+        "smpPath": "Parts_domain",
+        "lawId": "material1",
+        "values": {
+          "DENSITY": 1,
+          "YOUNG_MODULUS": 100000000,
+          "POISSON_RATIO": 0.29,
+          "CROSS_AREA": 1,
+          "TORSIONAL_INERTIA": 0.01,
+          "I22": 0.01,
+          "I33": 1e-8
+        }
+      }
+    ],
+    "output": {
+      "format": "ascii",
+      "controlType": "step",
+      "interval": 1,
+      "nodalVariables": [
+        "DISPLACEMENT"
+      ]
+    }
+  },
+  "settingsRevision": "aa5d92801d9c672fb7d15e1c583e411a58049479a80c62624d043372dd5ef80f",
+  "effectiveParameters": {
+    "analysis_stage": "KratosMultiphysics.StructuralMechanicsApplication.structural_mechanics_analysis",
+    "problem_data": {
+      "problem_name": "mesh",
+      "parallel_type": "OpenMP",
+      "echo_level": 1,
+      "start_time": 0,
+      "end_time": 1
+    },
+    "solver_settings": {
+      "model_part_name": "Structure",
+      "domain_size": 3,
+      "solver_type": "eigen_value",
+      "echo_level": 0,
+      "scheme_type": "dynamic",
+      "model_import_settings": {
+        "input_type": "mdpa",
+        "input_filename": "mesh"
+      },
+      "material_import_settings": {
+        "materials_filename": "StructuralMaterials.json"
+      },
+      "time_stepping": {
+        "time_step": 1.1
+      },
+      "eigensolver_settings": {
+        "solver_type": "eigen_eigensystem",
+        "max_iteration": 1000,
+        "tolerance": 0.000001,
+        "number_of_eigenvalues": 5,
+        "echo_level": 1
+      },
+      "rotation_dofs": true
+    },
+    "processes": {
+      "constraints_process_list": [
+        {
+          "python_module": "assign_vector_variable_process",
+          "kratos_module": "KratosMultiphysics",
+          "help": "This process fixes the selected components of a given vector variable",
+          "process_name": "AssignVectorVariableProcess",
+          "Parameters": {
+            "model_part_name": "Structure.DISPLACEMENT_dirichlet",
+            "variable_name": "DISPLACEMENT",
+            "constrained": [
+              true,
+              true,
+              true
+            ],
+            "value": [
+              0,
+              0,
+              0
+            ],
+            "interval": [
+              0,
+              "End"
+            ]
+          }
+        },
+        {
+          "python_module": "assign_vector_variable_process",
+          "kratos_module": "KratosMultiphysics",
+          "help": "This process fixes the selected components of a given vector variable",
+          "process_name": "AssignVectorVariableProcess",
+          "Parameters": {
+            "model_part_name": "Structure.ROTATION_dirichlet",
+            "variable_name": "ROTATION",
+            "constrained": [
+              true,
+              true,
+              true
+            ],
+            "value": [
+              0,
+              0,
+              0
+            ],
+            "interval": [
+              0,
+              "End"
+            ]
+          }
+        }
+      ],
+      "list_other_processes": [
+        {
+          "python_module": "postprocess_eigenvalues_process",
+          "kratos_module": "KratosMultiphysics.StructuralMechanicsApplication",
+          "process_name": "PostProcessEigenvaluesProcess",
+          "Parameters": {
+            "result_file_name": "Beam"
+          }
+        }
+      ]
+    },
+    "output_processes": {}
+  },
+  "units": {
+    "state": "undeclared",
+    "reason": "This case has no declared unit system. Mesh, material and load values must use consistent units; no conversion was inferred."
+  },
+  "findings": [
+    {
+      "severity": "warning",
+      "message": "Problemtype \"example_beam_eigenvalue_analysis\" does not support domain size 2; using 3."
+    }
+  ],
+  "inputs": [
+    {
+      "name": "ProjectParameters.json",
+      "revision": "35e643b056e1d4c97ebe3d8efbf649622479c3093084ab572d0f6ddffc2a234a"
+    },
+    {
+      "name": "StructuralMaterials.json",
+      "revision": "1ffcd743e02af585d13d45346a97e1935c57705add160bd2add4e16da40c5f6f"
+    },
+    {
+      "name": "MainKratos.py",
+      "revision": "0dcc8f6c0f0c5ef928ea69ab91df22cf47a4980e15f3efc3fd7e0ddca5ea56fc"
+    }
+  ]
+}

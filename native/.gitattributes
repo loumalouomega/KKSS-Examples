@@ -1,0 +1,7 @@
+# Keep generated payloads out of the default GitHub review. Expand any file to inspect it.
+*/mesh.mdpa linguist-generated=true
+*/model.step linguist-generated=true
+*/model.step.parts.json linguist-generated=true
+*/.kratos/problemtypes/example.js linguist-generated=true
+*/kkss-preparation-v1.json linguist-generated=true
+*/MainKratos.py linguist-generated=true

@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "problemtypeId": "example_beam_eigenvalue_analysis",
+  "values": {
+    "problem": {
+      "endTime": 1,
+      "timeStep": 1.1,
+      "modes": 5
+    }
+  },
+  "assignments": [
+    {
+      "conditionId": "bc0",
+      "smpPath": "DISPLACEMENT_dirichlet",
+      "values": {
+        "value_x": 0,
+        "value_y": 0,
+        "value_z": 0
+      }
+    },
+    {
+      "conditionId": "bc1",
+      "smpPath": "ROTATION_dirichlet",
+      "values": {
+        "value_x": 0,
+        "value_y": 0,
+        "value_z": 0
+      }
+    }
+  ],
+  "materials": [
+    {
+      "lawId": "material1",
+      "smpPath": "Parts_domain",
+      "values": {
+        "DENSITY": 1,
+        "YOUNG_MODULUS": 100000000,
+        "POISSON_RATIO": 0.29,
+        "CROSS_AREA": 1,
+        "TORSIONAL_INERTIA": 0.01,
+        "I22": 0.01,
+        "I33": 1e-8
+      }
+    }
+  ],
+  "output": {
+    "format": "ascii",
+    "controlType": "step",
+    "interval": 1,
+    "nodalVariables": [
+      "DISPLACEMENT"
+    ]
+  }
+}
