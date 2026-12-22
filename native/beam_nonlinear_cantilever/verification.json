@@ -1,0 +1,31 @@
+{
+  "case": "beam_nonlinear_cantilever",
+  "title": "Nonlinear cantilever",
+  "family": "Structural mechanics",
+  "kratos": "10.4.3",
+  "steps": 2001,
+  "frames": 20,
+  "scope": "Completed saved settings",
+  "observations": {
+    "DISPLACEMENT": [
+      -0.0012698408,
+      0.0
+    ],
+    "ROTATION": [
+      -0.00095238065,
+      0.0
+    ]
+  },
+  "files": {
+    ".kratos/problemtypes/example.js": "26a6c269208ed4cc6f4271b78effaf16e0ec6d74bd93de216ae51532b5dc919b",
+    "MainKratos.py": "0dcc8f6c0f0c5ef928ea69ab91df22cf47a4980e15f3efc3fd7e0ddca5ea56fc",
+    "ProjectParameters.json": "36f8d0416cec3a127bc0d44a145b00874381a440465deeb41a21d95207fdb198",
+    "README.md": "219bd36c84e3d9fb525c6531c4f569e7f60ffb0b4a9355c1d1593586d369c743",
+    "StructuralMaterials.json": "b3fad8d66e24d89c930a114fabdfe17d6eecfbec687e8da56357cc24864c3738",
+    "kkss-preparation-v1.json": "6a42cd07c73e3498c0758a1dfad61b9f9247a2ece23449a2eb747ac0d70606e9",
+    "mesh.kratoscase.json": "beae434b61c9fd929e9f8fbf1a9407de8e2bae38fdc7de32be6f9a9b48f92aba",
+    "mesh.mdpa": "66dbde31443d4036540ea7bf9d3568e79b2c2a0a1807d050d94203706f636131",
+    "model.step": "0d261b1e1b0d3b569de22c190f54861da366b3c32cc911b7225d7ca81dfb04d5",
+    "model.step.parts.json": "494c1a75bbbbd170c31a3747d38acc33659771933877e04bbc3a14434cb1dc40"
+  }
+}

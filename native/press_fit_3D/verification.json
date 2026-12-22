@@ -1,0 +1,35 @@
+{
+  "case": "press_fit_3D",
+  "title": "Solid press fit",
+  "family": "Contact mechanics",
+  "kratos": "10.4.3",
+  "steps": 70,
+  "frames": 7,
+  "scope": "Initial contact only, longer runs lost convergence",
+  "observations": {
+    "DISPLACEMENT": [
+      -0.001,
+      0.34132197
+    ],
+    "REACTION": [
+      -34384.43,
+      51104.207
+    ],
+    "WEIGHTED_GAP": [
+      -9.0091007e-10,
+      3.91065e-13
+    ]
+  },
+  "files": {
+    ".kratos/problemtypes/example.js": "eda3cd267b93e51c827aa1edd359f3c4af95bab4d1128fe61291c87a541f6d6a",
+    "MainKratos.py": "c82ec8096cc6f4aaca5f2395cd8dbcd320652818f49079e96a280f84d36ba6ae",
+    "ProjectParameters.json": "85222da9421d89889935ab788157248173ec7e106c982849aa3274e77fc8eced",
+    "README.md": "c900d829ccbb73610e4bfaa3b1594d1d359fd765367c80e25e8b2e31587d62f4",
+    "StructuralMaterials.json": "a136f992a638d6d33454eae10f641da0f58b8b4314358772863cac77de550620",
+    "kkss-preparation-v1.json": "8cce44a7f75cb6d3c20f01c3e7a868d728428c05463525f066ad250331a6f208",
+    "mesh.kratoscase.json": "709836e8c34d069c60d4e7e31f3f7a44b08cec4a73b7d9b7157359713c9a66ab",
+    "mesh.mdpa": "5294ad60f7e5cbd23ccf109d5fd2c50a40576979a4fae3e444bc1bebd4f9c01e",
+    "model.step": "6f2bdb8deb1c5bcc09d49dd4006d92679dc6101775911965c6119472cee2a8f7",
+    "model.step.parts.json": "b657d9e91e2b5445dfcf47d2eec9ea96fb844739d4909351fe269443e5b211cc"
+  }
+}
