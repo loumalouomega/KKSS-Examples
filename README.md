@@ -15,6 +15,17 @@ Start with the [case index](#tutorial-cases) or the [verification table](VERIFIC
 
 Of the 24 tutorial cases, 11 include result images captured from recorded solves, 10 newer cases have pre-run captures only (geometry, Problemtype setup and generated mesh), and the 3 eigen companions share the base case’s screenshots. No tutorial case ships solver output files; rerun a case to regenerate them.
 
+## Three-mesh benchmarks
+
+These packages are maintained separately under `benchmarks/`. See the [verification guide](https://loumalouomega.github.io/KKSS/guide/verification) for the analytical references.
+
+- [End-loaded cantilever (1 mm mesh)](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/end-loaded-coarse) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/end-loaded-coarse.zip)
+- [End-loaded cantilever (0.7 mm mesh)](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/end-loaded) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/end-loaded.zip)
+- [End-loaded cantilever (0.45 mm mesh)](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/end-loaded-fine) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/end-loaded-fine.zip)
+- [Insulated heated slab (coarse mesh)](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/heated-slab-coarse) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/heated-slab-coarse.zip)
+- [Insulated heated slab (base mesh)](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/heated-slab) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/heated-slab.zip)
+- [Insulated heated slab (fine mesh)](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/heated-slab-fine) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/heated-slab-fine.zip)
+
 ## Tutorial cases
 
 ### Structural mechanics
@@ -141,7 +152,9 @@ The repository and tutorial assets are distributed under **AGPL-3.0-or-later** �
 
 ## Regenerating this repository
 
-The content is generated from a KKSS checkout (shared tutorial metadata, published cases, verification records and the screenshot catalog):
+The benchmark folders and ZIPs are published separately by KKSS’s `tools/tutorials/publish.mjs --examples-out=../KKSS-Examples`. The exporter checks their records and payload hashes when the directory is present and leaves the packages in place.
+
+The remaining content is generated from a KKSS checkout (shared tutorial metadata, published cases, verification records and the screenshot catalog):
 
 ```sh
 npm run examples:export -- --out ../KKSS-Examples

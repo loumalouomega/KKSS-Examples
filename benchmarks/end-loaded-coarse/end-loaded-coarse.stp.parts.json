@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "source": "end-loaded-coarse.stp",
+  "parts": [
+    {
+      "id": "bff61f93-649e-4e71-b79a-2015b540d7bf",
+      "name": "Solid",
+      "color": "#e6194b",
+      "volumes": [
+        "solid-0"
+      ],
+      "surfaces": [],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "ecfd8bbb-0d0b-4edf-9303-67a1ba3b173c",
+      "name": "Support",
+      "color": "#3cb44b",
+      "volumes": [],
+      "surfaces": [
+        "face-3"
+      ],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "956eb064-938b-4d87-83c1-4376d2dfb177",
+      "name": "Load",
+      "color": "#4363d8",
+      "volumes": [],
+      "surfaces": [
+        "face-5"
+      ],
+      "lines": [],
+      "points": []
+    }
+  ]
+}
