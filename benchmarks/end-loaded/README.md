@@ -1,0 +1,8 @@
+# End-loaded cantilever (0.7 mm mesh)
+
+This is the base mesh in the [three-mesh verification study](https://loumalouomega.github.io/KKSS/guide/verification).
+
+Open `end-loaded.stp` in KKSS Pre-Processing or `mesh.mdpa` in Post-Processing for the saved setup.
+For a standalone run, use Kratos 10.4.3 with StructuralMechanicsApplication and run `OMP_NUM_THREADS=2 python MainKratos.py`.
+
+See [verification.json](verification.json) for the numerical history, checks and input hashes. Run the case to generate VTK output.

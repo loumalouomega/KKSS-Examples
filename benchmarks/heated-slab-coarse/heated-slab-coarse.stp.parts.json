@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "source": "heated-slab-coarse.stp",
+  "parts": [
+    {
+      "id": "4d95d4a9-f359-47a2-bdd8-16e2beef19fa",
+      "name": "Domain",
+      "color": "#e6194b",
+      "volumes": [
+        "solid-0"
+      ],
+      "surfaces": [],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "67acabe8-5b0f-4ed4-8368-141435a24e28",
+      "name": "HotFace",
+      "color": "#3cb44b",
+      "volumes": [],
+      "surfaces": [
+        "face-5"
+      ],
+      "lines": [],
+      "points": []
+    }
+  ]
+}
