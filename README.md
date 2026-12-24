@@ -28,6 +28,14 @@ These packages are maintained separately under `benchmarks/`. See the [verificat
 - [Insulated heated slab (base mesh)](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/heated-slab) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/heated-slab.zip)
 - [Insulated heated slab (fine mesh)](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/heated-slab-fine) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/heated-slab-fine.zip)
 
+## Models with published answers
+
+Also kept under `benchmarks/`: the input files only, with the expected answer in the linked page.
+
+- [Large-bend cantilever](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/large-bend) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/large-bend.zip) · [Expected answer](https://loumalouomega.github.io/KKSS/guide/tutorial-large-bend)
+- [Spinning disc](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/rotating-disc) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/rotating-disc.zip) · [Expected answer](https://loumalouomega.github.io/KKSS/guide/tutorial-rotating-disc)
+- [NAFEMS T2, T3 and T4 heat](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/nafems-heat) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/nafems-heat.zip) · [Expected answer](https://loumalouomega.github.io/KKSS/guide/tutorial-nafems)
+
 ## Tutorial cases
 
 ### Structural mechanics
