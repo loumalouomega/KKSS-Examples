@@ -1,0 +1,39 @@
+{
+  "case": "compressible_sod_shock_tube",
+  "title": "Sod shock tube",
+  "family": "Fluid dynamics",
+  "kratos": "10.4.3",
+  "steps": 107,
+  "frames": 53,
+  "scope": "Full 0.1 s on a compact grid. Check positive gas states and compare density and pressure to the exact Riemann solution.",
+  "observations": {
+    "DENSITY": [
+      0.125,
+      1.0
+    ],
+    "PRESSURE": [
+      0.1,
+      1.0
+    ],
+    "MOMENTUM": [
+      -1.3052637e-07,
+      0.40138048
+    ],
+    "TOTAL_ENERGY": [
+      0.25,
+      2.5
+    ]
+  },
+  "files": {
+    ".kratos/problemtypes/example.js": "02b8d7b02bff1e04dc5926069bde0968cab4604301720d028ef54e46a4acc884",
+    "FluidMaterials.json": "3ef4c75895513b150a631756dd2fd2b46e9343e24389b9f08d09c57bfb5b2cb7",
+    "MainKratos.py": "e6e2a60ac64b585fc713f095e233d262469ee7b03cb0483ed292cb5faee98af7",
+    "ProjectParameters.json": "bf947f94209cae0006614d2b9eb077dffb25f4eb70adf47400396325239b7e20",
+    "README.md": "090e8d88bb97cbc0a4257652bf25e210168d6c3ff3714f46634fed32697faef0",
+    "kkss-preparation-v1.json": "bd2bb4226c2c7f58ab4ce0515feaa6955f399639bdbc881796d84fd611aa707d",
+    "mesh.kratoscase.json": "3c153e9ac092addc7d971aca6ebe1b30fff0cb4bb692a238c3694aa4564b3921",
+    "mesh.mdpa": "1a173f15ecc019fb337ff61bd89e3c12e339e2b0ab347b8943027f9889fe7fc4",
+    "model.step": "64a329dc82fdf85280009078f44fe4b853f2258adc8c3816667ff10ff3423bef",
+    "model.step.parts.json": "28b8fb362605e6ecbe25cf46f7695a0ac2dbd99b89316c2656edcff45b7bca54"
+  }
+}

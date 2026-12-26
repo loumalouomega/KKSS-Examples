@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "source": "model.step",
+  "parts": [
+    {
+      "id": "612141ab-25c0-4544-b334-2186fba7e155",
+      "name": "Domain",
+      "color": "#e6194b",
+      "volumes": [],
+      "surfaces": [
+        "face-0"
+      ],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "0c6dd992-0bb4-4794-9672-be6ba0bf67fe",
+      "name": "Walls",
+      "color": "#3cb44b",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [
+        "edge-0",
+        "edge-2"
+      ],
+      "points": []
+    },
+    {
+      "id": "19bb02e4-dbf6-4ab5-8aaf-e253ca9b58f9",
+      "name": "Downstream",
+      "color": "#4363d8",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [
+        "edge-1"
+      ],
+      "points": []
+    },
+    {
+      "id": "c59e5638-4ffd-4dc0-a643-53c79f5772f0",
+      "name": "Upstream",
+      "color": "#f58231",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [
+        "edge-3"
+      ],
+      "points": []
+    }
+  ]
+}

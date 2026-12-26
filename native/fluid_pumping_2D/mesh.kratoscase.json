@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "problemtypeId": "example_fluid_pumping_2D",
+  "values": {
+    "problem": {
+      "endTime": 0.001,
+      "timeStep": 0.00001
+    }
+  },
+  "assignments": [
+    {
+      "conditionId": "bc0",
+      "smpPath": "Solid_Displacement-auto-2",
+      "values": {
+        "value_x": 0,
+        "value_y": 0,
+        "value_z": 0
+      }
+    },
+    {
+      "conditionId": "bc1",
+      "smpPath": "Solid_Displacement-auto-3",
+      "values": {
+        "value_x": 0,
+        "value_y": 0,
+        "value_z": 0
+      }
+    },
+    {
+      "conditionId": "bc2",
+      "smpPath": "Solid_Displacement-auto-1",
+      "values": {
+        "value_x": 0,
+        "value_y": 0,
+        "value_z": 0
+      }
+    },
+    {
+      "conditionId": "bc3",
+      "smpPath": "Fluid_Pressure-auto-1",
+      "values": {
+        "value": 0
+      }
+    },
+    {
+      "conditionId": "bc4",
+      "smpPath": "Interface_Normal_Fluid_Flux-auto-1",
+      "values": {
+        "value": -1
+      }
+    }
+  ],
+  "materials": [
+    {
+      "lawId": "material4",
+      "smpPath": "Body_Part-auto-1",
+      "values": {
+        "YOUNG_MODULUS": 26000000,
+        "POISSON_RATIO": 0.2,
+        "DENSITY_SOLID": 2000,
+        "POROSITY": 0.3,
+        "BULK_MODULUS_SOLID": 10000000000,
+        "PERMEABILITY_XX": 4.5e-11,
+        "PERMEABILITY_YY": 4.5e-11,
+        "PERMEABILITY_ZZ": 4.5e-13,
+        "PERMEABILITY_XY": 0,
+        "PERMEABILITY_YZ": 0,
+        "PERMEABILITY_ZX": 0,
+        "THICKNESS": 1,
+        "DAMAGE_THRESHOLD": 0.0001,
+        "STRENGTH_RATIO": 10,
+        "FRACTURE_ENERGY": 100,
+        "RESIDUAL_STRENGTH": 0.8,
+        "SOFTENING_SLOPE": 9000,
+        "BIOT_COEFFICIENT": 0.6,
+        "BULK_MODULUS_LIQUID": 20000000,
+        "DENSITY_LIQUID": 1000,
+        "DYNAMIC_VISCOSITY_LIQUID": 0.001
+      }
+    },
+    {
+      "lawId": "material5",
+      "smpPath": "Interface_Part-auto-1",
+      "values": {
+        "YOUNG_MODULUS": 26000000,
+        "POISSON_RATIO": 0.2,
+        "DENSITY_SOLID": 2000,
+        "POROSITY": 0.3,
+        "BULK_MODULUS_SOLID": 10000000000,
+        "TRANSVERSAL_PERMEABILITY_COEFFICIENT": 1e-11,
+        "THICKNESS": 1,
+        "INITIAL_JOINT_WIDTH": 0.04001,
+        "BIOT_COEFFICIENT": 0.6,
+        "BULK_MODULUS_LIQUID": 20000000,
+        "DENSITY_LIQUID": 1000,
+        "DYNAMIC_VISCOSITY_LIQUID": 0.001,
+        "NORMAL_STIFFNESS": 10000000,
+        "SHEAR_STIFFNESS": 10000000,
+        "PENALTY_STIFFNESS": 1
+      }
+    },
+    {
+      "lawId": "material6",
+      "smpPath": "Interface_Part-auto-2",
+      "values": {
+        "YOUNG_MODULUS": 26000000,
+        "POISSON_RATIO": 0.2,
+        "DENSITY_SOLID": 2000,
+        "POROSITY": 0.3,
+        "BULK_MODULUS_SOLID": 10000000000,
+        "TRANSVERSAL_PERMEABILITY_COEFFICIENT": 1e-11,
+        "THICKNESS": 1,
+        "INITIAL_JOINT_WIDTH": 0.04001,
+        "BIOT_COEFFICIENT": 0.6,
+        "BULK_MODULUS_LIQUID": 20000000,
+        "DENSITY_LIQUID": 1000,
+        "DYNAMIC_VISCOSITY_LIQUID": 0.001,
+        "NORMAL_STIFFNESS": 10000000,
+        "SHEAR_STIFFNESS": 10000000,
+        "PENALTY_STIFFNESS": 1
+      }
+    }
+  ],
+  "output": {
+    "format": "ascii",
+    "controlType": "step",
+    "interval": 5,
+    "nodalVariables": [
+      "LIQUID_PRESSURE",
+      "DISPLACEMENT"
+    ]
+  }
+}

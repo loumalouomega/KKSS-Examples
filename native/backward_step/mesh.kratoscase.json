@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "problemtypeId": "example_backward_step",
+  "values": {
+    "problem": {
+      "endTime": 7,
+      "courant_number": 1,
+      "stabilization_factor": 0.01,
+      "maximum_perturbation_value": 0.05
+    }
+  },
+  "assignments": [
+    {
+      "conditionId": "bc0",
+      "smpPath": "Bottom_friction",
+      "values": {
+        "value": 0
+      }
+    },
+    {
+      "conditionId": "bc1",
+      "smpPath": "Bottom_friction",
+      "values": {
+        "value": "-1.0"
+      }
+    },
+    {
+      "conditionId": "bc2",
+      "smpPath": "Walls",
+      "values": {
+        "modulus": 0
+      }
+    },
+    {
+      "conditionId": "bc3",
+      "smpPath": "Backward_step",
+      "values": {
+        "modulus": 0
+      }
+    },
+    {
+      "conditionId": "bc4",
+      "smpPath": "Inlet",
+      "values": {
+        "modulus": 0
+      }
+    },
+    {
+      "conditionId": "bc5",
+      "smpPath": "Outlet",
+      "values": {
+        "modulus": 0
+      }
+    }
+  ],
+  "materials": [],
+  "output": {
+    "format": "ascii",
+    "controlType": "step",
+    "interval": 20,
+    "nodalVariables": [
+      "FREE_SURFACE_ELEVATION",
+      "HEIGHT",
+      "VELOCITY"
+    ]
+  }
+}

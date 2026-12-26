@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "source": "model.step",
+  "parts": [
+    {
+      "id": "73fb39e3-46e6-424f-9860-fa94301a1a23",
+      "name": "Domain",
+      "color": "#e6194b",
+      "volumes": [],
+      "surfaces": [
+        "face-0"
+      ],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "df4115a7-3460-4eb8-9e2d-48956f26cd35",
+      "name": "Base",
+      "color": "#3cb44b",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [
+        "edge-0"
+      ],
+      "points": []
+    },
+    {
+      "id": "51393131-ec5c-4d99-9d13-7b942ea79aa8",
+      "name": "Sides",
+      "color": "#4363d8",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [
+        "edge-1",
+        "edge-3"
+      ],
+      "points": []
+    },
+    {
+      "id": "f9a0bd5c-a8ef-49d5-871d-4d50ff315b86",
+      "name": "Drained top",
+      "color": "#f58231",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [
+        "edge-2"
+      ],
+      "points": []
+    },
+    {
+      "id": "80e86335-a774-4d77-930a-5e7fd16b2fca",
+      "name": "Fractures",
+      "color": "#911eb4",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [
+        "edge-4",
+        "edge-5",
+        "edge-6",
+        "edge-7",
+        "edge-8",
+        "edge-9",
+        "edge-10",
+        "edge-11",
+        "edge-12",
+        "edge-13",
+        "edge-14",
+        "edge-15",
+        "edge-16",
+        "edge-17",
+        "edge-18",
+        "edge-19",
+        "edge-20",
+        "edge-21",
+        "edge-22",
+        "edge-23"
+      ],
+      "points": []
+    },
+    {
+      "id": "bf9ead98-19be-4749-9333-d35ef7fdc953",
+      "name": "Injection",
+      "color": "#42d4f4",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [
+        "edge-24"
+      ],
+      "points": []
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "case": "fluid_pumping_2D",
+  "title": "Pumping into a fracture network",
+  "family": "Poromechanics",
+  "kratos": "10.4.3",
+  "steps": 100,
+  "frames": 20,
+  "scope": "Full 0.001 s. Fixed elastic interfaces on a compact mesh. Check the drained boundary and the minimum liquid pressure.",
+  "observations": {
+    "LIQUID_PRESSURE": [
+      -90.531197,
+      6.7713685
+    ],
+    "DISPLACEMENT": [
+      -1.777682e-06,
+      1.3244661e-06
+    ]
+  },
+  "files": {
+    ".kratos/problemtypes/example.js": "38d936dbe551eb8adda866641534d65b305938ac98a267c67ddf8912a3f91c5d",
+    "MainKratos.py": "7da7c8edfc24e858067338945ee316e706818a587264ee74250babf40c95858b",
+    "PoroMaterials.json": "2ada4f0fb70ed84edc1c4600c5b5985a2497c5606bd945bb9d25be932762dce0",
+    "ProjectParameters.json": "a6f3679c8a3dbf517afe8007f80e7c0fff3396ff4748077a575f6ca09f0feab6",
+    "README.md": "d974fd96b860dd823a9fd0988e7203dd02c36ff01ecd895a1bfdc25ca5ba0f43",
+    "kkss-preparation-v1.json": "b44d7febb07e8e36bfa3d534160e2ecb10f34118843ae94777b2906766c79a02",
+    "mesh.kratoscase.json": "cc11f75d0575c22f8827c822ae19c17d5dfaf0968daf2eab50b7ab26c21d4f33",
+    "mesh.mdpa": "1b0c518075b81f965527aa30e0972dcabe5372e2a70ac9fb0a2f3c29778f4b8b",
+    "model.step": "92af863bf5be7a6b20fab7abc185b2f838b36157663cc628c3a31004b50d736b",
+    "model.step.parts.json": "dd25ae824e954f9ad9ed2e7f3785eade18105e63458c9fb4640f65fa5e5c4834"
+  }
+}

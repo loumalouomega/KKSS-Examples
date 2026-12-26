@@ -94,6 +94,17 @@ def prism(face, depth):
 
 
 def geometry(name, text):
+    if name == "backward_step":
+        return Face(polygon((0, 0.2), (5, 0.2), (5, 0), (10, 0), (10, 1), (0, 1))).Face()
+    if name == "fluid_pumping_2D":
+        # Clockwise inner wire follows the tapered interface elements.
+        fracture = [(0.5, 7.52)]
+        for x in (3.02, 8.06, 13.10):
+            fracture.extend([(x - 0.02, 7.52), (x, 10.52), (x + 0.02, 7.52)])
+        fracture += [(15.62, 7.5)] + [(x, 15 - y) for x, y in reversed(fracture)]
+        face = Face(rectangle(30, 15))
+        face.Add(polygon(*fracture))
+        return face.Face()
     if name == "shallow_ironing_3D":
         # The source mesh uses the literature dimensions directly in mm.
         result = TopoDS_Compound()
@@ -198,6 +209,8 @@ def geometry(name, text):
         face.Add(Wire(Edge(gp_Circ(axis, 100)).Edge()).Wire())
         return face.Face()
     w, h = {
+        "mac_donald_shock": (100, 5),
+        "compressible_sod_shock_tube": (1, 0.1),
         "solitary_wave": (200, 1),
         "undrained_soil_column_2D": (1, 30),
         "consolidation_2D": (1, 1),
