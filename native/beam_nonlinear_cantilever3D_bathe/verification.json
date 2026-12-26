@@ -1,0 +1,35 @@
+{
+  "case": "beam_nonlinear_cantilever3D_bathe",
+  "title": "Bathe and Bolourchi curved cantilever",
+  "family": "Structural mechanics",
+  "kratos": "10.4.3",
+  "steps": 60,
+  "frames": 20,
+  "scope": "Clamp equilibrium at every saved load and final tip displacement regression.",
+  "observations": {
+    "DISPLACEMENT": [
+      -23.531757,
+      53.499805
+    ],
+    "ROTATION": [
+      -0.57535207,
+      1.0067806
+    ],
+    "REACTION": [
+      -600.0,
+      2.6126409e-07
+    ]
+  },
+  "files": {
+    ".kratos/problemtypes/example.js": "d54feebb028c4880d209de075fe071a4a32d7adfafde1d0ed642521e4ed5b959",
+    "MainKratos.py": "0dcc8f6c0f0c5ef928ea69ab91df22cf47a4980e15f3efc3fd7e0ddca5ea56fc",
+    "ProjectParameters.json": "584f400c34749b3ca4f9afd4a0e0cab5262d260bde60fe97b205eb2d9c578639",
+    "README.md": "c78ada11616439d1a6491204b3eb600e51eebf40feed5b705de71d27f50ffa9a",
+    "StructuralMaterials.json": "6cd6b2eaaabc199e67d3cb6bedfa68453f7116f31245766051e05acda0099980",
+    "kkss-preparation-v1.json": "f042cb522b6915fd4b81f293f8b964f1b625ec087280aa61c589c6465bd63f39",
+    "mesh.kratoscase.json": "8c7839be4545bb0dfaaeea7bd18558c4ec6712625f3d5a21573b6a4863ff6d13",
+    "mesh.mdpa": "3e23ce6bd0de680e50b545705038b00f3cc3f5c34ce6178fa47ffa593ba0f63b",
+    "model.step": "8531f5db8198c43453bbd847a65a96b34def49828d2a4e53d4ac53245c5818e0",
+    "model.step.parts.json": "4aa4ec8a63085387bb761fd03454d3f3e838c2a63c753b0f690cdd0f75e25907"
+  }
+}

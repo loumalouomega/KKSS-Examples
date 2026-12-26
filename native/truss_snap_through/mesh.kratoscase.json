@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "problemtypeId": "example_truss_snap_through",
+  "values": {
+    "problem": {
+      "endTime": 2.2,
+      "timeStep": 0.005000000000001
+    }
+  },
+  "assignments": [
+    {
+      "conditionId": "bc0",
+      "smpPath": "DISPLACEMENT_dirichletXYZ",
+      "values": {
+        "value_x": 0,
+        "value_y": 0,
+        "value_z": 0
+      }
+    },
+    {
+      "conditionId": "bc1",
+      "smpPath": "DISPLACEMENT_dirichletXZ",
+      "values": {
+        "value_x": 0,
+        "value_y": "-t",
+        "value_z": 0
+      }
+    }
+  ],
+  "materials": [
+    {
+      "lawId": "material1",
+      "smpPath": "Parts_structure",
+      "values": {
+        "DENSITY": 7850,
+        "YOUNG_MODULUS": 210000000000,
+        "CROSS_AREA": 0.01,
+        "TRUSS_PRESTRESS_PK2": 0
+      }
+    }
+  ],
+  "output": {
+    "format": "ascii",
+    "controlType": "step",
+    "interval": 10,
+    "nodalVariables": [
+      "DISPLACEMENT",
+      "REACTION"
+    ]
+  }
+}

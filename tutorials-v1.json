@@ -2217,6 +2217,83 @@
     },
     {
       "folder": "native",
+      "id": "beam_nonlinear_cantilever3D_bathe",
+      "title": "Bathe and Bolourchi curved cantilever",
+      "family": "Structural mechanics",
+      "bytes": 51203,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": ".kratos/problemtypes/example.js",
+          "bytes": 9993,
+          "sha256": "d54feebb028c4880d209de075fe071a4a32d7adfafde1d0ed642521e4ed5b959"
+        },
+        {
+          "name": "MainKratos.py",
+          "bytes": 16443,
+          "sha256": "0dcc8f6c0f0c5ef928ea69ab91df22cf47a4980e15f3efc3fd7e0ddca5ea56fc"
+        },
+        {
+          "name": "ProjectParameters.json",
+          "bytes": 4911,
+          "sha256": "584f400c34749b3ca4f9afd4a0e0cab5262d260bde60fe97b205eb2d9c578639"
+        },
+        {
+          "name": "README.md",
+          "bytes": 1310,
+          "sha256": "c78ada11616439d1a6491204b3eb600e51eebf40feed5b705de71d27f50ffa9a"
+        },
+        {
+          "name": "StructuralMaterials.json",
+          "bytes": 697,
+          "sha256": "6cd6b2eaaabc199e67d3cb6bedfa68453f7116f31245766051e05acda0099980"
+        },
+        {
+          "name": "kkss-preparation-v1.json",
+          "bytes": 7039,
+          "sha256": "f042cb522b6915fd4b81f293f8b964f1b625ec087280aa61c589c6465bd63f39"
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "bytes": 1207,
+          "sha256": "8c7839be4545bb0dfaaeea7bd18558c4ec6712625f3d5a21573b6a4863ff6d13"
+        },
+        {
+          "name": "mesh.mdpa",
+          "bytes": 2662,
+          "sha256": "3e23ce6bd0de680e50b545705038b00f3cc3f5c34ce6178fa47ffa593ba0f63b"
+        },
+        {
+          "name": "model.step",
+          "bytes": 2191,
+          "sha256": "8531f5db8198c43453bbd847a65a96b34def49828d2a4e53d4ac53245c5818e0"
+        },
+        {
+          "name": "model.step.parts.json",
+          "bytes": 718,
+          "sha256": "4aa4ec8a63085387bb761fd03454d3f3e838c2a63c753b0f690cdd0f75e25907"
+        },
+        {
+          "name": "verification.json",
+          "bytes": 1448,
+          "sha256": "96c629f666c8cac9b3c14e2ed2c908156264efa825969869bb0a46d5a7cada3a"
+        },
+        {
+          "name": "LICENSE",
+          "bytes": 1721,
+          "sha256": "192f1bb016fe6e64589f29175f79f22f7cd568444cb314207baa16472cbb6569",
+          "shared": true
+        },
+        {
+          "name": "NOTICE.md",
+          "bytes": 863,
+          "sha256": "75548e3d5710c332d917fc87e05e016b42db6f1b5b522feca26157aa89620e7e",
+          "shared": true
+        }
+      ]
+    },
+    {
+      "folder": "native",
       "id": "beam_roll_up",
       "title": "Beam roll-up",
       "family": "Structural mechanics",
@@ -3206,6 +3283,83 @@
           "name": "verification.json",
           "bytes": 1355,
           "sha256": "771d6bc9da2c58a5ce2e4008463a9c466ddf8c63c61c8a77549c21f44a492cf0"
+        },
+        {
+          "name": "LICENSE",
+          "bytes": 1721,
+          "sha256": "192f1bb016fe6e64589f29175f79f22f7cd568444cb314207baa16472cbb6569",
+          "shared": true
+        },
+        {
+          "name": "NOTICE.md",
+          "bytes": 863,
+          "sha256": "75548e3d5710c332d917fc87e05e016b42db6f1b5b522feca26157aa89620e7e",
+          "shared": true
+        }
+      ]
+    },
+    {
+      "folder": "native",
+      "id": "truss_snap_through",
+      "title": "Two-bar truss snap-through",
+      "family": "Structural mechanics",
+      "bytes": 46818,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": ".kratos/problemtypes/example.js",
+          "bytes": 8629,
+          "sha256": "ebf37274bea613262ccf475601102d888229392872c68d77b8769f00cd2c9e00"
+        },
+        {
+          "name": "MainKratos.py",
+          "bytes": 16470,
+          "sha256": "dccd9867b62368089df16cf2ce61523b27ba9bd12438cc1ed977cdc67c37eb45"
+        },
+        {
+          "name": "ProjectParameters.json",
+          "bytes": 4374,
+          "sha256": "132fc55c60e0c42b5c119d9c18825a5b2a472768ca3b90254238b1efa924e5c7"
+        },
+        {
+          "name": "README.md",
+          "bytes": 1356,
+          "sha256": "dbeebf7aebf56535bcbf145b82bc12cbfcfc5ae13fcc0fc6861851525973bedf"
+        },
+        {
+          "name": "StructuralMaterials.json",
+          "bytes": 518,
+          "sha256": "660453cd36b24a7996d694b2130c74b42c5111dbdf11457e82aebad152085793"
+        },
+        {
+          "name": "kkss-preparation-v1.json",
+          "bytes": 6371,
+          "sha256": "69ee32ed6c7058dfc93665468cc9ab8e6304820fcb0979c8781a9b5bdcf149b8"
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "bytes": 956,
+          "sha256": "43b87d873054c0962ccdbd72d2c69d7640a3bdba7793d545c12fc8b1a1c03177"
+        },
+        {
+          "name": "mesh.mdpa",
+          "bytes": 1355,
+          "sha256": "a5dd67746636fcda495a8825290be6827df391552fde6a9fb77e533edbbe2fbd"
+        },
+        {
+          "name": "model.step",
+          "bytes": 2074,
+          "sha256": "f0d472bdb34d00688b3c2393dcf04c538522aec0b787ec86ec1e3495c003f9c7"
+        },
+        {
+          "name": "model.step.parts.json",
+          "bytes": 726,
+          "sha256": "693244608b44acc2fc9cac739604b14088fbbbc22639c63af2be093f129d1fd5"
+        },
+        {
+          "name": "verification.json",
+          "bytes": 1405,
+          "sha256": "aeaf188e82f26cfae0cb774f90239d55fba773dbe34e93de06bae6e329951cfa"
         },
         {
           "name": "LICENSE",

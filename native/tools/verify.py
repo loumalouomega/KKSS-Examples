@@ -125,6 +125,33 @@ def check_contact(work, frames):
             raise ValueError(f"{frame}: unbalanced reactions {support}, {load}")
 
 
+def check_structure(frames, truss):
+    # The published meshes have ascending node IDs in VTK point order.
+    stride, total = (10, 440) if truss else (3, 60)
+    by_step = {int(f.stem.split("_")[-1]): f for f in frames}
+    if set(by_step) != set(range(stride, total + 1, stride)):
+        raise ValueError("Incomplete structural load history")
+    for step, frame in by_step.items():
+        data = frame.read_text().split()
+        u = data.index("DISPLACEMENT") + 4
+        r = data.index("REACTION") + 4
+        if truss:
+            # One half of the symmetric structure. Green strain = (L²-L0²)/(2 L0²).
+            travel = step / 200
+            y = 1 - travel
+            force = 2.1e11 * 0.01 * (y*y - 1) / 10 * y / math.sqrt(5)
+            if not math.isclose(float(data[u + 4]), -travel, abs_tol=3e-7):
+                raise ValueError(f"{frame}: incorrect prescribed travel")
+            for offset, expected in [(1, -force), (4, force)]:
+                if not math.isclose(float(data[r + offset]), expected, rel_tol=1e-6, abs_tol=0.01):
+                    raise ValueError(f"{frame}: incorrect vertical reaction")
+        else:
+            if not math.isclose(float(data[r + 26]), -10 * step, abs_tol=0.001):
+                raise ValueError(f"{frame}: clamp reaction does not balance tip load")
+            if step == total and not math.isclose(float(data[u + 2]), 53.499805, rel_tol=1e-4):
+                raise ValueError(f"{frame}: unexpected final tip displacement")
+
+
 def check_run(work, state):
     events = [
         json.loads(line)
@@ -162,6 +189,8 @@ def check_run(work, state):
         if len(frames) != len(steps):
             raise ValueError("Expected one contact frame per increment")
         check_contact(work, frames)
+    if state["problemtypeId"] in ("example_beam_nonlinear_cantilever3D_bathe", "example_truss_snap_through"):
+        check_structure(frames, state["problemtypeId"] == "example_truss_snap_through")
     last = max(frames, key=lambda p: int(p.stem.split("_")[-1]))
     data = last.read_text().split()
     count = int(data[data.index("POINT_DATA") + 1])
@@ -228,6 +257,7 @@ if __name__ == "__main__":
     }
     cases = (sources - {"press_fit"}) | {"press_fit_2D", "press_fit_3D"}
     cases.update({"double_arch", "hertz", "shallow_ironing_3D"})
+    cases.update({"beam_nonlinear_cantilever3D_bathe", "truss_snap_through"})
     for name in args.cases or sorted(cases):
         if name not in cases:
             parser.error(f"Unknown case {name}")

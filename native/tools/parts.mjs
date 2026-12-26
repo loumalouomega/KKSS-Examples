@@ -53,6 +53,12 @@ try {
           if (name) add(name, 'surfaces', face);
         }
       }
+    } else if (id === 'truss_snap_through') {
+      add('Bar', 'lines', 'edge-0');
+      for (const point of ['point-0', 'point-1']) {
+        const [x] = await inspect(point);
+        add(near(x, 0) ? 'Support' : 'Driven end', 'points', point);
+      }
     } else if (id.startsWith('beam')) {
       add('Beam', 'lines', 'edge-0');
       for (const point of ['point-0', 'point-1']) {

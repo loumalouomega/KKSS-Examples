@@ -27,7 +27,12 @@ const stages = {
   fluid: 'FluidDynamicsApplication.fluid_dynamics_analysis',
   airfoil: 'CompressiblePotentialFlowApplication.potential_flow_analysis',
 };
+const structuralBenchmarks = [
+  ['beam_nonlinear_cantilever3D_bathe', 'structure', 3, ['DISPLACEMENT', 'ROTATION', 'REACTION']],
+  ['truss_snap_through', 'structure', 10, ['DISPLACEMENT', 'REACTION']],
+];
 const jobs = [
+  ...structuralBenchmarks,
   ['beam_eigenvalue_analysis', 'structure', 1, ['DISPLACEMENT']],
   ['beam_nonlinear_cantilever', 'structure', 100, ['DISPLACEMENT', 'ROTATION']],
   ['beam_roll_up', 'structure', 25, ['DISPLACEMENT', 'ROTATION']],
@@ -153,11 +158,17 @@ async function build(mcp, [source, family, interval, nodalDefaults, variant = ''
   const id = source + (variant ? '_' + variant : '');
   const dir = path.join(root, id);
   const contact = ['double_arch', 'hertz', 'shallow_ironing_3D'].includes(source);
-  const src = contact
-    ? path.resolve(process.env.KRATOS_EXAMPLES ?? '../Examples', 'contact_structural_mechanics/validation', source, 'source')
+  const structural = structuralBenchmarks.some(([name]) => name === source);
+  const src = contact || structural
+    ? path.resolve(process.env.KRATOS_EXAMPLES ?? '../Examples', contact ? 'contact_structural_mechanics' : 'structural_mechanics', 'validation', source, 'source')
     : path.join(imports, source, 'source', variant);
-  const data = read(path.join(src, 'ProjectParameters.json'));
+  // Displacement control follows the unstable branch through both limit points.
+  const parameters = source === 'truss_snap_through' ? 'ProjectParametersDisplacementControl.json' : 'ProjectParameters.json';
+  const data = read(path.join(src, parameters));
   const solver = data.solver_settings;
+  if (structural) solver.compute_reactions = true;
+  // Adding 0.005 repeatedly falls just short of 2.2 and causes a 441st increment.
+  if (source === 'truss_snap_through') solver.time_stepping.time_step = 0.005000000000001;
   const stem =
     solver.model_import_settings?.input_filename ?? data.modelers?.[0]?.parameters?.input_filename ?? source;
   const materialsFileName = solver.material_import_settings?.materials_filename ?? 'Materials.json';

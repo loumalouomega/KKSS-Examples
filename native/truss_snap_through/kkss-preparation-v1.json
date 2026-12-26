@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "producer": {
+    "name": "vscode-mdpa.case-generator",
+    "source": "js",
+    "scriptRevision": "dccd9867b62368089df16cf2ce61523b27ba9bd12438cc1ed977cdc67c37eb45"
+  },
+  "problemtype": "example_truss_snap_through",
+  "sourceMesh": {
+    "name": "mesh.mdpa",
+    "revision": "a5dd67746636fcda495a8825290be6827df391552fde6a9fb77e533edbbe2fbd"
+  },
+  "solverMesh": {
+    "name": "mesh.mdpa",
+    "revision": "a5dd67746636fcda495a8825290be6827df391552fde6a9fb77e533edbbe2fbd"
+  },
+  "primaryDocument": "ProjectParameters.json",
+  "driverScript": "MainKratos.py",
+  "applications": [
+    "LinearSolversApplication",
+    "StructuralMechanicsApplication"
+  ],
+  "settings": {
+    "version": 1,
+    "problemtypeId": "example_truss_snap_through",
+    "values": {
+      "problem": {
+        "endTime": 2.2,
+        "timeStep": 0.005000000000001
+      }
+    },
+    "assignments": [
+      {
+        "conditionId": "bc0",
+        "smpPath": "DISPLACEMENT_dirichletXYZ",
+        "values": {
+          "value_x": 0,
+          "value_y": 0,
+          "value_z": 0
+        }
+      },
+      {
+        "conditionId": "bc1",
+        "smpPath": "DISPLACEMENT_dirichletXZ",
+        "values": {
+          "value_x": 0,
+          "value_y": "-t",
+          "value_z": 0
+        }
+      }
+    ],
+    "materials": [
+      {
+        "smpPath": "Parts_structure",
+        "lawId": "material1",
+        "values": {
+          "DENSITY": 7850,
+          "YOUNG_MODULUS": 210000000000,
+          "CROSS_AREA": 0.01,
+          "TRUSS_PRESTRESS_PK2": 0
+        }
+      }
+    ],
+    "output": {
+      "format": "ascii",
+      "controlType": "step",
+      "interval": 10,
+      "nodalVariables": [
+        "DISPLACEMENT",
+        "REACTION"
+      ]
+    }
+  },
+  "settingsRevision": "bd6a55ed237c4fa2bbfd3261935ec52bb5477d53648b7bec5ce633982a4af578",
+  "effectiveParameters": {
+    "analysis_stage": "KratosMultiphysics.StructuralMechanicsApplication.structural_mechanics_analysis",
+    "problem_data": {
+      "problem_name": "mesh",
+      "parallel_type": "OpenMP",
+      "echo_level": 1,
+      "start_time": 0,
+      "end_time": 2.2
+    },
+    "solver_settings": {
+      "solver_type": "Static",
+      "echo_level": 0,
+      "analysis_type": "non_linear",
+      "time_stepping": {
+        "time_step": 0.005000000000001
+      },
+      "domain_size": 3,
+      "model_part_name": "Structure",
+      "model_import_settings": {
+        "input_type": "mdpa",
+        "input_filename": "mesh"
+      },
+      "material_import_settings": {
+        "materials_filename": "StructuralMaterials.json"
+      },
+      "compute_reactions": true,
+      "line_search": false,
+      "convergence_criterion": "residual_criterion",
+      "displacement_relative_tolerance": 1e-9,
+      "displacement_absolute_tolerance": 1e-9,
+      "residual_relative_tolerance": 0.0001,
+      "residual_absolute_tolerance": 1e-9,
+      "max_iteration": 1000,
+      "linear_solver_settings": {
+        "solver_type": "LinearSolversApplication.sparse_lu",
+        "scaling": false,
+        "verbosity": 0
+      },
+      "rotation_dofs": true
+    },
+    "processes": {
+      "constraints_process_list": [
+        {
+          "python_module": "assign_vector_variable_process",
+          "kratos_module": "KratosMultiphysics",
+          "help": "This process fixes the selected components of a given vector variable",
+          "process_name": "AssignVectorVariableProcess",
+          "Parameters": {
+            "model_part_name": "Structure.DISPLACEMENT_dirichletXYZ",
+            "variable_name": "DISPLACEMENT",
+            "value": [
+              0,
+              0,
+              0
+            ],
+            "constrained": [
+              true,
+              true,
+              true
+            ],
+            "interval": [
+              0,
+              "End"
+            ]
+          }
+        },
+        {
+          "python_module": "assign_vector_variable_process",
+          "kratos_module": "KratosMultiphysics",
+          "help": "This process fixes the selected components of a given vector variable",
+          "process_name": "AssignVectorVariableProcess",
+          "Parameters": {
+            "model_part_name": "Structure.DISPLACEMENT_dirichletXZ",
+            "variable_name": "DISPLACEMENT",
+            "value": [
+              0,
+              "-t",
+              0
+            ],
+            "constrained": [
+              true,
+              true,
+              true
+            ],
+            "interval": [
+              0,
+              "End"
+            ]
+          }
+        }
+      ]
+    },
+    "output_processes": {
+      "gid_output": [],
+      "vtk_output": [
+        {
+          "python_module": "vtk_output_process",
+          "kratos_module": "KratosMultiphysics",
+          "process_name": "VtkOutputProcess",
+          "help": "This process writes postprocessing files for Paraview",
+          "Parameters": {
+            "model_part_name": "Structure",
+            "output_control_type": "step",
+            "output_interval": 10,
+            "file_format": "ascii",
+            "output_precision": 7,
+            "output_sub_model_parts": false,
+            "output_path": "vtk_output",
+            "save_output_files_in_folder": true,
+            "nodal_solution_step_data_variables": [
+              "DISPLACEMENT",
+              "REACTION"
+            ],
+            "nodal_data_value_variables": [],
+            "element_data_value_variables": [],
+            "condition_data_value_variables": [],
+            "gauss_point_variables_extrapolated_to_nodes": []
+          }
+        }
+      ]
+    }
+  },
+  "units": {
+    "state": "undeclared",
+    "reason": "This case has no declared unit system. Mesh, material and load values must use consistent units; no conversion was inferred."
+  },
+  "findings": [
+    {
+      "severity": "warning",
+      "message": "Problemtype \"example_truss_snap_through\" does not support domain size 2; using 3."
+    }
+  ],
+  "inputs": [
+    {
+      "name": "ProjectParameters.json",
+      "revision": "132fc55c60e0c42b5c119d9c18825a5b2a472768ca3b90254238b1efa924e5c7"
+    },
+    {
+      "name": "StructuralMaterials.json",
+      "revision": "660453cd36b24a7996d694b2130c74b42c5111dbdf11457e82aebad152085793"
+    },
+    {
+      "name": "MainKratos.py",
+      "revision": "dccd9867b62368089df16cf2ce61523b27ba9bd12438cc1ed977cdc67c37eb45"
+    }
+  ]
+}
