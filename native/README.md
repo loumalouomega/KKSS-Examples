@@ -1,6 +1,6 @@
 # Kratos examples in KKSS
 
-These 16 editable projects cover the [12 archived Kratos examples](../examples/kratos-upstream/) and three contact benchmarks. Press fit has separate planar and solid models. Start with the [beam frequencies](beam_eigenvalue_analysis/) for a quick solve with an analytical check.
+These 18 editable projects cover the [12 archived Kratos examples](../examples/kratos-upstream/), three contact benchmarks and two nonlinear structural benchmarks. Press fit has separate planar and solid models. Start with the [beam frequencies](beam_eigenvalue_analysis/) for a quick solve with an analytical check.
 
 ## Open a project
 
@@ -18,6 +18,8 @@ The table gives solver steps and VTK files from Kratos 10.4.3 on Python 3.12. Ch
 | --- | ---: | ---: | --- |
 | [Cantilever modes](beam_eigenvalue_analysis/) | 1 | 20 | First mode 0.559591 Hz |
 | [Nonlinear cantilever](beam_nonlinear_cantilever/) | 2,001 | 20 | Minimum displacement component −0.001270 |
+| [Bathe and Bolourchi cantilever](beam_nonlinear_cantilever3D_bathe/) | 60 | 20 | Tip Z displacement 53.500 |
+| [Two-bar truss snap-through](truss_snap_through/) | 440 | 44 | Vertical reactions match the analytical curve |
 | [Beam roll-up](beam_roll_up/) | 1,500 | 60 | Maximum rotation 18.009 rad |
 | [Cylinder at Re 100](body_fitted_cylinder_100Re/) | 450 | 30 | End time 45 |
 | [Low-Mach cavity](low_mach_thermally_driven_cavity/) | 120 | 12 | Wall temperatures 240 and 960 K |
@@ -67,3 +69,15 @@ python native/tools/verify.py --run double_arch hertz shallow_ironing_3D
 ```
 
 The regression checks apply to the saved defaults. They check contact activation, compressive pressure and vertical force balance within 0.1% at every saved increment. They also check prescribed travel for the driven models and the Hertz pressure estimate within 10%. These tolerances are for these meshes and loads. After any change, review results and refresh the verification hashes before publishing the tutorial index.
+
+### Regenerate the nonlinear structural benchmarks
+
+Use the same Kratos Examples checkout and environment as for contact. The two projects use the structural mechanics validation inputs.
+
+```sh
+set -- beam_nonlinear_cantilever3D_bathe truss_snap_through
+node native/tools/build.mjs "$@"
+python native/tools/geometry.py "$@"
+node native/tools/parts.mjs "$@"
+python native/tools/verify.py --full "$@"
+```

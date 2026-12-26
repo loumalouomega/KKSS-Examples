@@ -1,0 +1,31 @@
+{
+  "case": "truss_snap_through",
+  "title": "Two-bar truss snap-through",
+  "family": "Structural mechanics",
+  "kratos": "10.4.3",
+  "steps": 440,
+  "frames": 44,
+  "scope": "Symmetric half model under displacement control. Check vertical reactions against the analytical force at every saved increment.",
+  "observations": {
+    "DISPLACEMENT": [
+      -2.2,
+      0.0
+    ],
+    "REACTION": [
+      -82645072.0,
+      82645072.0
+    ]
+  },
+  "files": {
+    ".kratos/problemtypes/example.js": "ebf37274bea613262ccf475601102d888229392872c68d77b8769f00cd2c9e00",
+    "MainKratos.py": "dccd9867b62368089df16cf2ce61523b27ba9bd12438cc1ed977cdc67c37eb45",
+    "ProjectParameters.json": "132fc55c60e0c42b5c119d9c18825a5b2a472768ca3b90254238b1efa924e5c7",
+    "README.md": "dbeebf7aebf56535bcbf145b82bc12cbfcfc5ae13fcc0fc6861851525973bedf",
+    "StructuralMaterials.json": "660453cd36b24a7996d694b2130c74b42c5111dbdf11457e82aebad152085793",
+    "kkss-preparation-v1.json": "69ee32ed6c7058dfc93665468cc9ab8e6304820fcb0979c8781a9b5bdcf149b8",
+    "mesh.kratoscase.json": "43b87d873054c0962ccdbd72d2c69d7640a3bdba7793d545c12fc8b1a1c03177",
+    "mesh.mdpa": "a5dd67746636fcda495a8825290be6827df391552fde6a9fb77e533edbbe2fbd",
+    "model.step": "f0d472bdb34d00688b3c2393dcf04c538522aec0b787ec86ec1e3495c003f9c7",
+    "model.step.parts.json": "693244608b44acc2fc9cac739604b14088fbbbc22639c63af2be093f129d1fd5"
+  }
+}

@@ -143,6 +143,12 @@ def geometry(name, text):
                     )
                 builder.Add(result, prism(Face(w.Wire()).Face(), 0.05))
         return result
+    if name == "beam_nonlinear_cantilever3D_bathe":
+        pts = nodes(text)
+        arc = GC_MakeArcOfCircle(*(point(*pts[i][:2]) for i in (9, 5, 1)))
+        return Edge(arc.Value()).Edge()
+    if name == "truss_snap_through":
+        return segment([p[:2] for p in nodes(text).values()])
     if name.startswith("beam"):
         return segment([(0, 0), (2 if "cantilever" in name else 1, 0)])
     if name.startswith("press_fit"):
