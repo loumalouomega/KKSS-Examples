@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "source": "model.step",
+  "parts": [
+    {
+      "id": "489ac812-3498-4fa7-bd3d-cfabed096c50",
+      "name": "Beam",
+      "color": "#e6194b",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [
+        "edge-0",
+        "edge-1",
+        "edge-2",
+        "edge-3",
+        "edge-4",
+        "edge-5",
+        "edge-6",
+        "edge-7",
+        "edge-8",
+        "edge-9",
+        "edge-10",
+        "edge-11",
+        "edge-12",
+        "edge-13",
+        "edge-14",
+        "edge-15"
+      ],
+      "points": []
+    },
+    {
+      "id": "3bf15b25-9177-4827-a157-042ef4f7d1ef",
+      "name": "Support",
+      "color": "#3cb44b",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [],
+      "points": [
+        "point-0",
+        "point-16"
+      ]
+    },
+    {
+      "id": "9efdca40-aca5-49e8-b010-a0dfb151055e",
+      "name": "Load",
+      "color": "#4363d8",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [],
+      "points": [
+        "point-8"
+      ]
+    }
+  ]
+}

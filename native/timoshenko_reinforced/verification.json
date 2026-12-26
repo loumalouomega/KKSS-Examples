@@ -1,0 +1,35 @@
+{
+  "case": "timoshenko_reinforced",
+  "title": "Timoshenko · Reinforced concrete",
+  "family": "Structural mechanics",
+  "kratos": "10.4.3",
+  "steps": 1,
+  "frames": 1,
+  "scope": "Static elastic beam, integration point and equilibrium checks",
+  "observations": {
+    "DISPLACEMENT": [
+      -0.00019796766,
+      0.0
+    ],
+    "ROTATION": [
+      -7.3372095e-05,
+      0.0
+    ],
+    "REACTION": [
+      -2.1213964e-10,
+      1000.0
+    ]
+  },
+  "files": {
+    "MainKratos.py": "2dc3a6ff1166055d076a3bfaa61d839c6487a21e93f7442a1a6948171c6edbc5",
+    "ProjectParameters.json": "66135fe55319df3aa83c1582bf04d281d5e3002b2a45d0765f8d81997e36dff4",
+    "README.md": "e8956f6a9f6a2c64417704d718259893bf4fd62cc79130a0d643f0b92d5f3a51",
+    "StructuralMaterials.json": "c00450efea21eb4547c1f4b58f607ba04024334028753aa9ad73d6a5c28f3ec5",
+    "kkss-preparation-v1.json": "30711c617a5143d4f72c9645829886c0e5d6ce921ffb7a53ca825b0722a5f602",
+    "mesh.kratoscase.json": "f06d91eddc6c19e7c225e663b0518ada13a66e81c32b88e79dede9225713ade0",
+    "mesh.mdpa": "3fa2bf7ff686087b5ec436a4cf28847987e62562bfb8a5a0691de08c57ff3f03",
+    "mesh_case.mdpa": "76a9195192b383f6e6d9c2920d01c64f06d891bd05da38bb941935398eef45bd",
+    "model.step": "b76be8bc211342e4789e9955d40f3e5ee8e6fcb7bbacee4d48a0d57a788de4bd",
+    "model.step.parts.json": "3442da3b257385d2557c2b66bf4ce4f334ff6179cdd306283da7c598a2c3fdca"
+  }
+}

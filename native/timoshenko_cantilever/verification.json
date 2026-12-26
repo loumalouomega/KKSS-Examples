@@ -1,0 +1,35 @@
+{
+  "case": "timoshenko_cantilever",
+  "title": "Timoshenko · Slender cantilever",
+  "family": "Structural mechanics",
+  "kratos": "10.4.3",
+  "steps": 1,
+  "frames": 1,
+  "scope": "Static elastic beam, integration point and equilibrium checks",
+  "observations": {
+    "DISPLACEMENT": [
+      -0.00019195846,
+      0.0
+    ],
+    "ROTATION": [
+      -0.00014285714,
+      0.0
+    ],
+    "REACTION": [
+      -4.9374194e-10,
+      1000.0
+    ]
+  },
+  "files": {
+    "MainKratos.py": "b1f188a69c63e6da71a9706ed874744c55f287715ba2fc6d0a8ad0e3c83c6272",
+    "ProjectParameters.json": "66135fe55319df3aa83c1582bf04d281d5e3002b2a45d0765f8d81997e36dff4",
+    "README.md": "0097ffe681b6ad95890bfc2cd5c567c26c41d66893017a561f02fcda518b6078",
+    "StructuralMaterials.json": "a3a0e28da25c2c9eb02668490c428e18c4dd66715353be06d2cb9211803cbe6f",
+    "kkss-preparation-v1.json": "d5d83449a6b3456f1d12bdd7d782290e76e7b3e37fb298484f9e422c03bbe047",
+    "mesh.kratoscase.json": "7c9375f1e13cee374a639a684aad80c794b648a13b798416fc8e6a2d696e0249",
+    "mesh.mdpa": "2fb41ca3e5b796fed31cf06c137798d6262964f99958e628eb7884de4295a4ef",
+    "mesh_case.mdpa": "8d96db70281eae4eaab3bab3deaac29762ea0cdf4871c81732ddf7aba8f3b3dd",
+    "model.step": "d6f62075045f0bc9b7a4d8cced532d1873dfbb74e44e8a6033d116e4d99915b6",
+    "model.step.parts.json": "62efd393426549dc0f58aefe702057d1c00a95886324e33e6d1a1bdf189607ec"
+  }
+}

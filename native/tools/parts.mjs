@@ -59,6 +59,15 @@ try {
         const [x] = await inspect(point);
         add(near(x, 0) ? 'Support' : 'Driven end', 'points', point);
       }
+    } else if (id.startsWith('timoshenko_')) {
+      const both = ['timoshenko_portal','timoshenko_supported'].includes(id);
+      for (let i=0;i<model.edgeCount;i++) add('Beam','lines','edge-'+i);
+      for (let i=0;i<=model.edgeCount;i++) {
+        const point = 'point-'+i;
+        const [x,y] = await inspect(point);
+        if (near(y,0) && (near(x,0) || (both && i===16))) add('Support','points',point);
+        if (i===(both?8:16)) add('Load','points',point);
+      }
     } else if (id.startsWith('beam')) {
       add('Beam', 'lines', 'edge-0');
       for (const point of ['point-0', 'point-1']) {

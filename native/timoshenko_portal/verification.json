@@ -1,0 +1,35 @@
+{
+  "case": "timoshenko_portal",
+  "title": "Timoshenko · Portal frame",
+  "family": "Structural mechanics",
+  "kratos": "10.4.3",
+  "steps": 1,
+  "frames": 1,
+  "scope": "Static elastic beam, integration point and equilibrium checks",
+  "observations": {
+    "DISPLACEMENT": [
+      -0.00015571498,
+      1.4346111e-05
+    ],
+    "ROTATION": [
+      -9.2595888e-05,
+      9.2595888e-05
+    ],
+    "REACTION": [
+      -282.2449,
+      500.0
+    ]
+  },
+  "files": {
+    "MainKratos.py": "31f8ad4fd901d174318a1f3ebeb5baaba51489c724ad188e5fa120d2589e9a14",
+    "ProjectParameters.json": "66135fe55319df3aa83c1582bf04d281d5e3002b2a45d0765f8d81997e36dff4",
+    "README.md": "6fc7df696a747cdb0a014d76b19ce248514c625806d48057b2bc73cf1b13a753",
+    "StructuralMaterials.json": "5159b67284d3665dc8af3a4fab2c31174c6f72490e61345a52f26368da700e67",
+    "kkss-preparation-v1.json": "0a6bb573441deb47cb93acd7edc97369897a505b3a9107f17fa5fbea37115987",
+    "mesh.kratoscase.json": "87c858daf75536254676cec196a13fe127e6ac82c0a337d91e6612d92f204246",
+    "mesh.mdpa": "f9406884d0729b47f11a47d23e36e902a0af2433cf8bbddc3cf2e5dcaf50e6a6",
+    "mesh_case.mdpa": "2cf762298c44881063b7086789dce6bc4522328efa395936832d6958a474a1e0",
+    "model.step": "a7ebbb751d7ea273356b6c592d096dc2014b422cac5f75eb3b0b1b78b9e235d4",
+    "model.step.parts.json": "e7e7c7fa4f4fe7324b0fd718b11340e69cb2929b47398c6aab392c2c704e3af7"
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "version": 1,
+  "producer": {
+    "name": "vscode-mdpa.case-generator",
+    "source": "builtin",
+    "scriptRevision": "e0186d672cb3494851acf27a281748df083b86be6ad848951ac865d134e67f79"
+  },
+  "problemtype": "structural",
+  "sourceMesh": {
+    "name": "mesh.mdpa",
+    "revision": "67b7074bfb773d211df399ac332cc4e5087848278b3976810ac7a6ebf45f38aa"
+  },
+  "solverMesh": {
+    "name": "mesh_case.mdpa",
+    "revision": "c14f2b56432f8bb73d01d8d5b74d091452c9bc46cc9f7a52fe314b959973b4a7"
+  },
+  "primaryDocument": "ProjectParameters.json",
+  "driverScript": "MainKratos.py",
+  "applications": [
+    "StructuralMechanicsApplication"
+  ],
+  "settings": {
+    "version": 1,
+    "problemtypeId": "structural",
+    "values": {
+      "problem": {
+        "solverType": "static",
+        "analysisType": "linear",
+        "elementBase": "LinearTimoshenkoBeamElement",
+        "schemeType": "bossak",
+        "timeIntegration": "implicit",
+        "explicitScheme": "central_differences",
+        "harmonicType": "modal",
+        "harmonicDamping": false,
+        "harmonicAssembleDamping": false,
+        "startTime": 0,
+        "timeStep": 1,
+        "endTime": 1,
+        "timeStepTable": 0,
+        "loadSteps": 0,
+        "convergenceCriterion": "residual_criterion",
+        "residualRelTol": 0.0001,
+        "residualAbsTol": 1e-9,
+        "displacementRelTol": 0.0001,
+        "displacementAbsTol": 1e-9,
+        "maxIteration": 10,
+        "lineSearch": false,
+        "useOldStiffness": false,
+        "rayleighAlpha": 0,
+        "rayleighBeta": 0,
+        "eigenCount": 5,
+        "eigenMaxIteration": 1000,
+        "eigenTolerance": 0.000001,
+        "eigenSolver": "eigen_eigensystem",
+        "eigenShift": 1000000,
+        "eigenModalDecomposition": false,
+        "eigenNormalizeEigenvectors": false,
+        "linearSolver": "automatic",
+        "linearMaxIteration": 200,
+        "linearTolerance": 1e-7,
+        "preconditioner": "none",
+        "echoLevel": 1
+      }
+    },
+    "assignments": [
+      {
+        "conditionId": "parts",
+        "smpPath": "Beam",
+        "values": {}
+      },
+      {
+        "conditionId": "displacement",
+        "smpPath": "Support",
+        "values": {
+          "value": [
+            0,
+            0,
+            0
+          ],
+          "constrained": true
+        }
+      },
+      {
+        "conditionId": "rotation",
+        "smpPath": "Support",
+        "values": {
+          "value": [
+            0,
+            0,
+            0
+          ],
+          "constrained": true
+        }
+      },
+      {
+        "conditionId": "pointMoment",
+        "smpPath": "Load",
+        "values": {
+          "modulus": 1000,
+          "direction": [
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "materials": [
+      {
+        "smpPath": "Beam",
+        "lawId": "beam_3d",
+        "values": {
+          "YOUNG_MODULUS": 210000000000.00302,
+          "POISSON_RATIO": 0.3,
+          "DENSITY": 7850.000000000052,
+          "CROSS_AREA": 0.007848375507617106,
+          "I22": 0.000004901733864257736,
+          "I33": 0.0000049017338642577395,
+          "AREA_EFFECTIVE_Y": 0.0067458469395113105,
+          "AREA_EFFECTIVE_Z": 0.00674580095666419,
+          "TORSIONAL_INERTIA": 0.00000980346772851545,
+          "sectionShape": "custom",
+          "sectionDesign": "{\"version\":1,\"name\":\"Circle\",\"size\":5.555555555555555,\"materials\":[{\"name\":\"Steel\",\"E\":210000,\"nu\":0.3,\"density\":7850}],\"regions\":[{\"outline\":[[50,0],[49.892946161930176,3.270156461507153],[49.57224306869052,6.526309611002579],[49.039264020161525,9.754516100806413],[48.29629131445341,12.940952255126037],[47.34650647475529,16.07197326515808],[46.19397662556434,19.134171618254488],[44.843637076634415,22.114434510950062],[43.30127018922194,24.999999999999996],[41.57348061512726,27.778511650980107],[39.66766701456176,30.438071450436034],[37.59199037394887,32.96729075500344],[35.35533905932738,35.35533905932737],[32.96729075500344,37.59199037394887],[30.438071450436034,39.66766701456176],[27.77851165098012,41.57348061512726],[25.000000000000007,43.30127018922193],[22.114434510950062,44.843637076634415],[19.13417161825449,46.19397662556434],[16.071973265158086,47.34650647475528],[12.940952255126037,48.29629131445341],[9.754516100806416,49.039264020161525],[6.526309611002586,49.57224306869052],[3.2701564615071637,49.892946161930176],[3.061616997868383e-15,50],[-3.2701564615071574,49.892946161930176],[-6.5263096110025804,49.57224306869052],[-9.75451610080641,49.039264020161525],[-12.940952255126032,48.29629131445341],[-16.07197326515808,47.34650647475529],[-19.134171618254474,46.19397662556434],[-22.11443451095006,44.843637076634415],[-24.99999999999999,43.30127018922194],[-27.778511650980114,41.57348061512726],[-30.438071450436034,39.66766701456176],[-32.96729075500344,37.59199037394887],[-35.35533905932737,35.35533905932738],[-37.59199037394886,32.96729075500345],[-39.66766701456175,30.438071450436045],[-41.57348061512725,27.778511650980125],[-43.30127018922194,24.999999999999996],[-44.84363707663441,22.114434510950083],[-46.19397662556434,19.134171618254495],[-47.34650647475528,16.07197326515809],[-48.29629131445341,12.940952255126051],[-49.039264020161525,9.754516100806407],[-49.57224306869052,6.526309611002599],[-49.892946161930176,3.2701564615071557],[-50,6.123233995736766e-15],[-49.892946161930176,-3.2701564615071432],[-49.57224306869052,-6.526309611002588],[-49.039264020161525,-9.754516100806395],[-48.29629131445341,-12.94095225512604],[-47.34650647475529,-16.071973265158075],[-46.19397662556434,-19.134171618254484],[-44.843637076634415,-22.114434510950073],[-43.30127018922194,-24.999999999999986],[-41.57348061512727,-27.778511650980096],[-39.66766701456176,-30.438071450436034],[-37.59199037394887,-32.96729075500344],[-35.35533905932739,-35.355339059327356],[-32.967290755003454,-37.59199037394886],[-30.438071450436045,-39.667667014561744],[-27.778511650980107,-41.57348061512726],[-25.00000000000002,-43.301270189221924],[-22.11443451095007,-44.843637076634415],[-19.134171618254474,-46.19397662556434],[-16.07197326515809,-47.34650647475528],[-12.940952255126032,-48.29629131445341],[-9.754516100806434,-49.03926402016152],[-6.526309611002581,-49.57224306869052],[-3.2701564615071366,-49.892946161930176],[-9.184850993605149e-15,-50],[3.2701564615071184,-49.892946161930176],[6.526309611002564,-49.572243068690526],[9.754516100806415,-49.039264020161525],[12.940952255126014,-48.29629131445342],[16.071973265158075,-47.34650647475529],[19.13417161825446,-46.193976625564346],[22.11443451095005,-44.84363707663442],[25.000000000000007,-43.30127018922193],[27.778511650980093,-41.57348061512727],[30.438071450435995,-39.667667014561786],[32.967290755003454,-37.59199037394886],[35.35533905932737,-35.355339059327385],[37.591990373948875,-32.96729075500344],[39.667667014561744,-30.438071450436045],[41.57348061512723,-27.778511650980146],[43.30127018922192,-25.00000000000002],[44.843637076634415,-22.11443451095007],[46.19397662556434,-19.134171618254477],[47.34650647475528,-16.071973265158093],[48.296291314453406,-12.940952255126078],[49.03926402016152,-9.754516100806436],[49.57224306869052,-6.526309611002584],[49.892946161930176,-3.27015646150714]],\"holes\":[],\"material\":0}]}"
+        }
+      }
+    ],
+    "output": {
+      "format": "ascii",
+      "controlType": "step",
+      "interval": 1,
+      "nodalVariables": [
+        "DISPLACEMENT",
+        "ROTATION",
+        "REACTION"
+      ]
+    }
+  },
+  "settingsRevision": "717063650bfcfb6b128c50ad46cc96a0ae591bb945b59124ab700c98f8f8257c",
+  "effectiveParameters": {
+    "analysis_stage": "KratosMultiphysics.StructuralMechanicsApplication.structural_mechanics_analysis",
+    "problem_data": {
+      "problem_name": "mesh_case",
+      "parallel_type": "OpenMP",
+      "echo_level": 1,
+      "start_time": 0,
+      "end_time": 1
+    },
+    "solver_settings": {
+      "solver_type": "Static",
+      "model_part_name": "Structure",
+      "domain_size": 3,
+      "echo_level": 1,
+      "model_import_settings": {
+        "input_type": "mdpa",
+        "input_filename": "mesh_case"
+      },
+      "material_import_settings": {
+        "materials_filename": "StructuralMaterials.json"
+      },
+      "time_stepping": {
+        "time_step": 1
+      },
+      "rotation_dofs": true,
+      "analysis_type": "linear"
+    },
+    "processes": {
+      "constraints_process_list": [
+        {
+          "python_module": "assign_vector_variable_process",
+          "kratos_module": "KratosMultiphysics",
+          "process_name": "AssignVectorVariableProcess",
+          "Parameters": {
+            "model_part_name": "Structure.Support",
+            "variable_name": "DISPLACEMENT",
+            "interval": [
+              0,
+              "End"
+            ],
+            "constrained": [
+              true,
+              true,
+              true
+            ],
+            "value": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "python_module": "assign_vector_variable_process",
+          "kratos_module": "KratosMultiphysics",
+          "process_name": "AssignVectorVariableProcess",
+          "Parameters": {
+            "model_part_name": "Structure.Support",
+            "variable_name": "ROTATION",
+            "interval": [
+              0,
+              "End"
+            ],
+            "constrained": [
+              true,
+              true,
+              true
+            ],
+            "value": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "loads_process_list": [
+        {
+          "python_module": "assign_vector_by_direction_to_condition_process",
+          "kratos_module": "KratosMultiphysics",
+          "process_name": "AssignVectorByDirectionToConditionProcess",
+          "Parameters": {
+            "model_part_name": "Structure.LoadPointMoment",
+            "variable_name": "POINT_MOMENT",
+            "modulus": 1000,
+            "direction": [
+              1,
+              0,
+              0
+            ],
+            "interval": [
+              0,
+              "End"
+            ]
+          }
+        }
+      ],
+      "list_other_processes": []
+    },
+    "output_processes": {
+      "gid_output": [],
+      "vtk_output": [
+        {
+          "python_module": "vtk_output_process",
+          "kratos_module": "KratosMultiphysics",
+          "process_name": "VtkOutputProcess",
+          "help": "This process writes postprocessing files for Paraview",
+          "Parameters": {
+            "model_part_name": "Structure",
+            "output_control_type": "step",
+            "output_interval": 1,
+            "file_format": "ascii",
+            "output_precision": 7,
+            "output_sub_model_parts": false,
+            "output_path": "vtk_output",
+            "save_output_files_in_folder": true,
+            "nodal_solution_step_data_variables": [
+              "DISPLACEMENT",
+              "ROTATION",
+              "REACTION"
+            ],
+            "nodal_data_value_variables": [],
+            "element_data_value_variables": [],
+            "condition_data_value_variables": [],
+            "gauss_point_variables_extrapolated_to_nodes": []
+          }
+        }
+      ]
+    }
+  },
+  "units": {
+    "state": "undeclared",
+    "reason": "This case has no declared unit system. Mesh, material and load values must use consistent units; no conversion was inferred."
+  },
+  "findings": [],
+  "inputs": [
+    {
+      "name": "ProjectParameters.json",
+      "revision": "d695ef26dc7a9b1f759bbc01fe22a9eee34bd70be03903198fb8ba778873b289"
+    },
+    {
+      "name": "StructuralMaterials.json",
+      "revision": "2056587c7c47d751dd157eda4676ec9f2a830d0b7a61e9321dd0ba2a08c25df0"
+    },
+    {
+      "name": "MainKratos.py",
+      "revision": "e0186d672cb3494851acf27a281748df083b86be6ad848951ac865d134e67f79"
+    }
+  ]
+}

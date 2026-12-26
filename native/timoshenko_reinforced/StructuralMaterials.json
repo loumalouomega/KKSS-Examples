@@ -1,0 +1,22 @@
+{
+    "properties": [
+        {
+            "model_part_name": "Structure.Beam",
+            "properties_id": 1,
+            "Material": {
+                "Variables": {
+                    "DENSITY": 2528.602987658336,
+                    "YOUNG_MODULUS": 33892840923.166782,
+                    "POISSON_RATIO": 0.2,
+                    "AREA_EFFECTIVE_Y": 0.12268360344967333,
+                    "CROSS_AREA": 0.15000000000000002,
+                    "I33": 0.0032170002998991184
+                },
+                "Tables": {},
+                "constitutive_law": {
+                    "name": "TimoshenkoBeamElasticConstitutiveLaw"
+                }
+            }
+        }
+    ]
+}

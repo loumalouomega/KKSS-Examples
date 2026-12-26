@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "problemtypeId": "structural",
+  "values": {
+    "problem": {
+      "solverType": "static",
+      "analysisType": "linear",
+      "elementBase": "LinearTimoshenkoBeamElement",
+      "schemeType": "bossak",
+      "timeIntegration": "implicit",
+      "explicitScheme": "central_differences",
+      "harmonicType": "modal",
+      "harmonicDamping": false,
+      "harmonicAssembleDamping": false,
+      "startTime": 0,
+      "timeStep": 1,
+      "endTime": 1,
+      "timeStepTable": 0,
+      "loadSteps": 0,
+      "convergenceCriterion": "residual_criterion",
+      "residualRelTol": 0.0001,
+      "residualAbsTol": 1e-9,
+      "displacementRelTol": 0.0001,
+      "displacementAbsTol": 1e-9,
+      "maxIteration": 10,
+      "lineSearch": false,
+      "useOldStiffness": false,
+      "rayleighAlpha": 0,
+      "rayleighBeta": 0,
+      "eigenCount": 5,
+      "eigenMaxIteration": 1000,
+      "eigenTolerance": 0.000001,
+      "eigenSolver": "eigen_eigensystem",
+      "eigenShift": 1000000,
+      "eigenModalDecomposition": false,
+      "eigenNormalizeEigenvectors": false,
+      "linearSolver": "automatic",
+      "linearMaxIteration": 200,
+      "linearTolerance": 1e-7,
+      "preconditioner": "none",
+      "echoLevel": 1
+    }
+  },
+  "assignments": [
+    {
+      "conditionId": "parts",
+      "smpPath": "Beam",
+      "values": {}
+    },
+    {
+      "conditionId": "displacement",
+      "smpPath": "Support",
+      "values": {
+        "value": [
+          0,
+          0,
+          0
+        ],
+        "constrained": true
+      }
+    },
+    {
+      "conditionId": "pointLoad",
+      "smpPath": "Load",
+      "values": {
+        "modulus": 1000,
+        "direction": [
+          0,
+          -1,
+          0
+        ]
+      }
+    }
+  ],
+  "materials": [
+    {
+      "smpPath": "Beam",
+      "lawId": "beam_2d",
+      "values": {
+        "YOUNG_MODULUS": 209999999999.9982,
+        "POISSON_RATIO": 0.3,
+        "DENSITY": 7849.9999999999445,
+        "CROSS_AREA": 0.002724800000000018,
+        "I22": 0.0000014193448106666804,
+        "I33": 0.000018455902266666774,
+        "AREA_EFFECTIVE_Y": 0.0010511817231659776,
+        "AREA_EFFECTIVE_Z": 0.001446583731317016,
+        "TORSIONAL_INERTIA": 5.634613126868851e-8,
+        "sectionShape": "custom",
+        "sectionDesign": "{\"version\":1,\"name\":\"IPE 200\",\"size\":2.8,\"materials\":[{\"name\":\"Steel\",\"E\":210000,\"nu\":0.3,\"density\":7850}],\"regions\":[{\"outline\":[[-50,-100],[50,-100],[50,-91.5],[2.8,-91.5],[2.8,91.5],[50,91.5],[50,100],[-50,100],[-50,91.5],[-2.8,91.5],[-2.8,-91.5],[-50,-91.5]],\"holes\":[],\"material\":0}]}"
+      }
+    }
+  ],
+  "output": {
+    "format": "ascii",
+    "controlType": "step",
+    "interval": 1,
+    "nodalVariables": [
+      "DISPLACEMENT",
+      "ROTATION",
+      "REACTION"
+    ]
+  }
+}
