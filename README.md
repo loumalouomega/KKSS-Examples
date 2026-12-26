@@ -37,6 +37,7 @@ Also kept under `benchmarks/`: the input files only, with the expected answer in
 - [NAFEMS T2, T3 and T4 heat](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/nafems-heat) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/nafems-heat.zip) · [Expected answer](https://loumalouomega.github.io/KKSS/guide/tutorial-nafems)
 - [Clamped square plate](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/clamped-plate) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/clamped-plate.zip) · [Expected answer](https://loumalouomega.github.io/KKSS/guide/tutorial-clamped-plate)
 - [Pressurised thick pipe](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/pressurised-pipe) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/pressurised-pipe.zip) · [Expected answer](https://loumalouomega.github.io/KKSS/guide/tutorial-pressurised-pipe)
+- [Twisted elliptical bar](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/elliptical-bar) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/elliptical-bar.zip) · [Expected answer](https://loumalouomega.github.io/KKSS/guide/tutorial-elliptical-bar)
 
 ## Tutorial cases
 
