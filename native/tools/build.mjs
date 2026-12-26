@@ -1,6 +1,7 @@
 // Adapt upstream Kratos inputs to project-local KKSS problemtypes and saved cases.
 // Run from KKSS-Examples with KKSS_TUTORIAL_PYTHON pointing at the Kratos interpreter.
 import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -18,7 +19,7 @@ const input = (file) =>
     .replaceAll('NORMAL_FLUID_FLUX', 'NORMAL_LIQUID_FLUX');
 const read = (file) => JSON.parse(input(file).replace(/\/\/[^\n]*/g, ''));
 const write = (file, data) => fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\n');
-const field = (id, value) => ({ id, label: id.replaceAll('_', ' '), type: typeof value, default: value });
+const field = (id, value) => ({ id, label: id.replaceAll('_', ' '), type: typeof value === 'boolean' ? 'bool' : typeof value, default: value });
 const stages = {
   structure: 'StructuralMechanicsApplication.structural_mechanics_analysis',
   soil: 'PoromechanicsApplication.poromechanics_analysis',
@@ -43,6 +44,9 @@ const jobs = [
   ['undrained_soil_column_2D', 'soil', 5, ['DISPLACEMENT', 'LIQUID_PRESSURE']],
   ['press_fit', 'structure', 50, ['DISPLACEMENT', 'REACTION', 'WEIGHTED_GAP'], '2D'],
   ['press_fit', 'structure', 10, ['DISPLACEMENT', 'REACTION', 'WEIGHTED_GAP'], '3D'],
+  ['double_arch', 'structure', 1, ['DISPLACEMENT', 'REACTION', 'WEIGHTED_GAP']],
+  ['shallow_ironing_3D', 'structure', 1, ['DISPLACEMENT', 'REACTION', 'WEIGHTED_GAP']],
+  ['hertz', 'structure', 1, ['DISPLACEMENT', 'REACTION', 'WEIGHTED_GAP']],
   ['self_contact', 'structure', 1, ['DISPLACEMENT', 'REACTION', 'WEIGHTED_GAP']],
   ['solitary_wave', 'water', 50, ['FREE_SURFACE_ELEVATION', 'VELOCITY', 'TOPOGRAPHY']],
 ];
@@ -57,6 +61,10 @@ function register(spec) {
         solver.model_import_settings.input_filename = ctx.mdpaStem;
       if (values.timeStep !== undefined) (solver.time_stepping ?? solver).time_step = values.timeStep;
       if (solver.eigensolver_settings) solver.eigensolver_settings.number_of_eigenvalues = values.modes;
+      if (spec.friction && values.frictional) {
+        solver.contact_settings = copy(spec.friction.settings);
+        solver.convergence_criterion = spec.friction.criterion;
+      }
       return solver;
     },
     materialsDocument(ctx) {
@@ -90,6 +98,19 @@ function register(spec) {
           'PRESSURE_COEFFICIENT',
           'VELOCITY',
         ];
+      if (spec.contact) {
+        const vtk = doc.output_processes.vtk_output[0].Parameters;
+        vtk.nodal_data_value_variables = ['AUGMENTED_NORMAL_CONTACT_PRESSURE'];
+        vtk.nodal_flags = ['ACTIVE', 'MASTER', 'SLAVE'];
+        const contact = doc.solver_settings.contact_settings;
+        if (spec.friction && contact.mortar_type === 'ALMContactFrictional') {
+          const process = copy(spec.friction.process);
+          process.Parameters.friction_coefficients = { 0: ctx.values.friction_coefficient };
+          doc.processes.contact_process_list = [process];
+          vtk.nodal_flags.push('SLIP');
+          vtk.nodal_solution_step_data_variables.push('WEIGHTED_SLIP');
+        }
+      }
       if (spec.eigen) doc.output_processes = {};
       return doc;
     },
@@ -131,7 +152,10 @@ function adaptRollUp(data, materials) {
 async function build(mcp, [source, family, interval, nodalDefaults, variant = '']) {
   const id = source + (variant ? '_' + variant : '');
   const dir = path.join(root, id);
-  const src = path.join(imports, source, 'source', variant);
+  const contact = ['double_arch', 'hertz', 'shallow_ironing_3D'].includes(source);
+  const src = contact
+    ? path.resolve(process.env.KRATOS_EXAMPLES ?? '../Examples', 'contact_structural_mechanics/validation', source, 'source')
+    : path.join(imports, source, 'source', variant);
   const data = read(path.join(src, 'ProjectParameters.json'));
   const solver = data.solver_settings;
   const stem =
@@ -191,7 +215,25 @@ async function build(mcp, [source, family, interval, nodalDefaults, variant = ''
   const modelPartName = solver.model_part_name;
   // Stop before steps with loss of contact convergence on Kratos 10.4.3.
   if (source === 'press_fit') data.problem_data.end_time = variant === '2D' ? 0.38 : 0.35;
+  if (contact) {
+    solver.linear_solver_settings = { solver_type: 'LinearSolversApplication.sparse_lu' };
+    solver.residual_relative_tolerance = 1e-10;
+    if (source === 'double_arch') {
+      data.problem_data.end_time = 0.0015;
+      for (const prop of materials.properties) delete prop.Material.Variables.FRICTION_COEFFICIENT;
+    } else if (source === 'shallow_ironing_3D') {
+      // Preserve the original rates, switching from indentation to sliding at 0.025.
+      const [, press, slide] = data.processes.constraints_process_list;
+      press.Parameters.interval[1] = slide.Parameters.interval[0] = 0.025;
+      slide.Parameters.value = ['t-0.025', -0.025, 0];
+      data.problem_data.end_time = 0.075;
+    } else {
+      solver.max_iteration = 30;
+      solver.time_stepping.time_step = 1;
+    }
+  }
   const fields = [field('endTime', data.problem_data.end_time)];
+  if (source === 'double_arch') fields.push(field('frictional', false), field('friction_coefficient', 0.5));
   const dt = (solver.time_stepping ?? solver).time_step;
   if (dt) fields.push(field('timeStep', dt));
   if (solver.eigensolver_settings)
@@ -217,6 +259,15 @@ async function build(mcp, [source, family, interval, nodalDefaults, variant = ''
     airfoil: family === 'airfoil',
     eigen: !!solver.eigensolver_settings,
   };
+  if (contact) spec.contact = true;
+  if (source === 'double_arch') {
+    const friction = read(path.join(src, 'ProjectParameters_frictional.json'));
+    spec.friction = {
+      settings: friction.solver_settings.contact_settings,
+      criterion: friction.solver_settings.convergence_criterion,
+      process: friction.processes.contact_process_list[0],
+    };
+  }
   spec.soil = family === 'soil';
   spec.cavity = source.startsWith('low_mach');
   const assignments = [],
@@ -282,7 +333,11 @@ async function build(mcp, [source, family, interval, nodalDefaults, variant = ''
       ');\n',
   );
   const meshPath = path.join(dir, 'mesh.mdpa');
-  let mesh = input(path.join(src, stem + '.mdpa'))
+  const sourceMesh = path.join(src, stem + '.mdpa');
+  const raw = contact && source !== 'double_arch'
+    ? execFileSync(process.env.KKSS_TUTORIAL_PYTHON ?? 'python3', [path.join(root, 'tools', source === 'hertz' ? 'hertz.py' : 'ironing.py'), sourceMesh], { encoding: 'utf8' })
+    : input(sourceMesh);
+  let mesh = raw
     .replace(/\/\/[^\n]*/g, '')
     .replace(/[ \t]+$/gm, '')
     .replaceAll('\r', '');
@@ -310,6 +365,8 @@ const mcp = await servers();
 try {
   for (const job of jobs) {
     if (process.argv.length > 2 && !process.argv.slice(2).includes(job[0])) continue;
+    // A normal archive rebuild needs no external source checkout.
+    if (process.argv.length === 2 && !process.env.KRATOS_EXAMPLES && !fs.existsSync(path.join(imports, job[0]))) continue;
     try {
       await build(mcp, job);
     } catch (e) {

@@ -1,0 +1,34 @@
+{
+    "properties": [
+        {
+            "model_part_name": "Structure.Parts_Parts_Auto1",
+            "properties_id": 1,
+            "Material": {
+                "constitutive_law": {
+                    "name": "HyperElastic3DLaw"
+                },
+                "Variables": {
+                    "DENSITY": 1000.0,
+                    "YOUNG_MODULUS": 6896000000.0,
+                    "POISSON_RATIO": 0.32
+                },
+                "Tables": {}
+            }
+        },
+        {
+            "model_part_name": "Structure.Parts_Parts_Auto2",
+            "properties_id": 2,
+            "Material": {
+                "constitutive_law": {
+                    "name": "HyperElastic3DLaw"
+                },
+                "Variables": {
+                    "DENSITY": 1000.0,
+                    "YOUNG_MODULUS": 689600000.0,
+                    "POISSON_RATIO": 0.32
+                },
+                "Tables": {}
+            }
+        }
+    ]
+}

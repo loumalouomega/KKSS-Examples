@@ -1,6 +1,6 @@
 # Kratos examples in KKSS
 
-These 13 editable projects cover the [12 archived Kratos examples](../examples/kratos-upstream/). Press fit has separate planar and solid models. Start with the [beam frequencies](beam_eigenvalue_analysis/) for a quick solve with an analytical check.
+These 16 editable projects cover the [12 archived Kratos examples](../examples/kratos-upstream/) and three contact benchmarks. Press fit has separate planar and solid models. Start with the [beam frequencies](beam_eigenvalue_analysis/) for a quick solve with an analytical check.
 
 ## Open a project
 
@@ -8,7 +8,7 @@ These 13 editable projects cover the [12 archived Kratos examples](../examples/k
 2. Open `mesh.mdpa`. KKSS reads the matching `mesh.kratoscase.json`. Inspect the assignments, adjust the settings and generate the solver files. The line meshes use a three-dimensional beam formulation even when KKSS initially detects a planar mesh.
 3. Run with Kratos and open the results under `vtk_output/` or, for beam modes, `EigenResults/`. To use the prepared inputs directly, run `python MainKratos.py` from the case directory.
 
-Open `model.step` to inspect the reconstructed CAD and named Parts. CAD coordinates are in millimetres. Solver meshes retain upstream coordinates and connectivity. The STEP files are independent reconstructions. Remeshing requires mapping new regions and element types before solving. The airfoil and bent strip use interpolating splines through mesh samples. The cylinder uses a circular hole.
+Open `model.step` to inspect the reconstructed CAD and named Parts. CAD coordinates are in millimetres. The Hertz and ironing meshes are coarsened. The Hertz reference CAD is at 1:100. See the project notes for units. The STEP files are independent reconstructions. Remeshing requires mapping new regions and element types before solving. The airfoil and bent strip use interpolating splines through mesh samples. The cylinder uses a circular hole.
 
 ## Recorded runs
 
@@ -25,6 +25,9 @@ The table gives solver steps and VTK files from Kratos 10.4.3 on Python 3.12. Ch
 | [Transonic NACA 0012](naca0012_transonic_scheme/) | 1 | 1 | Velocity potential up to 24.10 |
 | [Consolidation](consolidation_2D/) | 605 | 121 | Peak liquid pressure 3981.50 |
 | [Undrained column](undrained_soil_column_2D/) | 100 | 20 | Peak liquid pressure 1267.28 |
+| [Double Arch](double_arch/) | 3 | 3 | Compare frictionless and frictional reactions during the first 0.6 mm of compression |
+| [Hertz](hertz/) | 1 | 1 | Compare peak pressure with the analytical estimate |
+| [Shallow ironing](shallow_ironing_3D/) | 3 | 3 | Indent and slide a rounded tool over a block |
 | [Planar press fit](press_fit_2D/) | 400 | 8 | Shortened default through 0.38 |
 | [Solid press fit](press_fit_3D/) | 70 | 7 | Shortened default through 0.35 |
 | [Self-contact](self_contact/) | 1 | 1 | Single displacement increment to 0.54, contact activation unverified |
@@ -50,3 +53,17 @@ python native/tools/verify.py
 ```
 
 The [source archive](../examples/kratos-upstream/) stays under the KKSS tutorial exporter. These projects live outside its generated directories. See [NOTICE](NOTICE.md) and [LICENSE](LICENSE). This product includes Kratos Multi-Physics technology.
+
+### Regenerate the three contact benchmarks
+
+The prepared projects are self-contained. Rebuilding from upstream requires a checkout of [Kratos Examples at 419f77b](https://github.com/KratosMultiphysics/Examples/tree/419f77badabd0ffdd8bc1b75fb91d0c04202612c/contact_structural_mechanics/validation). Use the same environment as above. Set `KRATOS_EXAMPLES` to that checkout. The default archive rebuild skips these external inputs unless the variable is set.
+
+```sh
+export KRATOS_EXAMPLES=../Examples
+node native/tools/build.mjs double_arch hertz shallow_ironing_3D
+python native/tools/geometry.py double_arch hertz shallow_ironing_3D
+node native/tools/parts.mjs double_arch hertz shallow_ironing_3D
+python native/tools/verify.py --run double_arch hertz shallow_ironing_3D
+```
+
+The regression checks apply to the saved defaults. They check contact activation, compressive pressure and vertical force balance within 0.1% at every saved increment. They also check prescribed travel for the driven models and the Hertz pressure estimate within 10%. These tolerances are for these meshes and loads. After any change, review results and refresh the verification hashes before publishing the tutorial index.

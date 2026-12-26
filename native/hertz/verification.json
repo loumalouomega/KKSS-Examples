@@ -1,0 +1,42 @@
+{
+  "case": "hertz",
+  "title": "Hertz contact on a rigid plane",
+  "family": "Contact mechanics",
+  "kratos": "10.4.3",
+  "steps": 1,
+  "frames": 1,
+  "scope": "One load step on the coarsened mesh. Peak pressure is compared against the Hertz estimate for the actual loaded area.",
+  "observations": {
+    "DISPLACEMENT": [
+      -0.27425322,
+      0.01643829
+    ],
+    "REACTION": [
+      -488599.81,
+      11268919.0
+    ],
+    "WEIGHTED_GAP": [
+      -3.6616251e-07,
+      0.07086584
+    ],
+    "active_nodes": [
+      9
+    ],
+    "peak_pressure_Pa": 14919273,
+    "hertz_estimate_Pa": 15344808,
+    "applied_force_N": 58736699,
+    "support_reaction_N": 58736910
+  },
+  "files": {
+    ".kratos/problemtypes/example.js": "663ffd35fa2b7aba2c3edbfdf4fe3b5ce1d1f2bbd91aaf1056a29f55300c7090",
+    "MainKratos.py": "c82ec8096cc6f4aaca5f2395cd8dbcd320652818f49079e96a280f84d36ba6ae",
+    "ProjectParameters.json": "8acdf303603703e0b32bef2b8ac19b66454e8a258741b53ef4c8d9d2710217e1",
+    "README.md": "4feb27fe79991c5e3f3519ed5bc65cd0e21b72385886d382bbf8cf55378c4885",
+    "StructuralMaterials.json": "ac870c95d613cdf0799a81627dbcb2350584eb49cf9d8a018de4fa16b3cbee6c",
+    "kkss-preparation-v1.json": "31314e9b739d2c45e82fc9a2ae0a2d0d8f1266ef09bce00008ffc9ab0c9f972e",
+    "mesh.kratoscase.json": "45dba8d4c08041ca11977a5734d6659a37801ee08a4f8a27311512d872eca234",
+    "mesh.mdpa": "0f46ea388aff867275aa5e83bab1c7b4a8a9cf7c23ec5a08c6c92129220610b9",
+    "model.step": "1a55409d9537394dc7d1549570acdf8408c91895ef21ee42e5f2ec09c210883c",
+    "model.step.parts.json": "701cf40d7818d90a9609a546fac9c6262bc642b7be2bbbcb78f65b887f6c6291"
+  }
+}

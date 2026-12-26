@@ -2,7 +2,9 @@
 
 import collections
 import itertools
+import math
 import re
+import sys
 from pathlib import Path
 
 from OCP.BRep import BRep_Builder
@@ -10,7 +12,12 @@ from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeEdge as Edge
 from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeFace as Face
 from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeWire as Wire
 from OCP.BRepCheck import BRepCheck_Analyzer
-from OCP.BRepPrimAPI import BRepPrimAPI_MakePrism
+from OCP.BRepPrimAPI import (
+    BRepPrimAPI_MakeBox,
+    BRepPrimAPI_MakePrism,
+    BRepPrimAPI_MakeSphere,
+)
+from OCP.GC import GC_MakeArcOfCircle
 from OCP.GeomAPI import GeomAPI_Interpolate
 from OCP.gp import gp_Ax2, gp_Circ, gp_Dir, gp_Pnt, gp_Vec
 from OCP.IFSelect import IFSelect_RetDone
@@ -87,6 +94,55 @@ def prism(face, depth):
 
 
 def geometry(name, text):
+    if name == "shallow_ironing_3D":
+        # The source mesh uses the literature dimensions directly in mm.
+        result = TopoDS_Compound()
+        builder = BRep_Builder()
+        builder.MakeCompound(result)
+        builder.Add(result, BRepPrimAPI_MakeBox(12, 4, 1).Shape())
+        left, right = gp_Pnt(0.2, 4.3, 0), gp_Pnt(1.4, 4.3, 0)
+        tool = Wire()
+        tool.Add(
+            Edge(GC_MakeArcOfCircle(left, gp_Pnt(0.8, 4, 0), right).Value()).Edge()
+        )
+        corners = [right, gp_Pnt(1.4, 5.2, 0), gp_Pnt(0.2, 5.2, 0), left]
+        for a, b in itertools.pairwise(corners):
+            tool.Add(Edge(a, b).Edge())
+        builder.Add(
+            result,
+            BRepPrimAPI_MakePrism(Face(tool.Wire()).Face(), gp_Vec(0, 0, 1)).Shape(),
+        )
+        return result
+    if name in ("double_arch", "hertz"):
+        result = TopoDS_Compound()
+        builder = BRep_Builder()
+        builder.MakeCompound(result)
+        if name == "hertz":
+            # Reference CAD at 1:100 to keep curved-face tessellation tractable.
+            r = 61.2372
+            builder.Add(
+                result, BRepPrimAPI_MakeBox(gp_Pnt(-50, -50, -2), 100, 100, 2).Shape()
+            )
+            builder.Add(
+                result,
+                BRepPrimAPI_MakeSphere(gp_Pnt(0, 0, r), r, -math.pi / 2, 0).Shape(),
+            )
+        else:
+            builder.Add(result, BRepPrimAPI_MakeBox(250, 50, 50).Shape())
+            axis = gp_Ax2(gp_Pnt(125, 145, 0), gp_Dir(0, 0, 1), gp_Dir(1, 0, 0))
+            for inner, outer in [(90, 95), (85, 90)]:
+                w = Wire()
+                for r in (outer, inner):
+                    w.Add(Edge(gp_Circ(axis, r), math.pi, 2 * math.pi).Edge())
+                    x = 1 if r == outer else -1
+                    w.Add(
+                        Edge(
+                            gp_Pnt(125 + x * outer, 145, 0),
+                            gp_Pnt(125 + x * inner, 145, 0),
+                        ).Edge()
+                    )
+                builder.Add(result, prism(Face(w.Wire()).Face(), 0.05))
+        return result
     if name.startswith("beam"):
         return segment([(0, 0), (2 if "cantilever" in name else 1, 0)])
     if name.startswith("press_fit"):
@@ -145,6 +201,8 @@ def geometry(name, text):
 
 
 for mesh in sorted(Path("native").glob("*/mesh.mdpa")):
+    if sys.argv[1:] and mesh.parent.name not in sys.argv[1:]:
+        continue
     shape = geometry(mesh.parent.name, mesh.read_text())
     if not BRepCheck_Analyzer(shape).IsValid():
         raise ValueError(mesh)

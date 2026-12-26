@@ -1,0 +1,322 @@
+{
+  "version": 1,
+  "producer": {
+    "name": "vscode-mdpa.case-generator",
+    "source": "js",
+    "scriptRevision": "c82ec8096cc6f4aaca5f2395cd8dbcd320652818f49079e96a280f84d36ba6ae"
+  },
+  "problemtype": "example_shallow_ironing_3D",
+  "sourceMesh": {
+    "name": "mesh.mdpa",
+    "revision": "93da29c6a7ebe808398408e25939a07adbc13db48d7ab724f4328e5c139a3a68"
+  },
+  "solverMesh": {
+    "name": "mesh.mdpa",
+    "revision": "93da29c6a7ebe808398408e25939a07adbc13db48d7ab724f4328e5c139a3a68"
+  },
+  "primaryDocument": "ProjectParameters.json",
+  "driverScript": "MainKratos.py",
+  "applications": [
+    "ContactStructuralMechanicsApplication",
+    "LinearSolversApplication",
+    "StructuralMechanicsApplication"
+  ],
+  "settings": {
+    "version": 1,
+    "problemtypeId": "example_shallow_ironing_3D",
+    "values": {
+      "problem": {
+        "endTime": 0.075,
+        "timeStep": 0.025
+      }
+    },
+    "assignments": [
+      {
+        "conditionId": "bc0",
+        "smpPath": "DISPLACEMENT_Displacement_Auto1",
+        "values": {
+          "value_x": 0,
+          "value_y": 0,
+          "value_z": 0
+        }
+      },
+      {
+        "conditionId": "bc1",
+        "smpPath": "DISPLACEMENT_Displacement_Auto2",
+        "values": {
+          "value_x": 0,
+          "value_y": "-t",
+          "value_z": 0
+        }
+      },
+      {
+        "conditionId": "bc2",
+        "smpPath": "DISPLACEMENT_Displacement_Auto2",
+        "values": {
+          "value_x": "t-0.025",
+          "value_y": -0.025,
+          "value_z": 0
+        }
+      },
+      {
+        "conditionId": "bc3",
+        "smpPath": "DISPLACEMENT_Displacement_Auto3",
+        "values": {
+          "value_z": 0
+        }
+      }
+    ],
+    "materials": [
+      {
+        "smpPath": "Parts_Parts_Auto1",
+        "lawId": "material1",
+        "values": {
+          "DENSITY": 1000,
+          "YOUNG_MODULUS": 6896000000,
+          "POISSON_RATIO": 0.32
+        }
+      },
+      {
+        "smpPath": "Parts_Parts_Auto2",
+        "lawId": "material2",
+        "values": {
+          "DENSITY": 1000,
+          "YOUNG_MODULUS": 689600000,
+          "POISSON_RATIO": 0.32
+        }
+      }
+    ],
+    "output": {
+      "format": "ascii",
+      "controlType": "step",
+      "interval": 1,
+      "nodalVariables": [
+        "DISPLACEMENT",
+        "REACTION",
+        "WEIGHTED_GAP"
+      ]
+    }
+  },
+  "settingsRevision": "4aef999f37a1ee42c144fa3726c4a787fe17caf4e5d562b7ad5a37a150a7fcae",
+  "effectiveParameters": {
+    "analysis_stage": "KratosMultiphysics.StructuralMechanicsApplication.structural_mechanics_analysis",
+    "problem_data": {
+      "problem_name": "mesh",
+      "parallel_type": "OpenMP",
+      "echo_level": 1,
+      "start_time": 0,
+      "end_time": 0.075
+    },
+    "solver_settings": {
+      "solver_type": "Static",
+      "model_part_name": "Structure",
+      "echo_level": 0,
+      "domain_size": 3,
+      "analysis_type": "non_linear",
+      "model_import_settings": {
+        "input_type": "mdpa",
+        "input_filename": "mesh"
+      },
+      "material_import_settings": {
+        "materials_filename": "StructuralMaterials.json"
+      },
+      "convergence_criterion": "contact_residual_criterion",
+      "displacement_relative_tolerance": 0.0001,
+      "displacement_absolute_tolerance": 1e-9,
+      "residual_relative_tolerance": 1e-10,
+      "residual_absolute_tolerance": 1e-9,
+      "max_iteration": 20,
+      "time_stepping": {
+        "time_step": 0.025
+      },
+      "contact_settings": {
+        "mortar_type": "ALMContactFrictionlessComponents",
+        "ensure_contact": true
+      },
+      "linear_solver_settings": {
+        "solver_type": "LinearSolversApplication.sparse_lu"
+      }
+    },
+    "processes": {
+      "constraints_process_list": [
+        {
+          "python_module": "assign_vector_variable_process",
+          "kratos_module": "KratosMultiphysics",
+          "help": "This process fixes the selected components of a given vector variable",
+          "process_name": "AssignVectorVariableProcess",
+          "Parameters": {
+            "model_part_name": "Structure.DISPLACEMENT_Displacement_Auto1",
+            "variable_name": "DISPLACEMENT",
+            "constrained": [
+              true,
+              true,
+              true
+            ],
+            "value": [
+              0,
+              0,
+              0
+            ],
+            "interval": [
+              0,
+              "End"
+            ]
+          }
+        },
+        {
+          "python_module": "assign_vector_variable_process",
+          "kratos_module": "KratosMultiphysics",
+          "help": "This process fixes the selected components of a given vector variable",
+          "process_name": "AssignVectorVariableProcess",
+          "Parameters": {
+            "model_part_name": "Structure.DISPLACEMENT_Displacement_Auto2",
+            "variable_name": "DISPLACEMENT",
+            "constrained": [
+              true,
+              true,
+              true
+            ],
+            "value": [
+              0,
+              "-t",
+              0
+            ],
+            "interval": [
+              0,
+              0.025
+            ]
+          }
+        },
+        {
+          "python_module": "assign_vector_variable_process",
+          "kratos_module": "KratosMultiphysics",
+          "help": "This process fixes the selected components of a given vector variable",
+          "process_name": "AssignVectorVariableProcess",
+          "Parameters": {
+            "model_part_name": "Structure.DISPLACEMENT_Displacement_Auto2",
+            "variable_name": "DISPLACEMENT",
+            "constrained": [
+              true,
+              true,
+              true
+            ],
+            "value": [
+              "t-0.025",
+              -0.025,
+              0
+            ],
+            "interval": [
+              0.025,
+              "End"
+            ]
+          }
+        },
+        {
+          "python_module": "assign_vector_variable_process",
+          "kratos_module": "KratosMultiphysics",
+          "help": "This process fixes the selected components of a given vector variable",
+          "process_name": "AssignVectorVariableProcess",
+          "Parameters": {
+            "model_part_name": "Structure.DISPLACEMENT_Displacement_Auto3",
+            "variable_name": "DISPLACEMENT",
+            "constrained": [
+              false,
+              false,
+              true
+            ],
+            "value": [
+              null,
+              null,
+              0
+            ],
+            "interval": [
+              0,
+              "End"
+            ]
+          }
+        }
+      ],
+      "contact_process_list": [
+        {
+          "python_module": "alm_contact_process",
+          "kratos_module": "KratosMultiphysics.ContactStructuralMechanicsApplication",
+          "help": "This process computes the contact between different surfaces",
+          "process_name": "ALMContactProcess",
+          "Parameters": {
+            "model_part_name": "Structure",
+            "assume_master_slave": {
+              "0": [
+                "Parts_Parts_Auto1"
+              ]
+            },
+            "contact_model_part": {
+              "0": [
+                "CONTACT_Contact_Auto1"
+              ]
+            },
+            "contact_type": "FrictionlessComponents",
+            "advance_ALM_parameters": {
+              "stiffness_factor": 10
+            }
+          }
+        }
+      ]
+    },
+    "output_processes": {
+      "gid_output": [],
+      "vtk_output": [
+        {
+          "python_module": "vtk_output_process",
+          "kratos_module": "KratosMultiphysics",
+          "process_name": "VtkOutputProcess",
+          "help": "This process writes postprocessing files for Paraview",
+          "Parameters": {
+            "model_part_name": "Structure",
+            "output_control_type": "step",
+            "output_interval": 1,
+            "file_format": "ascii",
+            "output_precision": 7,
+            "output_sub_model_parts": false,
+            "output_path": "vtk_output",
+            "save_output_files_in_folder": true,
+            "nodal_solution_step_data_variables": [
+              "DISPLACEMENT",
+              "REACTION",
+              "WEIGHTED_GAP"
+            ],
+            "nodal_data_value_variables": [
+              "AUGMENTED_NORMAL_CONTACT_PRESSURE"
+            ],
+            "element_data_value_variables": [],
+            "condition_data_value_variables": [],
+            "gauss_point_variables_extrapolated_to_nodes": [],
+            "nodal_flags": [
+              "ACTIVE",
+              "MASTER",
+              "SLAVE"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "units": {
+    "state": "undeclared",
+    "reason": "This case has no declared unit system. Mesh, material and load values must use consistent units; no conversion was inferred."
+  },
+  "findings": [],
+  "inputs": [
+    {
+      "name": "ProjectParameters.json",
+      "revision": "45523a4508201a170975ae3609e2842392d971891e0f37261c496d3413e33006"
+    },
+    {
+      "name": "StructuralMaterials.json",
+      "revision": "f80dc6d8413056308d38d16cf6064961c2f4aef267bba5e82eaa7b3cc3e474ad"
+    },
+    {
+      "name": "MainKratos.py",
+      "revision": "c82ec8096cc6f4aaca5f2395cd8dbcd320652818f49079e96a280f84d36ba6ae"
+    }
+  ]
+}

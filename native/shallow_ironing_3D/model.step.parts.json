@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "source": "model.step",
+  "parts": [
+    {
+      "id": "3f25b5c9-4e8d-451c-90ac-bb301216063f",
+      "name": "Block",
+      "color": "#e6194b",
+      "volumes": [
+        "solid-0"
+      ],
+      "surfaces": [],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "5717ea4c-1725-4060-8242-3bccbdb8f8dd",
+      "name": "Support",
+      "color": "#3cb44b",
+      "volumes": [],
+      "surfaces": [
+        "face-2"
+      ],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "a6f4eea5-87a2-4f1f-948f-742dc7552950",
+      "name": "Track",
+      "color": "#4363d8",
+      "volumes": [],
+      "surfaces": [
+        "face-3"
+      ],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "977434b3-8278-4f90-8a28-80258d57a088",
+      "name": "Back",
+      "color": "#f58231",
+      "volumes": [],
+      "surfaces": [
+        "face-4",
+        "face-10"
+      ],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "fbb1a036-466d-4d28-b2c9-a7b166ad9410",
+      "name": "Indenter",
+      "color": "#911eb4",
+      "volumes": [
+        "solid-1"
+      ],
+      "surfaces": [],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "7fbb205b-272c-4237-a528-0c8f2bbeace0",
+      "name": "Nose",
+      "color": "#42d4f4",
+      "volumes": [],
+      "surfaces": [
+        "face-6"
+      ],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "46ed176c-e9fc-4a09-9c5a-fc86bcf6fd2c",
+      "name": "Drive",
+      "color": "#f032e6",
+      "volumes": [],
+      "surfaces": [
+        "face-8"
+      ],
+      "lines": [],
+      "points": []
+    }
+  ]
+}

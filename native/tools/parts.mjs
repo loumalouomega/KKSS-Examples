@@ -6,6 +6,7 @@ const { servers } = await import(pathToFileURL(path.join(kkss, 'tools/tutorials/
 const mcp = await servers();
 try {
   for (const id of fs.readdirSync('native')) {
+    if (process.argv.length > 2 && !process.argv.slice(2).includes(id)) continue;
     const file = path.resolve('native', id, 'model.step');
     if (!fs.existsSync(file)) continue;
     const model = await mcp.call('cad__load_model', { path: file });
@@ -17,7 +18,42 @@ try {
     const near = (a, b) => Math.abs(a - b) < 1e-4;
     const faces = model.solids.flatMap((s) => s.faceIds);
     if (!model.edgeCount) throw Error(id);
-    if (id.startsWith('beam')) {
+    if (id === 'shallow_ironing_3D') {
+      for (const solid of model.solids) {
+        const centers = await Promise.all(solid.faceIds.map(inspect));
+        const base = centers.some(([, y]) => near(y, 0));
+        add(base ? 'Block' : 'Indenter', 'volumes', solid.id);
+        for (const [i, face] of solid.faceIds.entries()) {
+          const [, y, z] = centers[i];
+          if (near(z, 0)) add('Back', 'surfaces', face);
+          else if (near(y, 0)) add('Support', 'surfaces', face);
+          else if (near(y, 5.2)) add('Drive', 'surfaces', face);
+          else if (base ? near(y, 4) : y < 4.3) add(base ? 'Track' : 'Nose', 'surfaces', face);
+        }
+      }
+    } else if (id === 'double_arch' || id === 'hertz') {
+      for (const solid of model.solids) {
+        const centers = await Promise.all(solid.faceIds.map(inspect));
+        const base = centers.some(([, y, z]) => id === 'double_arch' ? near(y, 0) : z < 0);
+        const body = base ? 'Base' : id === 'hertz' ? 'Hemisphere'
+          : centers.some(([, y]) => near(y, 97.5)) ? 'OuterArch' : 'InnerArch';
+        add(body, 'volumes', solid.id);
+        for (const [i, face] of solid.faceIds.entries()) {
+          const [, y, z] = centers[i];
+          let name;
+          if (id === 'hertz') {
+            if (base && near(z, 0)) name = 'Plane';
+            if (!base) name = near(z, 61.2372) ? 'Loading' : 'Contact';
+          } else if (base) {
+            if (near(y, 0)) name = 'Support';
+            if (near(y, 50)) name = 'ContactBase';
+          } else if (near(z, 0) || near(z, 50)) name = 'Sides';
+          else if (near(y, 145)) name = 'Loading';
+          else if (near(y, 97.5)) name = 'ContactArch';
+          if (name) add(name, 'surfaces', face);
+        }
+      }
+    } else if (id.startsWith('beam')) {
       add('Beam', 'lines', 'edge-0');
       for (const point of ['point-0', 'point-1']) {
         const [x] = await inspect(point);

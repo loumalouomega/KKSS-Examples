@@ -1,0 +1,42 @@
+{
+  "case": "shallow_ironing_3D",
+  "title": "Shallow ironing — indentation and sliding",
+  "family": "Contact mechanics",
+  "kratos": "10.4.3",
+  "steps": 3,
+  "frames": 3,
+  "scope": "Three steps on a graded block mesh with a shortened stroke. Vertical travel 0.025 followed by horizontal travel 0.05 in mesh units.",
+  "observations": {
+    "DISPLACEMENT": [
+      -0.025,
+      0.050216757
+    ],
+    "REACTION": [
+      -79991.016,
+      238357.42
+    ],
+    "WEIGHTED_GAP": [
+      -6.8389761e-10,
+      0.0011444151
+    ],
+    "active_nodes": [
+      12,
+      12,
+      6
+    ],
+    "final_horizontal_travel": 0.05,
+    "final_vertical_travel": -0.025
+  },
+  "files": {
+    ".kratos/problemtypes/example.js": "73f18284eaf5832bae1c5ef0795fa33c599ea48b159011f39c2c8a0174a0166a",
+    "MainKratos.py": "c82ec8096cc6f4aaca5f2395cd8dbcd320652818f49079e96a280f84d36ba6ae",
+    "ProjectParameters.json": "45523a4508201a170975ae3609e2842392d971891e0f37261c496d3413e33006",
+    "README.md": "98776f632cc36bfe7b7ea1bbc544ea14037df50a4ff3b15d09272d912999a30c",
+    "StructuralMaterials.json": "f80dc6d8413056308d38d16cf6064961c2f4aef267bba5e82eaa7b3cc3e474ad",
+    "kkss-preparation-v1.json": "8f92f2a4a5e8bc1371d74008e2abe2e8bd6d7755d28830cc791cac46d15427f6",
+    "mesh.kratoscase.json": "85d4b90d8da0ed7343135495f28b97e6492642af6f3446e56286425c3254f9f1",
+    "mesh.mdpa": "93da29c6a7ebe808398408e25939a07adbc13db48d7ab724f4328e5c139a3a68",
+    "model.step": "4fed1304910002ba3e2186d6d8e8128d1c6d620677ee6f71f014b08a8362a222",
+    "model.step.parts.json": "49d444f490f7ed40365f3e9d61dd5d26d649a692389796d106161283fbcd33e6"
+  }
+}

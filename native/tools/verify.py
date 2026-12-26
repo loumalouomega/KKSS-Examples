@@ -42,6 +42,89 @@ def check_inputs(case):
     return state
 
 
+def check_contact(work, frames):
+    """Check each saved increment of the two published contact benchmarks."""
+    mesh = (work / "mesh.mdpa").read_text()
+    nodes = {
+        int(row[0]): tuple(map(float, row[1:]))
+        for line in mesh.split("Begin Nodes")[1]
+        .split("End Nodes")[0]
+        .strip()
+        .splitlines()
+        if (row := line.split())
+    }
+    parts = {}
+    for block in mesh.split("Begin SubModelPart ")[1:]:
+        ids = block.split("Begin SubModelPartNodes")[1].split("End SubModelPartNodes")[
+            0
+        ]
+        parts[block.split()[0]] = [int(i) for i in ids.split()]
+    fixed = parts["DISPLACEMENT_Displacement_Auto1"]
+    sphere = "SurfaceLoad3D_Load_on_surfaces_Auto1" in parts
+    if sphere:
+        # Project the four-node surface conditions onto the loaded xy plane.
+        area = 0.0
+        for line in (
+            mesh.split("Begin Conditions")[1]
+            .split("End Conditions")[0]
+            .splitlines()[1:]
+        ):
+            a, b, c, d = [nodes[int(i)] for i in line.split()[2:]]
+            area += (
+                abs((a[0] - c[0]) * (b[1] - d[1]) - (a[1] - c[1]) * (b[0] - d[0])) / 2
+            )
+        load = area * 500000
+        radius = (3 * load * 6.12372 * (1 - 0.29**2) / (4 * 1e8)) ** (1 / 3)
+        reference = 3 * load / (2 * math.pi * radius**2)
+    ironing = "DISPLACEMENT_Displacement_Auto3" in parts
+    for frame in frames:
+        data = frame.read_text().split()
+        count = int(data[data.index("POINT_DATA") + 1])
+        start = data.index("POINTS") + 3
+        # The ASCII writer exports the undeformed grid. Match coordinates,
+        # since the arch and support can have distinct nodes at the same point.
+        index = {i: k for k, i in enumerate(sorted(nodes))}
+        if count != len(nodes) or any(
+            not math.isclose(float(data[start + 3 * k + j]), v, abs_tol=1e-6)
+            for i, k in index.items()
+            for j, v in enumerate(nodes[i])
+        ):
+            raise ValueError(f"{frame}: unexpected node order")
+
+        def field(name, width=1, data=data, count=count):
+            pos = data.index(name)
+            if [int(s) for s in data[pos + 1 : pos + 3]] != [width, count]:
+                raise ValueError(name)
+            values = list(map(float, data[pos + 4 : pos + 4 + width * count]))
+            if len(values) != width * count or not all(map(math.isfinite, values)):
+                raise ValueError(name)
+            return values
+
+        reaction = field("REACTION", 3)
+        pressure = -min(field("AUGMENTED_NORMAL_CONTACT_PRESSURE"))
+        if pressure <= 0 or max(field("ACTIVE")) <= 0:
+            raise ValueError(f"{frame}: missing compressive contact")
+        axis = 2 if sphere else 1
+        support = sum(reaction[3 * index[i] + axis] for i in fixed)
+        if sphere:
+            if not math.isclose(pressure, reference, rel_tol=0.1):
+                raise ValueError(f"{frame}: peak pressure differs from Hertz estimate")
+        else:
+            driven = parts["DISPLACEMENT_Displacement_Auto2"]
+            load = -sum(reaction[3 * index[i] + axis] for i in driven)
+            step = int(frame.stem.split("_")[-1])
+            displacement = field("DISPLACEMENT", 3)
+            expected = (0.025 * (step - 1), -0.025) if ironing else (0, -0.0002 * step)
+            if any(
+                not math.isclose(displacement[3 * index[i] + j], v, abs_tol=1e-8)
+                for i in driven
+                for j, v in enumerate(expected)
+            ):
+                raise ValueError(f"{frame}: incorrect prescribed travel")
+        if load <= 0 or not math.isclose(support, load, rel_tol=0.001):
+            raise ValueError(f"{frame}: unbalanced reactions {support}, {load}")
+
+
 def check_run(work, state):
     events = [
         json.loads(line)
@@ -71,6 +154,14 @@ def check_run(work, state):
                 raise ValueError(f"Expected {reference} Hz, got {mode!r}")
         return len(steps), len(frames), [float(m) for m in modes]
     frames = list((work / "vtk_output").glob("*.vtk"))
+    if state["problemtypeId"] in (
+        "example_double_arch",
+        "example_hertz",
+        "example_shallow_ironing_3D",
+    ):
+        if len(frames) != len(steps):
+            raise ValueError("Expected one contact frame per increment")
+        check_contact(work, frames)
     last = max(frames, key=lambda p: int(p.stem.split("_")[-1]))
     data = last.read_text().split()
     count = int(data[data.index("POINT_DATA") + 1])
@@ -136,6 +227,7 @@ if __name__ == "__main__":
         if (p / "source").is_dir()
     }
     cases = (sources - {"press_fit"}) | {"press_fit_2D", "press_fit_3D"}
+    cases.update({"double_arch", "hertz", "shallow_ironing_3D"})
     for name in args.cases or sorted(cases):
         if name not in cases:
             parser.error(f"Unknown case {name}")

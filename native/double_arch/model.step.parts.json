@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "source": "model.step",
+  "parts": [
+    {
+      "id": "e8a42d25-0584-4568-906c-ece192e47a4d",
+      "name": "Base",
+      "color": "#e6194b",
+      "volumes": [
+        "solid-0"
+      ],
+      "surfaces": [],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "f53b46f9-9585-41cf-afd4-609f8d3f5037",
+      "name": "Support",
+      "color": "#3cb44b",
+      "volumes": [],
+      "surfaces": [
+        "face-2"
+      ],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "e35a4384-b0e2-41de-83a5-7d2f94781b8c",
+      "name": "ContactBase",
+      "color": "#4363d8",
+      "volumes": [],
+      "surfaces": [
+        "face-3"
+      ],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "a0cdbb89-fea9-4317-b85f-383daf2eeaa2",
+      "name": "OuterArch",
+      "color": "#f58231",
+      "volumes": [
+        "solid-1"
+      ],
+      "surfaces": [],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "16fbe797-ad2f-4a35-aaf0-0c0a4718981b",
+      "name": "ContactArch",
+      "color": "#911eb4",
+      "volumes": [],
+      "surfaces": [
+        "face-6"
+      ],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "012fe0b2-e3fa-4777-b3cd-0ec30401f649",
+      "name": "Loading",
+      "color": "#42d4f4",
+      "volumes": [],
+      "surfaces": [
+        "face-7",
+        "face-9",
+        "face-13",
+        "face-15"
+      ],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "b866b985-1c12-4e89-a6ef-11bef7cda410",
+      "name": "Sides",
+      "color": "#f032e6",
+      "volumes": [],
+      "surfaces": [
+        "face-10",
+        "face-11",
+        "face-16",
+        "face-17"
+      ],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "3e4c3bcb-6049-456e-94d4-2d2a1ab6012e",
+      "name": "InnerArch",
+      "color": "#bfef45",
+      "volumes": [
+        "solid-2"
+      ],
+      "surfaces": [],
+      "lines": [],
+      "points": []
+    }
+  ]
+}
