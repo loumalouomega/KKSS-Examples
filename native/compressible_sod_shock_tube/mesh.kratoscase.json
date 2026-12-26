@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "problemtypeId": "example_compressible_sod_shock_tube",
+  "values": {
+    "problem": {
+      "endTime": 0.1,
+      "initial_density": "1.0 if x < 0.5 else 0.125",
+      "initial_total_energy": "2.5 if x < 0.5 else 0.25"
+    }
+  },
+  "assignments": [
+    {
+      "conditionId": "bc0",
+      "smpPath": "Boundaries-Left",
+      "values": {
+        "value_y": 0
+      }
+    },
+    {
+      "conditionId": "bc1",
+      "smpPath": "Boundaries-Right",
+      "values": {
+        "value_y": 0
+      }
+    },
+    {
+      "conditionId": "bc2",
+      "smpPath": "Slip2D",
+      "values": {}
+    }
+  ],
+  "materials": [
+    {
+      "lawId": "material1",
+      "smpPath": "FluidParts_Fluid",
+      "values": {
+        "DENSITY": 1,
+        "DYNAMIC_VISCOSITY": 0,
+        "CONDUCTIVITY": 0,
+        "SPECIFIC_HEAT": 722.14,
+        "HEAT_CAPACITY_RATIO": 1.4
+      }
+    }
+  ],
+  "output": {
+    "format": "ascii",
+    "controlType": "step",
+    "interval": 2,
+    "nodalVariables": [
+      "DENSITY",
+      "PRESSURE",
+      "MOMENTUM",
+      "TOTAL_ENERGY"
+    ]
+  }
+}

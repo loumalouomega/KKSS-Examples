@@ -1,0 +1,224 @@
+{
+    "analysis_stage": "KratosMultiphysics.PoromechanicsApplication.poromechanics_analysis",
+    "problem_data": {
+        "problem_name": "mesh",
+        "parallel_type": "OpenMP",
+        "echo_level": 1,
+        "start_time": 0,
+        "end_time": 0.001,
+        "fracture_utility": false
+    },
+    "solver_settings": {
+        "solver_type": "poromechanics_U_Pl_solver",
+        "model_part_name": "PorousModelPart",
+        "domain_size": 2,
+        "start_time": 0,
+        "time_step": 0.00001,
+        "model_import_settings": {
+            "input_type": "mdpa",
+            "input_filename": "mesh"
+        },
+        "material_import_settings": {
+            "materials_filename": "PoroMaterials.json"
+        },
+        "buffer_size": 2,
+        "echo_level": 0,
+        "clear_storage": false,
+        "compute_reactions": true,
+        "move_mesh_flag": false,
+        "periodic_interface_conditions": false,
+        "reform_dofs_at_each_step": false,
+        "nodal_smoothing": false,
+        "gp_to_nodal_variable_list": [],
+        "gp_to_nodal_variable_extrapolate_non_historical": false,
+        "block_builder": false,
+        "solution_type": "implicit_quasi_static",
+        "scheme_type": "Newmark",
+        "newmark_beta": 0.25,
+        "newmark_gamma": 0.5,
+        "calculate_alpha_beta": false,
+        "omega_1": 1,
+        "omega_n": 10,
+        "xi_1": 1,
+        "xi_n": 0.05,
+        "rayleigh_alpha": 0,
+        "rayleigh_beta": 0,
+        "strategy_type": "newton_raphson",
+        "convergence_criterion": "And_criterion",
+        "displacement_relative_tolerance": 0.001,
+        "displacement_absolute_tolerance": 1e-8,
+        "residual_relative_tolerance": 0.001,
+        "residual_absolute_tolerance": 1e-8,
+        "max_iteration": 15,
+        "desired_iterations": 4,
+        "max_radius_factor": 20,
+        "min_radius_factor": 0.5,
+        "nonlocal_damage": false,
+        "characteristic_length": 0.05,
+        "linear_solver_settings": {
+            "solver_type": "LinearSolversApplication.sparse_lu"
+        },
+        "problem_domain_sub_model_part_list": [
+            "Body_Part-auto-1",
+            "Interface_Part-auto-1",
+            "Interface_Part-auto-2"
+        ],
+        "processes_sub_model_part_list": [
+            "Solid_Displacement-auto-1",
+            "Solid_Displacement-auto-2",
+            "Solid_Displacement-auto-3",
+            "Fluid_Pressure-auto-1",
+            "Interface_Normal_Fluid_Flux-auto-1"
+        ],
+        "body_domain_sub_model_part_list": [
+            "Body_Part-auto-1"
+        ],
+        "newmark_theta_p": 0.5,
+        "newmark_theta_u": 0.5
+    },
+    "processes": {
+        "constraints_process_list": [
+            {
+                "python_module": "apply_vector_constraint_table_process",
+                "kratos_module": "KratosMultiphysics.PoromechanicsApplication",
+                "Parameters": {
+                    "model_part_name": "PorousModelPart.Solid_Displacement-auto-2",
+                    "variable_name": "DISPLACEMENT",
+                    "active": [
+                        false,
+                        true,
+                        false
+                    ],
+                    "is_fixed": [
+                        false,
+                        true,
+                        false
+                    ],
+                    "value": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "table": [
+                        0,
+                        0,
+                        0
+                    ]
+                }
+            },
+            {
+                "python_module": "apply_vector_constraint_table_process",
+                "kratos_module": "KratosMultiphysics.PoromechanicsApplication",
+                "Parameters": {
+                    "model_part_name": "PorousModelPart.Solid_Displacement-auto-3",
+                    "variable_name": "DISPLACEMENT",
+                    "active": [
+                        true,
+                        false,
+                        false
+                    ],
+                    "is_fixed": [
+                        true,
+                        false,
+                        false
+                    ],
+                    "value": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "table": [
+                        0,
+                        0,
+                        0
+                    ]
+                }
+            },
+            {
+                "python_module": "apply_vector_constraint_table_process",
+                "kratos_module": "KratosMultiphysics.PoromechanicsApplication",
+                "Parameters": {
+                    "model_part_name": "PorousModelPart.Solid_Displacement-auto-1",
+                    "variable_name": "DISPLACEMENT",
+                    "active": [
+                        true,
+                        true,
+                        false
+                    ],
+                    "is_fixed": [
+                        true,
+                        true,
+                        false
+                    ],
+                    "value": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "table": [
+                        0,
+                        0,
+                        0
+                    ]
+                }
+            },
+            {
+                "python_module": "apply_scalar_constraint_table_process",
+                "kratos_module": "KratosMultiphysics.PoromechanicsApplication",
+                "Parameters": {
+                    "model_part_name": "PorousModelPart.Fluid_Pressure-auto-1",
+                    "variable_name": "LIQUID_PRESSURE",
+                    "is_fixed": true,
+                    "value": 0,
+                    "table": 0,
+                    "hydrostatic": false,
+                    "gravity_direction": 2,
+                    "reference_coordinate": 0,
+                    "specific_weight": 10000
+                }
+            }
+        ],
+        "loads_process_list": [
+            {
+                "python_module": "apply_scalar_constraint_table_process",
+                "kratos_module": "KratosMultiphysics.PoromechanicsApplication",
+                "Parameters": {
+                    "model_part_name": "PorousModelPart.Interface_Normal_Fluid_Flux-auto-1",
+                    "variable_name": "NORMAL_LIQUID_FLUX",
+                    "value": -1,
+                    "table": 0
+                }
+            }
+        ],
+        "auxiliar_process_list": []
+    },
+    "output_processes": {
+        "gid_output": [],
+        "vtk_output": [
+            {
+                "python_module": "vtk_output_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "VtkOutputProcess",
+                "help": "This process writes postprocessing files for Paraview",
+                "Parameters": {
+                    "model_part_name": "PorousModelPart",
+                    "output_control_type": "step",
+                    "output_interval": 5,
+                    "file_format": "ascii",
+                    "output_precision": 7,
+                    "output_sub_model_parts": false,
+                    "output_path": "vtk_output",
+                    "save_output_files_in_folder": true,
+                    "nodal_solution_step_data_variables": [
+                        "LIQUID_PRESSURE",
+                        "DISPLACEMENT"
+                    ],
+                    "nodal_data_value_variables": [],
+                    "element_data_value_variables": [],
+                    "condition_data_value_variables": [],
+                    "gauss_point_variables_extrapolated_to_nodes": []
+                }
+            }
+        ]
+    }
+}

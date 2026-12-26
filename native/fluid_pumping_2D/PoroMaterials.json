@@ -1,0 +1,91 @@
+{
+    "properties": [
+        {
+            "model_part_name": "PorousModelPart.Body_Part-auto-1",
+            "properties_id": 4,
+            "Material": {
+                "constitutive_law": {
+                    "name": "LinearElasticPlaneStrainSolid2DLaw"
+                },
+                "Variables": {
+                    "YOUNG_MODULUS": 26000000.0,
+                    "POISSON_RATIO": 0.2,
+                    "DENSITY_SOLID": 2000.0,
+                    "POROSITY": 0.3,
+                    "BULK_MODULUS_SOLID": 10000000000.0,
+                    "PERMEABILITY_XX": 4.5e-11,
+                    "PERMEABILITY_YY": 4.5e-11,
+                    "PERMEABILITY_ZZ": 4.5e-13,
+                    "PERMEABILITY_XY": 0.0,
+                    "PERMEABILITY_YZ": 0.0,
+                    "PERMEABILITY_ZX": 0.0,
+                    "THICKNESS": 1.0,
+                    "DAMAGE_THRESHOLD": 0.0001,
+                    "STRENGTH_RATIO": 10.0,
+                    "FRACTURE_ENERGY": 100.0,
+                    "RESIDUAL_STRENGTH": 0.8,
+                    "SOFTENING_SLOPE": 9000.0,
+                    "BIOT_COEFFICIENT": 0.6,
+                    "BULK_MODULUS_LIQUID": 20000000.0,
+                    "DENSITY_LIQUID": 1000.0,
+                    "DYNAMIC_VISCOSITY_LIQUID": 0.001
+                },
+                "Tables": {}
+            }
+        },
+        {
+            "model_part_name": "PorousModelPart.Interface_Part-auto-1",
+            "properties_id": 5,
+            "Material": {
+                "constitutive_law": {
+                    "name": "ElasticCohesive2DLaw"
+                },
+                "Variables": {
+                    "YOUNG_MODULUS": 26000000.0,
+                    "POISSON_RATIO": 0.2,
+                    "DENSITY_SOLID": 2000.0,
+                    "POROSITY": 0.3,
+                    "BULK_MODULUS_SOLID": 10000000000.0,
+                    "TRANSVERSAL_PERMEABILITY_COEFFICIENT": 1e-11,
+                    "THICKNESS": 1.0,
+                    "INITIAL_JOINT_WIDTH": 0.04001,
+                    "BIOT_COEFFICIENT": 0.6,
+                    "BULK_MODULUS_LIQUID": 20000000.0,
+                    "DENSITY_LIQUID": 1000.0,
+                    "DYNAMIC_VISCOSITY_LIQUID": 0.001,
+                    "NORMAL_STIFFNESS": 10000000.0,
+                    "SHEAR_STIFFNESS": 10000000.0,
+                    "PENALTY_STIFFNESS": 1.0
+                },
+                "Tables": {}
+            }
+        },
+        {
+            "model_part_name": "PorousModelPart.Interface_Part-auto-2",
+            "properties_id": 6,
+            "Material": {
+                "constitutive_law": {
+                    "name": "ElasticCohesive2DLaw"
+                },
+                "Variables": {
+                    "YOUNG_MODULUS": 26000000.0,
+                    "POISSON_RATIO": 0.2,
+                    "DENSITY_SOLID": 2000.0,
+                    "POROSITY": 0.3,
+                    "BULK_MODULUS_SOLID": 10000000000.0,
+                    "TRANSVERSAL_PERMEABILITY_COEFFICIENT": 1e-11,
+                    "THICKNESS": 1.0,
+                    "INITIAL_JOINT_WIDTH": 0.04001,
+                    "BIOT_COEFFICIENT": 0.6,
+                    "BULK_MODULUS_LIQUID": 20000000.0,
+                    "DENSITY_LIQUID": 1000.0,
+                    "DYNAMIC_VISCOSITY_LIQUID": 0.001,
+                    "NORMAL_STIFFNESS": 10000000.0,
+                    "SHEAR_STIFFNESS": 10000000.0,
+                    "PENALTY_STIFFNESS": 1.0
+                },
+                "Tables": {}
+            }
+        }
+    ]
+}

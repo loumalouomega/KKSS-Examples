@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "problemtypeId": "example_mac_donald_shock",
+  "values": {
+    "problem": {
+      "endTime": 200,
+      "courant_number": 0.9,
+      "stabilization_factor": 0.01
+    }
+  },
+  "assignments": [
+    {
+      "conditionId": "bc0",
+      "smpPath": "walls",
+      "values": {
+        "modulus": 0
+      }
+    }
+  ],
+  "materials": [],
+  "output": {
+    "format": "ascii",
+    "controlType": "step",
+    "interval": 100,
+    "nodalVariables": [
+      "HEIGHT",
+      "FREE_SURFACE_ELEVATION",
+      "VELOCITY",
+      "TOPOGRAPHY"
+    ]
+  }
+}

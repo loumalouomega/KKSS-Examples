@@ -1,0 +1,180 @@
+{
+    "analysis_stage": "KratosMultiphysics.ShallowWaterApplication.shallow_water_analysis",
+    "problem_data": {
+        "problem_name": "mesh",
+        "parallel_type": "OpenMP",
+        "echo_level": 1,
+        "start_time": 0,
+        "end_time": 7
+    },
+    "solver_settings": {
+        "solver_type": "stabilized_shallow_water_solver",
+        "model_part_name": "model_part",
+        "domain_size": 2,
+        "gravity": 9.81,
+        "echo_level": 0,
+        "stabilization_factor": 0.01,
+        "shock_capturing_factor": 0,
+        "relative_tolerance": 0.000001,
+        "absolute_tolerance": 1e-9,
+        "maximum_iterations": 10,
+        "compute_reactions": false,
+        "reform_dofs_at_each_step": false,
+        "move_mesh_flag": false,
+        "linear_solver_settings": {
+            "solver_type": "amgcl"
+        },
+        "time_stepping": {
+            "automatic_time_step": true,
+            "courant_number": 1
+        }
+    },
+    "processes": {
+        "topography_process_list": [
+            {
+                "python_module": "process_factory",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "ApplyConstantScalarValueProcess",
+                "Parameters": {
+                    "model_part_name": "model_part.Bottom_friction",
+                    "variable_name": "MANNING",
+                    "value": 0,
+                    "is_fixed": false
+                }
+            },
+            {
+                "python_module": "set_topography_process",
+                "kratos_module": "KratosMultiphysics.ShallowWaterApplication",
+                "Parameters": {
+                    "model_part_name": "model_part.Bottom_friction",
+                    "value": "-1.0"
+                }
+            }
+        ],
+        "initial_conditions_process_list": [
+            {
+                "python_module": "set_initial_perturbation_process",
+                "kratos_module": "KratosMultiphysics.ShallowWaterApplication",
+                "Parameters": {
+                    "model_part_name": "model_part",
+                    "source_type": "model_part",
+                    "source_model_part_name": "model_part.Inlet",
+                    "variable_name": "FREE_SURFACE_ELEVATION",
+                    "default_value": 0,
+                    "distance_of_influence": 1,
+                    "maximum_perturbation_value": 0.05
+                }
+            }
+        ],
+        "boundary_conditions_process_list": [
+            {
+                "python_module": "process_factory",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "ApplyConstantVectorValueProcess",
+                "Parameters": {
+                    "model_part_name": "model_part.Walls",
+                    "variable_name": "MOMENTUM",
+                    "modulus": 0,
+                    "direction": [
+                        1,
+                        0,
+                        0
+                    ],
+                    "is_fixed_x": false,
+                    "is_fixed_y": true
+                }
+            },
+            {
+                "python_module": "process_factory",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "ApplyConstantVectorValueProcess",
+                "Parameters": {
+                    "model_part_name": "model_part.Backward_step",
+                    "variable_name": "MOMENTUM",
+                    "modulus": 0,
+                    "direction": [
+                        1,
+                        0,
+                        0
+                    ],
+                    "is_fixed_x": true,
+                    "is_fixed_y": false
+                }
+            },
+            {
+                "python_module": "process_factory",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "ApplyConstantVectorValueProcess",
+                "Parameters": {
+                    "model_part_name": "model_part.Inlet",
+                    "variable_name": "MOMENTUM",
+                    "modulus": 0,
+                    "direction": [
+                        1,
+                        0,
+                        0
+                    ],
+                    "is_fixed_x": true,
+                    "is_fixed_y": false
+                }
+            },
+            {
+                "python_module": "process_factory",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "ApplyConstantVectorValueProcess",
+                "Parameters": {
+                    "model_part_name": "model_part.Outlet",
+                    "variable_name": "MOMENTUM",
+                    "modulus": 0,
+                    "direction": [
+                        1,
+                        0,
+                        0
+                    ],
+                    "is_fixed_x": true,
+                    "is_fixed_y": false
+                }
+            }
+        ]
+    },
+    "output_processes": {
+        "gid_output": [],
+        "vtk_output": [
+            {
+                "python_module": "vtk_output_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "VtkOutputProcess",
+                "help": "This process writes postprocessing files for Paraview",
+                "Parameters": {
+                    "model_part_name": "model_part",
+                    "output_control_type": "step",
+                    "output_interval": 20,
+                    "file_format": "ascii",
+                    "output_precision": 7,
+                    "output_sub_model_parts": false,
+                    "output_path": "vtk_output",
+                    "save_output_files_in_folder": true,
+                    "nodal_solution_step_data_variables": [
+                        "FREE_SURFACE_ELEVATION",
+                        "HEIGHT",
+                        "VELOCITY"
+                    ],
+                    "nodal_data_value_variables": [],
+                    "element_data_value_variables": [],
+                    "condition_data_value_variables": [],
+                    "gauss_point_variables_extrapolated_to_nodes": []
+                }
+            }
+        ]
+    },
+    "modelers": [
+        {
+            "kratos_module": "KratosMultiphysics",
+            "modeler_name": "import_mdpa_modeler",
+            "Parameters": {
+                "model_part_name": "model_part",
+                "input_filename": "mesh"
+            }
+        }
+    ]
+}

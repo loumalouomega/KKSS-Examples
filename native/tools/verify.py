@@ -152,6 +152,102 @@ def check_structure(frames, truss):
                 raise ValueError(f"{frame}: unexpected final tip displacement")
 
 
+FLOW_CASES = {
+    "backward_step",
+    "mac_donald_shock",
+    "compressible_sod_shock_tube",
+    "fluid_pumping_2D",
+}
+
+
+def sod_state(x, time):
+    """Exact self-similar Sod solution for gamma=1.4 and the published split."""
+    speed = (x - 0.5) / time
+    sound = math.sqrt(1.4)
+    if speed < -sound:
+        return 1, 1
+    if speed < -0.070273:
+        ratio = (5 - speed / sound) / 6
+        return ratio**5, ratio**7
+    if speed < 0.927453:
+        return 0.426319, 0.303130
+    if speed < 1.752156:
+        return 0.265574, 0.303130
+    return 0.125, 0.1
+
+
+def check_flow(frames, steps, state):
+    case = state["problemtypeId"].removeprefix("example_")
+    if any(s.get("solverStepResult") is not True for s in steps):
+        raise ValueError(f"{case}: unsuccessful solver step")
+    by_step = {int(f.stem.split("_")[-1]): f for f in frames}
+    stride = state["output"]["interval"]
+    if set(by_step) != set(range(stride, len(steps) + 1, stride)):
+        raise ValueError(f"{case}: incomplete output history")
+    for step, frame in sorted(by_step.items()):
+        data = frame.read_text().split()
+        i = data.index("POINTS")
+        n = int(data[i + 1])
+        coords = list(map(float, data[i + 3 : i + 3 + 3 * n]))
+        xs, ys = coords[::3], coords[1::3]
+        fields = {}
+        for name in state["output"]["nodalVariables"]:
+            i = data.index(name)
+            width = int(data[i + 1])
+            values = list(map(float, data[i + 4 : i + 4 + width * n]))
+            if (
+                int(data[i + 2]) != n
+                or len(values) != width * n
+                or not all(map(math.isfinite, values))
+            ):
+                raise ValueError(f"{frame}: invalid {name}")
+            fields[name] = values
+        if "HEIGHT" in fields and min(fields["HEIGHT"]) <= 0:
+            raise ValueError(f"{frame}: dry channel")
+        if case == "backward_step":
+            # The closed basin preserves the volume of the original 5 cm pulse.
+            eta = fields["FREE_SURFACE_ELEVATION"]
+            i = data.index("CELLS")
+            volume = 0
+            for j in range(i + 3, i + 3 + int(data[i + 2]), 4):
+                a, b, c = map(int, data[j + 1 : j + 4])
+                area = (
+                    (xs[b] - xs[a]) * (ys[c] - ys[a])
+                    - (xs[c] - xs[a]) * (ys[b] - ys[a])
+                ) / 2
+                volume += area * (eta[a] + eta[b] + eta[c]) / 3
+            if not math.isclose(volume, 0.02, rel_tol=0.005):
+                raise ValueError(f"{frame}: pulse volume {volume}")
+        elif case == "fluid_pumping_2D":
+            pressure = fields["LIQUID_PRESSURE"]
+            if max(abs(p) for p, y in zip(pressure, ys) if y == 15) > 1e-6:
+                raise ValueError(f"{frame}: nonzero pressure at drain")
+            if step == max(by_step) and not math.isclose(
+                min(pressure), -90.53, rel_tol=0.02
+            ):
+                raise ValueError(f"{frame}: unexpected injection pressure")
+        elif case == "compressible_sod_shock_tube":
+            if min(fields["PRESSURE"]) <= 0 or min(fields["DENSITY"]) <= 0:
+                raise ValueError(f"{frame}: nonphysical gas state")
+            if step == max(by_step):
+                time = steps[step - 1]["time"]
+                exact = [sod_state(x, time) for x in xs]
+                for k, name in enumerate(("DENSITY", "PRESSURE")):
+                    error = sum(abs(v - r[k]) for v, r in zip(fields[name], exact)) / n
+                    if error > 0.025:
+                        raise ValueError(f"{frame}: mean absolute {name} error {error}")
+        elif case == "mac_donald_shock" and step == max(by_step):
+            h = fields["HEIGHT"]
+            discharge = sum(a * b for a, b in zip(h, fields["VELOCITY"][::3])) / n
+            left = [v for x, v in zip(xs, h) if x == 66]
+            right = [v for x, v in zip(xs, h) if x == 67]
+            if (
+                not math.isclose(discharge, 2, rel_tol=0.02)
+                or sum(right) / len(right) - sum(left) / len(left) < 0.3
+            ):
+                raise ValueError(f"{frame}: expected a hydraulic jump at x=66.67 m")
+
+
 def check_run(work, state):
     events = [
         json.loads(line)
@@ -191,6 +287,8 @@ def check_run(work, state):
         check_contact(work, frames)
     if state["problemtypeId"] in ("example_beam_nonlinear_cantilever3D_bathe", "example_truss_snap_through"):
         check_structure(frames, state["problemtypeId"] == "example_truss_snap_through")
+    if state["problemtypeId"].removeprefix("example_") in FLOW_CASES:
+        check_flow(frames, steps, state)
     last = max(frames, key=lambda p: int(p.stem.split("_")[-1]))
     data = last.read_text().split()
     count = int(data[data.index("POINT_DATA") + 1])
@@ -258,6 +356,7 @@ if __name__ == "__main__":
     cases = (sources - {"press_fit"}) | {"press_fit_2D", "press_fit_3D"}
     cases.update({"double_arch", "hertz", "shallow_ironing_3D"})
     cases.update({"beam_nonlinear_cantilever3D_bathe", "truss_snap_through"})
+    cases.update(FLOW_CASES)
     for name in args.cases or sorted(cases):
         if name not in cases:
             parser.error(f"Unknown case {name}")

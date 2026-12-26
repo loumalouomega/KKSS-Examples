@@ -31,7 +31,17 @@ const structuralBenchmarks = [
   ['beam_nonlinear_cantilever3D_bathe', 'structure', 3, ['DISPLACEMENT', 'ROTATION', 'REACTION']],
   ['truss_snap_through', 'structure', 10, ['DISPLACEMENT', 'REACTION']],
 ];
+const flowSources = {
+  mac_donald_shock: 'shallow_water/validation',
+  backward_step: 'shallow_water/validation',
+  compressible_sod_shock_tube: 'fluid_dynamics/validation',
+  fluid_pumping_2D: 'poromechanics/use_cases',
+};
 const jobs = [
+  ['mac_donald_shock', 'water', 100, ['HEIGHT', 'FREE_SURFACE_ELEVATION', 'VELOCITY', 'TOPOGRAPHY']],
+  ['backward_step', 'water', 20, ['FREE_SURFACE_ELEVATION', 'HEIGHT', 'VELOCITY']],
+  ['compressible_sod_shock_tube', 'fluid', 2, ['DENSITY', 'PRESSURE', 'MOMENTUM', 'TOTAL_ENERGY']],
+  ['fluid_pumping_2D', 'soil', 5, ['LIQUID_PRESSURE', 'DISPLACEMENT']],
   ...structuralBenchmarks,
   ['beam_eigenvalue_analysis', 'structure', 1, ['DISPLACEMENT']],
   ['beam_nonlinear_cantilever', 'structure', 100, ['DISPLACEMENT', 'ROTATION']],
@@ -65,6 +75,8 @@ function register(spec) {
       if (solver.model_import_settings?.input_type === 'mdpa')
         solver.model_import_settings.input_filename = ctx.mdpaStem;
       if (values.timeStep !== undefined) (solver.time_stepping ?? solver).time_step = values.timeStep;
+      if (values.courant_number !== undefined) solver.time_stepping.courant_number = values.courant_number;
+      if (values.stabilization_factor !== undefined) solver.stabilization_factor = values.stabilization_factor;
       if (solver.eigensolver_settings) solver.eigensolver_settings.number_of_eigenvalues = values.modes;
       if (spec.friction && values.frictional) {
         solver.contact_settings = copy(spec.friction.settings);
@@ -94,6 +106,8 @@ function register(spec) {
           .concat(assigned);
       }
       doc.processes = processes;
+      for (const { index, key, id } of spec.initialFields ?? [])
+        processes.initial_conditions_process_list[index].Parameters[key] = ctx.values[id];
       if (spec.modelers) {
         doc.modelers = copy(spec.modelers);
         for (const m of doc.modelers) (m.parameters ?? m.Parameters).input_filename = ctx.mdpaStem;
@@ -159,8 +173,10 @@ async function build(mcp, [source, family, interval, nodalDefaults, variant = ''
   const dir = path.join(root, id);
   const contact = ['double_arch', 'hertz', 'shallow_ironing_3D'].includes(source);
   const structural = structuralBenchmarks.some(([name]) => name === source);
-  const src = contact || structural
-    ? path.resolve(process.env.KRATOS_EXAMPLES ?? '../Examples', contact ? 'contact_structural_mechanics' : 'structural_mechanics', 'validation', source, 'source')
+  const external = flowSources[source] ?? (contact ? 'contact_structural_mechanics/validation'
+    : structural ? 'structural_mechanics/validation' : null);
+  const src = external
+    ? path.resolve(process.env.KRATOS_EXAMPLES ?? '../Examples', external, source, 'source')
     : path.join(imports, source, 'source', variant);
   // Displacement control follows the unstable branch through both limit points.
   const parameters = source === 'truss_snap_through' ? 'ProjectParametersDisplacementControl.json' : 'ProjectParameters.json';
@@ -169,8 +185,13 @@ async function build(mcp, [source, family, interval, nodalDefaults, variant = ''
   if (structural) solver.compute_reactions = true;
   // Adding 0.005 repeatedly falls just short of 2.2 and causes a 441st increment.
   if (source === 'truss_snap_through') solver.time_stepping.time_step = 0.005000000000001;
+  if (source === 'mac_donald_shock') {
+    solver.maximum_iterations = 35;
+    solver.time_stepping.courant_number = 0.9;
+  }
+  if (source === 'compressible_sod_shock_tube') solver.time_stepping.CFL_number = 0.35;
   const stem =
-    solver.model_import_settings?.input_filename ?? data.modelers?.[0]?.parameters?.input_filename ?? source;
+    solver.model_import_settings?.input_filename ?? data.modelers?.[0]?.parameters?.input_filename ?? data.modelers?.[0]?.Parameters?.input_filename ?? source;
   const materialsFileName = solver.material_import_settings?.materials_filename ?? 'Materials.json';
   const materials = solver.material_import_settings
     ? read(path.join(src, materialsFileName))
@@ -197,6 +218,19 @@ async function build(mcp, [source, family, interval, nodalDefaults, variant = ''
     }
     solver.newmark_theta_u = solver.newmark_theta_p = solver.newmark_theta;
     delete solver.newmark_theta;
+  }
+  if (source === 'fluid_pumping_2D') {
+    // Pre-existing fractures only. Retain the initial tangent of the original
+    // bilinear law without activating its damage branch on the coarser mesh.
+    for (const { Material: material } of materials.properties) {
+      if (material.constitutive_law.name !== 'BilinearCohesive2DLaw') continue;
+      const v = material.Variables;
+      const stiffness = v.YIELD_STRESS / (v.CRITICAL_DISPLACEMENT * v.DAMAGE_THRESHOLD);
+      material.constitutive_law.name = 'ElasticCohesive2DLaw';
+      Object.assign(v, { NORMAL_STIFFNESS: stiffness, SHEAR_STIFFNESS: stiffness, PENALTY_STIFFNESS: 1 });
+      for (const key of ['DAMAGE_THRESHOLD', 'CRITICAL_DISPLACEMENT', 'YIELD_STRESS', 'FRICTION_COEFFICIENT',
+        'FRACTURE_ENERGY', 'SHEAR_FRACTURE_ENERGY', 'STATE_VARIABLE', 'TAU', 'CURVE_FITTING_ETA']) delete v[key];
+    }
   }
   if (source === 'self_contact') {
     solver.time_stepping = { time_step: 0.54 };
@@ -246,7 +280,7 @@ async function build(mcp, [source, family, interval, nodalDefaults, variant = ''
   const fields = [field('endTime', data.problem_data.end_time)];
   if (source === 'double_arch') fields.push(field('frictional', false), field('friction_coefficient', 0.5));
   const dt = (solver.time_stepping ?? solver).time_step;
-  if (dt) fields.push(field('timeStep', dt));
+  if (dt && !(flowSources[source] && solver.time_stepping?.automatic_time_step)) fields.push(field('timeStep', dt));
   if (solver.eigensolver_settings)
     fields.push(field('modes', solver.eigensolver_settings.number_of_eigenvalues));
   const decl = {
@@ -270,6 +304,18 @@ async function build(mcp, [source, family, interval, nodalDefaults, variant = ''
     airfoil: family === 'airfoil',
     eigen: !!solver.eigensolver_settings,
   };
+  if (flowSources[source] && family === 'water') {
+    fields.push(field('courant_number', solver.time_stepping.courant_number));
+    if (solver.stabilization_factor !== undefined) fields.push(field('stabilization_factor', solver.stabilization_factor));
+  }
+  if (source === 'backward_step' || source === 'compressible_sod_shock_tube') {
+    spec.initialFields = data.processes.initial_conditions_process_list.map(({ Parameters: p }, index) => {
+      const key = source === 'backward_step' ? 'maximum_perturbation_value' : 'value';
+      const id = key === 'value' ? 'initial_' + p.variable_name.toLowerCase() : key;
+      fields.push(field(id, p[key]));
+      return { index, key, id };
+    });
+  }
   if (contact) spec.contact = true;
   if (source === 'double_arch') {
     const friction = read(path.join(src, 'ProjectParameters_frictional.json'));
@@ -345,7 +391,10 @@ async function build(mcp, [source, family, interval, nodalDefaults, variant = ''
   );
   const meshPath = path.join(dir, 'mesh.mdpa');
   const sourceMesh = path.join(src, stem + '.mdpa');
-  const raw = contact && source !== 'double_arch'
+  const compact = flowSources[source] && source !== 'mac_donald_shock';
+  const raw = compact
+    ? execFileSync(process.env.KKSS_TUTORIAL_PYTHON ?? 'python3', [path.join(root, 'tools', 'flow_mesh.py'), source], { encoding: 'utf8' })
+    : contact && source !== 'double_arch'
     ? execFileSync(process.env.KKSS_TUTORIAL_PYTHON ?? 'python3', [path.join(root, 'tools', source === 'hertz' ? 'hertz.py' : 'ironing.py'), sourceMesh], { encoding: 'utf8' })
     : input(sourceMesh);
   let mesh = raw
@@ -353,7 +402,7 @@ async function build(mcp, [source, family, interval, nodalDefaults, variant = ''
     .replace(/[ \t]+$/gm, '')
     .replaceAll('\r', '');
   // The old poromechanics MDPA duplicated the JSON material with obsolete keys.
-  if (family === 'soil')
+  if (family === 'soil' && !compact)
     mesh = mesh.replace(/Begin Properties 1[^]*?End Properties/, 'Begin Properties 1\nEnd Properties');
   fs.writeFileSync(meshPath, mesh.trimEnd() + '\n');
   const workspaceDirs = [dir];

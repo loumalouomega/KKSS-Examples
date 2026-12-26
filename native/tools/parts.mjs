@@ -94,7 +94,18 @@ try {
         const edge = 'edge-' + i;
         const [x, y] = await inspect(edge);
         let name;
-        if (id.startsWith('naca')) name = Math.max(Math.abs(x), Math.abs(y)) > 49000 ? 'FarField' : 'Airfoil';
+        if (id === 'fluid_pumping_2D') {
+          if (near(y, 15000)) name = 'Drained top';
+          else if (near(y, 0)) name = 'Base';
+          else if (near(x, 0) || near(x, 30000)) name = 'Sides';
+          else name = near(x, 500) ? 'Injection' : 'Fractures';
+        } else if (id === 'backward_step') {
+          name = near(x, 0) ? 'Inlet' : near(x, 10000) ? 'Outlet' : near(x, 5000) && near(y, 100) ? 'Step' : 'Walls';
+        } else if (id === 'mac_donald_shock') {
+          name = near(x, 0) ? 'Upstream' : near(x, 100000) ? 'Downstream' : 'Walls';
+        } else if (id === 'compressible_sod_shock_tube') {
+          name = near(x, 0) ? 'Left' : near(x, 1000) ? 'Right' : 'Slip walls';
+        } else if (id.startsWith('naca')) name = Math.max(Math.abs(x), Math.abs(y)) > 49000 ? 'FarField' : 'Airfoil';
         else if (id.startsWith('body_'))
           name = near(x, 0) ? 'Inlet' : near(x, 5000) ? 'Outlet' : near(y, 500) ? 'Cylinder' : 'Walls';
         else if (id === 'press_fit_2D') {

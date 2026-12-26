@@ -1,6 +1,6 @@
 # Kratos examples in KKSS
 
-These 18 editable projects cover the [12 archived Kratos examples](../examples/kratos-upstream/), three contact benchmarks and two nonlinear structural benchmarks. Press fit has separate planar and solid models. Start with the [beam frequencies](beam_eigenvalue_analysis/) for a quick solve with an analytical check.
+These 22 editable projects cover the [12 archived Kratos examples](../examples/kratos-upstream/), three contact benchmarks, two nonlinear structural benchmarks and four flow benchmarks. Press fit has separate planar and solid models. Start with the [beam frequencies](beam_eigenvalue_analysis/) for a quick solve with an analytical check.
 
 ## Open a project
 
@@ -33,6 +33,10 @@ The table gives solver steps and VTK files from Kratos 10.4.3 on Python 3.12. Ch
 | [Planar press fit](press_fit_2D/) | 400 | 8 | Shortened default through 0.38 |
 | [Solid press fit](press_fit_3D/) | 70 | 7 | Shortened default through 0.35 |
 | [Self-contact](self_contact/) | 1 | 1 | Single displacement increment to 0.54, contact activation unverified |
+| [Mac Donald hydraulic jump](mac_donald_shock/) | 4,386 | 43 | Mean unit discharge 1.999 m²/s |
+| [Wave past a backward step](backward_step/) | 500 | 25 | Conserved pulse volume of 0.020 m³ |
+| [Sod shock tube](compressible_sod_shock_tube/) | 107 | 53 | Mean absolute density error 0.0071 |
+| [Pumping into a fracture network](fluid_pumping_2D/) | 100 | 20 | Elastic interfaces, minimum liquid pressure −90.53 Pa |
 | [Solitary wave](solitary_wave/) | 53 | 1 | First second tested out of 60, crest 0.09947 |
 
 ## Reproduce the checks
@@ -81,3 +85,17 @@ python native/tools/geometry.py "$@"
 node native/tools/parts.mjs "$@"
 python native/tools/verify.py --full "$@"
 ```
+
+### Regenerate the flow benchmarks
+
+Use the same Kratos Examples checkout at 419f77b and set `KRATOS_EXAMPLES` as above. Mac Donald uses the original 1 m mesh. The three other tutorials rebuild smaller meshes with `tools/flow_mesh.py`. The pumping example uses elastic joints and requires SciPy for triangulation.
+
+```sh
+set -- mac_donald_shock backward_step compressible_sod_shock_tube fluid_pumping_2D
+node native/tools/build.mjs "$@"
+python native/tools/geometry.py "$@"
+node native/tools/parts.mjs "$@"
+python native/tools/verify.py --full "$@"
+```
+
+All four checks require successful solver steps, complete output intervals and finite fields. The individual project notes explain the physical checks, modifications and limitations. The gallery uses the wave frame at step 120 to show the pulse crossing the expansion.
