@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "problemtypeId": "example_hertz",
+  "values": {
+    "problem": {
+      "endTime": 1,
+      "timeStep": 1
+    }
+  },
+  "assignments": [
+    {
+      "conditionId": "bc0",
+      "smpPath": "DISPLACEMENT_Displacement_Auto1",
+      "values": {
+        "value_x": 0,
+        "value_y": 0,
+        "value_z": 0
+      }
+    },
+    {
+      "conditionId": "bc1",
+      "smpPath": "SurfaceLoad3D_Load_on_surfaces_Auto1",
+      "values": {
+        "value_x": 0,
+        "value_y": 0,
+        "value_z": 0
+      }
+    },
+    {
+      "conditionId": "bc2",
+      "smpPath": "SurfaceLoad3D_Load_on_surfaces_Auto1",
+      "values": {
+        "modulus": 500000
+      }
+    }
+  ],
+  "materials": [
+    {
+      "lawId": "material1",
+      "smpPath": "Parts_Parts_Auto1",
+      "values": {
+        "DENSITY": 1000,
+        "YOUNG_MODULUS": 100000000,
+        "POISSON_RATIO": 0.29
+      }
+    },
+    {
+      "lawId": "material2",
+      "smpPath": "Parts_Parts_Auto2",
+      "values": {
+        "DENSITY": 1000,
+        "YOUNG_MODULUS": 1000000,
+        "POISSON_RATIO": 0.29
+      }
+    }
+  ],
+  "output": {
+    "format": "ascii",
+    "controlType": "step",
+    "interval": 1,
+    "nodalVariables": [
+      "DISPLACEMENT",
+      "REACTION",
+      "WEIGHTED_GAP"
+    ]
+  }
+}

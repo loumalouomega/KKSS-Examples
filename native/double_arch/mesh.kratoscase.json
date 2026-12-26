@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "problemtypeId": "example_double_arch",
+  "values": {
+    "problem": {
+      "endTime": 0.0015,
+      "frictional": false,
+      "friction_coefficient": 0.5,
+      "timeStep": 0.0005
+    }
+  },
+  "assignments": [
+    {
+      "conditionId": "bc0",
+      "smpPath": "DISPLACEMENT_Displacement_Auto1",
+      "values": {
+        "value_x": 0,
+        "value_y": 0,
+        "value_z": 0
+      }
+    },
+    {
+      "conditionId": "bc1",
+      "smpPath": "Parts_Parts_Auto2",
+      "values": {
+        "value_z": 0
+      }
+    },
+    {
+      "conditionId": "bc2",
+      "smpPath": "Parts_Parts_Auto3",
+      "values": {
+        "value_z": 0
+      }
+    },
+    {
+      "conditionId": "bc3",
+      "smpPath": "DISPLACEMENT_Displacement_Auto2",
+      "values": {
+        "value_x": 0,
+        "value_y": "-t*0.4",
+        "value_z": 0
+      }
+    }
+  ],
+  "materials": [
+    {
+      "lawId": "material1",
+      "smpPath": "Parts_Parts_Auto1",
+      "values": {
+        "DENSITY": 1000,
+        "YOUNG_MODULUS": 300000000,
+        "POISSON_RATIO": 0.3
+      }
+    },
+    {
+      "lawId": "material2",
+      "smpPath": "Parts_Parts_Auto2",
+      "values": {
+        "DENSITY": 1000,
+        "YOUNG_MODULUS": 1000000000,
+        "POISSON_RATIO": 0.3
+      }
+    },
+    {
+      "lawId": "material3",
+      "smpPath": "Parts_Parts_Auto3",
+      "values": {
+        "DENSITY": 1000,
+        "YOUNG_MODULUS": 100000000000,
+        "POISSON_RATIO": 0.3
+      }
+    }
+  ],
+  "output": {
+    "format": "ascii",
+    "controlType": "step",
+    "interval": 1,
+    "nodalVariables": [
+      "DISPLACEMENT",
+      "REACTION",
+      "WEIGHTED_GAP"
+    ]
+  }
+}

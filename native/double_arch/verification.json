@@ -1,0 +1,43 @@
+{
+  "case": "double_arch",
+  "title": "Double Arch — frictionless and frictional contact",
+  "family": "Contact mechanics",
+  "kratos": "10.4.3",
+  "steps": 3,
+  "frames": 3,
+  "scope": "First 0.6 mm of compression. The alternate frictional preset was regenerated in KKSS at μ = 0.5 and checked separately.",
+  "observations": {
+    "DISPLACEMENT": [
+      -0.0006391927,
+      0.00012545448
+    ],
+    "REACTION": [
+      -693.43176,
+      630.56439
+    ],
+    "WEIGHTED_GAP": [
+      -1.1947003e-17,
+      6.349849e-08
+    ],
+    "active_nodes": [
+      8,
+      24,
+      24
+    ],
+    "support_reaction_N": 2603.219,
+    "frictional_reaction_N": 2636.15,
+    "frictional_slip_nodes_step_2": 16
+  },
+  "files": {
+    ".kratos/problemtypes/example.js": "2fc20ab1799b0f79f6388cb6406a02db97bd62f8ee88306c260864d605062a1d",
+    "MainKratos.py": "c82ec8096cc6f4aaca5f2395cd8dbcd320652818f49079e96a280f84d36ba6ae",
+    "ProjectParameters.json": "6778bea8b26107a70e3f3f01f3c2dc0100b5085710c9b607716d6b794ac095ca",
+    "README.md": "e25b6b6a475f22c06da40391cd8a4ebbfd2ed3bf015e110b7c1b3a662b3b4e0a",
+    "StructuralMaterials.json": "043941a8c05be07a2bef8f3360ccb3b7c0ddff30a1fb715a3e7b124423eab326",
+    "kkss-preparation-v1.json": "9aeee5a4609ab131ccffa79b90c3266e4383e21eda7fa102ab6a85cc62bbc24e",
+    "mesh.kratoscase.json": "42e0f4e40e01b949732a9f118d98de87c94d13acac49e3bc0ecfae37dc614a63",
+    "mesh.mdpa": "cb4b76897420fceb8d0b11d5af282834d7a49aa18ec347c42fd4d22350fa1dc5",
+    "model.step": "c1b0f5de4d2cc36f011eee6b579057772eaf74911f7217f86666c547ba51f073",
+    "model.step.parts.json": "79f4ace9745ccf60f81d37a998e7ab085c4d57e10d436f8b8f6fd90e8a3b661c"
+  }
+}
