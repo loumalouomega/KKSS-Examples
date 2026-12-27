@@ -144,6 +144,6 @@ Captured from the recorded Kratos solve. They are illustrations of that recorded
 
 *Result animation — displacement*
 
-![Result image — structure](../../screenshots/tutorial-cosim-structure.png)
+![DISPLACEMENT result (final frame)](../../screenshots/tutorial-cosim-structure.png)
 
-*Result image — structure*
+*DISPLACEMENT result (final frame)*

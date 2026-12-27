@@ -118,10 +118,10 @@ Captured from the recorded Kratos solve. They are illustrations of that recorded
 
 *Plot — reaction history*
 
-![Result image — deformed](../../screenshots/tutorial-structural-deformed.png)
+![DISPLACEMENT result (final frame)](../../screenshots/tutorial-structural-deformed.png)
 
-*Result image — deformed*
+*DISPLACEMENT result (final frame)*
 
-![Result image — stress](../../screenshots/tutorial-structural-stress.png)
+![VON_MISES_STRESS result (final frame)](../../screenshots/tutorial-structural-stress.png)
 
-*Result image — stress*
+*VON_MISES_STRESS result (final frame)*

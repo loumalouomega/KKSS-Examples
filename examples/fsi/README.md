@@ -143,6 +143,6 @@ Captured from the recorded Kratos solve. They are illustrations of that recorded
 
 *Result animation — displacement*
 
-![Result image — structure](../../screenshots/tutorial-fsi-structure.png)
+![DISPLACEMENT result (final frame)](../../screenshots/tutorial-fsi-structure.png)
 
-*Result image — structure*
+*DISPLACEMENT result (final frame)*

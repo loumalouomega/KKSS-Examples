@@ -104,6 +104,6 @@ Captured from the recorded Kratos solve. They are illustrations of that recorded
 
 *Plot — depth history*
 
-![Result image — water results](../../screenshots/tutorial-shallow-water-results.png)
+![HEIGHT result (final frame)](../../screenshots/tutorial-shallow-water-results.png)
 
-*Result image — water results*
+*HEIGHT result (final frame)*
