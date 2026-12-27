@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "source": "model.step",
+  "parts": [
+    {
+      "id": "aab9d175-7ed5-523d-9167-fd058049da47",
+      "name": "Columns",
+      "color": "#3598db",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [
+        "edge-0",
+        "edge-1",
+        "edge-2",
+        "edge-3",
+        "edge-4",
+        "edge-5",
+        "edge-6",
+        "edge-7",
+        "edge-40",
+        "edge-41",
+        "edge-42",
+        "edge-43",
+        "edge-44",
+        "edge-45",
+        "edge-46",
+        "edge-47"
+      ],
+      "points": []
+    },
+    {
+      "id": "b1ecbd6a-979c-53ae-91d3-ff8222f2f891",
+      "name": "Rafters",
+      "color": "#e69436",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [
+        "edge-8",
+        "edge-9",
+        "edge-10",
+        "edge-11",
+        "edge-12",
+        "edge-13",
+        "edge-14",
+        "edge-15",
+        "edge-16",
+        "edge-17",
+        "edge-18",
+        "edge-19",
+        "edge-20",
+        "edge-21",
+        "edge-22",
+        "edge-23",
+        "edge-24",
+        "edge-25",
+        "edge-26",
+        "edge-27",
+        "edge-28",
+        "edge-29",
+        "edge-30",
+        "edge-31",
+        "edge-32",
+        "edge-33",
+        "edge-34",
+        "edge-35",
+        "edge-36",
+        "edge-37",
+        "edge-38",
+        "edge-39"
+      ],
+      "points": []
+    },
+    {
+      "id": "c58c916a-57f7-49ba-aedb-8dae557f6419",
+      "name": "Support",
+      "color": "#25bb98",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [],
+      "points": [
+        "vertex-0",
+        "vertex-95"
+      ]
+    }
+  ]
+}

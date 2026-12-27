@@ -1,0 +1,40 @@
+{
+  "case": "industrial_hall_3d",
+  "title": "Industrial hall · 3D braced bays",
+  "family": "Structural mechanics",
+  "kratos": "10.4.3",
+  "steps": 25,
+  "frames": 25,
+  "scope": "Linear static actions, equilibrium, direct combinations and snow ridge displacement",
+  "observations": {
+    "DISPLACEMENT": [
+      -0.080153935,
+      0.012101883
+    ],
+    "ROTATION": [
+      -0.0094557693,
+      0.0094557693
+    ],
+    "REACTION": [
+      -32350.154,
+      127102.03
+    ],
+    "REACTION_MOMENT": [
+      -98846.812,
+      98846.812
+    ]
+  },
+  "files": {
+    "MainKratos.py": "bb22a9542b89f269291d45a452273a3a14a06b468f32a686b60582d60aac3c0a",
+    "ProjectParameters.json": "3975f1d04769f7ea624dd94450ea6b5506f1d2d2f8d316714f0c2f5fce2ac978",
+    "README.md": "f3e6558981605922541b0f8aebb21516bd8b1375d6958b8f83f79092c63a7073",
+    "StructuralMaterials.json": "22b81bc37fe50ac3f15d341cfe8f5a402e569cfc7437840b61ad6afd1177a858",
+    "kkss-preparation-v1.json": "edbf9308185c620bc7791a7c190fd67da7a11fdbe003ffa11a130bcf7517bba6",
+    "mesh.kratoscase.json": "b79a4b907b0b3ec372b1d8357e14146dcf0ff8ea00a9be7cba0c9f7eacf6f42c",
+    "mesh.kratosportal.json": "39bf2d9f68b4ba0dc118f86a6bc228b281702be9307b6aeee15c1db3a64f30a5",
+    "mesh.mdpa": "2e2f53e1ad70eeac1c238017e6d2fb6c04462029fae669658d0ff4f05a6540c7",
+    "mesh_case.mdpa": "25619e4dfaf1254a54d207495e8dd2d89bc41304ef48449b4e9c5d4e4f02c29b",
+    "model.step": "d48b14773d28706b2fed0e6b9dad5e1fe71ccc79dc095d4ceb2185726e7392a6",
+    "model.step.parts.json": "7e7a82156f164f1fe7cdd27fd3c71f8d3edceadd354385af26e4f2f40b40f20b"
+  }
+}

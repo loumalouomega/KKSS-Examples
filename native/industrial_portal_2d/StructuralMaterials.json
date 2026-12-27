@@ -1,0 +1,40 @@
+{
+    "properties": [
+        {
+            "model_part_name": "Structure.Columns",
+            "properties_id": 1,
+            "Material": {
+                "Variables": {
+                    "DENSITY": 7850.0,
+                    "YOUNG_MODULUS": 210000000000.0001,
+                    "POISSON_RATIO": 0.3,
+                    "AREA_EFFECTIVE_Y": 0.00296776053220945,
+                    "CROSS_AREA": 0.01428199999999999,
+                    "I33": 0.00024186780066666678
+                },
+                "Tables": {},
+                "constitutive_law": {
+                    "name": "TimoshenkoBeamElasticConstitutiveLaw"
+                }
+            }
+        },
+        {
+            "model_part_name": "Structure.Rafters",
+            "properties_id": 2,
+            "Material": {
+                "Variables": {
+                    "DENSITY": 7850.000000000011,
+                    "YOUNG_MODULUS": 209999999999.99933,
+                    "POISSON_RATIO": 0.3,
+                    "AREA_EFFECTIVE_Y": 0.004010059963097134,
+                    "CROSS_AREA": 0.009503520000000015,
+                    "I33": 0.00032140438797440067
+                },
+                "Tables": {},
+                "constitutive_law": {
+                    "name": "TimoshenkoBeamElasticConstitutiveLaw"
+                }
+            }
+        }
+    ]
+}

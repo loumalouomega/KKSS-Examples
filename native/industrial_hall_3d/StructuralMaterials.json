@@ -1,0 +1,115 @@
+{
+    "properties": [
+        {
+            "model_part_name": "Structure.Columns",
+            "properties_id": 1,
+            "Material": {
+                "Variables": {
+                    "DENSITY": 7850.0,
+                    "YOUNG_MODULUS": 210000000000.0001,
+                    "POISSON_RATIO": 0.3,
+                    "CROSS_AREA": 0.01428199999999999,
+                    "TORSIONAL_INERTIA": 0.0000015795500717459018,
+                    "I22": 0.00008552906016666653,
+                    "I33": 0.00024186780066666678
+                },
+                "Tables": {},
+                "constitutive_law": {
+                    "name": "BeamConstitutiveLaw"
+                }
+            }
+        },
+        {
+            "model_part_name": "Structure.Rafters",
+            "properties_id": 2,
+            "Material": {
+                "Variables": {
+                    "DENSITY": 7850.000000000011,
+                    "YOUNG_MODULUS": 209999999999.99933,
+                    "POISSON_RATIO": 0.3,
+                    "CROSS_AREA": 0.009503520000000015,
+                    "TORSIONAL_INERTIA": 5.571819302232264e-7,
+                    "I22": 0.000016719359145600002,
+                    "I33": 0.00032140438797440067
+                },
+                "Tables": {},
+                "constitutive_law": {
+                    "name": "BeamConstitutiveLaw"
+                }
+            }
+        },
+        {
+            "model_part_name": "Structure.Girts",
+            "properties_id": 3,
+            "Material": {
+                "Variables": {
+                    "DENSITY": 7849.999999999992,
+                    "YOUNG_MODULUS": 209999999999.99924,
+                    "POISSON_RATIO": 0.3,
+                    "CROSS_AREA": 0.001600540000000004,
+                    "TORSIONAL_INERTIA": 2.2434763112573044e-8,
+                    "I22": 4.48461421883334e-7,
+                    "I33": 0.0000052528906231333405
+                },
+                "Tables": {},
+                "constitutive_law": {
+                    "name": "BeamConstitutiveLaw"
+                }
+            }
+        },
+        {
+            "model_part_name": "Structure.Ties",
+            "properties_id": 4,
+            "Material": {
+                "Variables": {
+                    "DENSITY": 7849.999999999998,
+                    "YOUNG_MODULUS": 210000000000.00006,
+                    "POISSON_RATIO": 0.3,
+                    "CROSS_AREA": 0.0029759999999999973,
+                    "TORSIONAL_INERTIA": 0.000010427190711300954,
+                    "I22": 0.0000049285119999999905,
+                    "I33": 0.000010360191999999996
+                },
+                "Tables": {},
+                "constitutive_law": {
+                    "name": "BeamConstitutiveLaw"
+                }
+            }
+        },
+        {
+            "model_part_name": "Structure.Purlins",
+            "properties_id": 5,
+            "Material": {
+                "Variables": {
+                    "DENSITY": 7849.999999999998,
+                    "YOUNG_MODULUS": 209999999999.9999,
+                    "POISSON_RATIO": 0.3,
+                    "CROSS_AREA": 0.0019396000000000003,
+                    "TORSIONAL_INERTIA": 3.0999278911431566e-8,
+                    "I22": 6.815330333333342e-7,
+                    "I33": 0.000008346264965333338
+                },
+                "Tables": {},
+                "constitutive_law": {
+                    "name": "BeamConstitutiveLaw"
+                }
+            }
+        },
+        {
+            "model_part_name": "Structure.Braces",
+            "properties_id": 6,
+            "Material": {
+                "Variables": {
+                    "DENSITY": 7849.999999999994,
+                    "YOUNG_MODULUS": 210000000000.00012,
+                    "POISSON_RATIO": 0.3,
+                    "CROSS_AREA": 0.001316957410178161
+                },
+                "Tables": {},
+                "constitutive_law": {
+                    "name": "TrussConstitutiveLaw"
+                }
+            }
+        }
+    ]
+}

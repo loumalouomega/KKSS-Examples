@@ -1,0 +1,40 @@
+{
+  "case": "industrial_portal_2d",
+  "title": "Industrial portal · 2D pitched frame",
+  "family": "Structural mechanics",
+  "kratos": "10.4.3",
+  "steps": 19,
+  "frames": 19,
+  "scope": "Linear static actions, equilibrium, direct combinations and snow ridge displacement",
+  "observations": {
+    "DISPLACEMENT": [
+      -0.090572625,
+      0.00033015048
+    ],
+    "ROTATION": [
+      -0.009636662,
+      0.013890464
+    ],
+    "REACTION": [
+      -9.3182564e-08,
+      105596.32
+    ],
+    "REACTION_MOMENT": [
+      -256678.5,
+      4.5401976e-09
+    ]
+  },
+  "files": {
+    "MainKratos.py": "3187901d681f0584a6b4482a8618bbec851b77c67b37c79be9e52624c072b2ec",
+    "ProjectParameters.json": "8fc2593172c026af7896dbf1465f5cdbf4c021de3c9aef5af0d04b526627f936",
+    "README.md": "9dab4284fdceb2715a54ccc3072fcb307838a4ddff66010a6babc09948674f71",
+    "StructuralMaterials.json": "081145477afdf1199cb2b3c2b5e66854c6583dbab3b99bb1d65afc522ee1f41a",
+    "kkss-preparation-v1.json": "045c574a8584104bd2565f5ea092aa5def3b406a3277aae877aac16f94667849",
+    "mesh.kratoscase.json": "f26c17ff56648a0b53edf4ed1dd9cb3c0129e70a61a229d60009c157b541dd35",
+    "mesh.kratosportal.json": "b26230912492401c82ce0a4ca044fde545ad61cbda2bd741b17e5e3ff261c371",
+    "mesh.mdpa": "0941c4ea4d4217064f7a6f4dfa66d1ead4bbc09c5c711397c8610bee5166dffe",
+    "mesh_case.mdpa": "ac99bada3c7aaa0f580d860bfd1f4ead0fd9014d6dae335d1a6f6ac5ef0e9d6b",
+    "model.step": "f6c31d5132b9a721cc5a126a4a6bfd43e58d8e52d5a31188ed7247ae931cac6d",
+    "model.step.parts.json": "1f651d6e1c21bd8e001ee63b2c8ee8eb477095a6306fb4acb0f64598c5288199"
+  }
+}
