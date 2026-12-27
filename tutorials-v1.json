@@ -2910,6 +2910,170 @@
     },
     {
       "folder": "native",
+      "id": "industrial_hall_3d",
+      "title": "Industrial hall · 3D braced bays",
+      "family": "Structural mechanics",
+      "bytes": 1417049,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": "MainKratos.py",
+          "bytes": 149690,
+          "sha256": "bb22a9542b89f269291d45a452273a3a14a06b468f32a686b60582d60aac3c0a"
+        },
+        {
+          "name": "ProjectParameters.json",
+          "bytes": 4568,
+          "sha256": "3975f1d04769f7ea624dd94450ea6b5506f1d2d2f8d316714f0c2f5fce2ac978"
+        },
+        {
+          "name": "README.md",
+          "bytes": 2929,
+          "sha256": "f3e6558981605922541b0f8aebb21516bd8b1375d6958b8f83f79092c63a7073"
+        },
+        {
+          "name": "StructuralMaterials.json",
+          "bytes": 4058,
+          "sha256": "22b81bc37fe50ac3f15d341cfe8f5a402e569cfc7437840b61ad6afd1177a858"
+        },
+        {
+          "name": "kkss-preparation-v1.json",
+          "bytes": 21348,
+          "sha256": "edbf9308185c620bc7791a7c190fd67da7a11fdbe003ffa11a130bcf7517bba6"
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "bytes": 15716,
+          "sha256": "b79a4b907b0b3ec372b1d8357e14146dcf0ff8ea00a9be7cba0c9f7eacf6f42c"
+        },
+        {
+          "name": "mesh.kratosportal.json",
+          "bytes": 639,
+          "sha256": "39bf2d9f68b4ba0dc118f86a6bc228b281702be9307b6aeee15c1db3a64f30a5"
+        },
+        {
+          "name": "mesh.mdpa",
+          "bytes": 20467,
+          "sha256": "2e2f53e1ad70eeac1c238017e6d2fb6c04462029fae669658d0ff4f05a6540c7"
+        },
+        {
+          "name": "mesh_case.mdpa",
+          "bytes": 39054,
+          "sha256": "25619e4dfaf1254a54d207495e8dd2d89bc41304ef48449b4e9c5d4e4f02c29b"
+        },
+        {
+          "name": "model.step",
+          "bytes": 1142560,
+          "sha256": "d48b14773d28706b2fed0e6b9dad5e1fe71ccc79dc095d4ceb2185726e7392a6"
+        },
+        {
+          "name": "model.step.parts.json",
+          "bytes": 11844,
+          "sha256": "7e7a82156f164f1fe7cdd27fd3c71f8d3edceadd354385af26e4f2f40b40f20b"
+        },
+        {
+          "name": "verification.json",
+          "bytes": 1592,
+          "sha256": "46cd1b0fd5da6830bfb566d51105a5b13547142e96c1dc988f77cb26dd4540dd"
+        },
+        {
+          "name": "LICENSE",
+          "bytes": 1721,
+          "sha256": "192f1bb016fe6e64589f29175f79f22f7cd568444cb314207baa16472cbb6569",
+          "shared": true
+        },
+        {
+          "name": "NOTICE.md",
+          "bytes": 863,
+          "sha256": "75548e3d5710c332d917fc87e05e016b42db6f1b5b522feca26157aa89620e7e",
+          "shared": true
+        }
+      ]
+    },
+    {
+      "folder": "native",
+      "id": "industrial_portal_2d",
+      "title": "Industrial portal · 2D pitched frame",
+      "family": "Structural mechanics",
+      "bytes": 176556,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": "MainKratos.py",
+          "bytes": 39782,
+          "sha256": "3187901d681f0584a6b4482a8618bbec851b77c67b37c79be9e52624c072b2ec"
+        },
+        {
+          "name": "ProjectParameters.json",
+          "bytes": 4504,
+          "sha256": "8fc2593172c026af7896dbf1465f5cdbf4c021de3c9aef5af0d04b526627f936"
+        },
+        {
+          "name": "README.md",
+          "bytes": 2590,
+          "sha256": "9dab4284fdceb2715a54ccc3072fcb307838a4ddff66010a6babc09948674f71"
+        },
+        {
+          "name": "StructuralMaterials.json",
+          "bytes": 1345,
+          "sha256": "081145477afdf1199cb2b3c2b5e66854c6583dbab3b99bb1d65afc522ee1f41a"
+        },
+        {
+          "name": "kkss-preparation-v1.json",
+          "bytes": 9977,
+          "sha256": "045c574a8584104bd2565f5ea092aa5def3b406a3277aae877aac16f94667849"
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "bytes": 4567,
+          "sha256": "f26c17ff56648a0b53edf4ed1dd9cb3c0129e70a61a229d60009c157b541dd35"
+        },
+        {
+          "name": "mesh.kratosportal.json",
+          "bytes": 640,
+          "sha256": "b26230912492401c82ce0a4ca044fde545ad61cbda2bd741b17e5e3ff261c371"
+        },
+        {
+          "name": "mesh.mdpa",
+          "bytes": 2189,
+          "sha256": "0941c4ea4d4217064f7a6f4dfa66d1ead4bbc09c5c711397c8610bee5166dffe"
+        },
+        {
+          "name": "mesh_case.mdpa",
+          "bytes": 4307,
+          "sha256": "ac99bada3c7aaa0f580d860bfd1f4ead0fd9014d6dae335d1a6f6ac5ef0e9d6b"
+        },
+        {
+          "name": "model.step",
+          "bytes": 100852,
+          "sha256": "f6c31d5132b9a721cc5a126a4a6bfd43e58d8e52d5a31188ed7247ae931cac6d"
+        },
+        {
+          "name": "model.step.parts.json",
+          "bytes": 1614,
+          "sha256": "1f651d6e1c21bd8e001ee63b2c8ee8eb477095a6306fb4acb0f64598c5288199"
+        },
+        {
+          "name": "verification.json",
+          "bytes": 1605,
+          "sha256": "f1dd9a0470cae28fcc89fc1b3f2085f86e8017857a31d6aaf989ce5563d9df4e"
+        },
+        {
+          "name": "LICENSE",
+          "bytes": 1721,
+          "sha256": "192f1bb016fe6e64589f29175f79f22f7cd568444cb314207baa16472cbb6569",
+          "shared": true
+        },
+        {
+          "name": "NOTICE.md",
+          "bytes": 863,
+          "sha256": "75548e3d5710c332d917fc87e05e016b42db6f1b5b522feca26157aa89620e7e",
+          "shared": true
+        }
+      ]
+    },
+    {
+      "folder": "native",
       "id": "low_mach_thermally_driven_cavity",
       "title": "Thermally driven low-Mach cavity",
       "family": "Fluid dynamics",

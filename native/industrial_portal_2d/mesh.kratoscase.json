@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "problemtypeId": "structural",
+  "values": {
+    "problem": {
+      "solverType": "static",
+      "analysisType": "linear",
+      "elementBase": "LinearTimoshenkoBeamElement",
+      "schemeType": "bossak",
+      "timeIntegration": "implicit",
+      "explicitScheme": "central_differences",
+      "harmonicType": "modal",
+      "harmonicDamping": false,
+      "harmonicAssembleDamping": false,
+      "startTime": 0,
+      "timeStep": 1,
+      "endTime": 19,
+      "timeStepTable": 0,
+      "loadSteps": 0,
+      "convergenceCriterion": "residual_criterion",
+      "residualRelTol": 0.0001,
+      "residualAbsTol": 1e-9,
+      "displacementRelTol": 0.0001,
+      "displacementAbsTol": 1e-9,
+      "maxIteration": 10,
+      "lineSearch": false,
+      "useOldStiffness": false,
+      "rayleighAlpha": 0,
+      "rayleighBeta": 0,
+      "eigenCount": 5,
+      "eigenMaxIteration": 1000,
+      "eigenTolerance": 0.000001,
+      "eigenSolver": "eigen_eigensystem",
+      "eigenShift": 1000000,
+      "eigenModalDecomposition": false,
+      "eigenNormalizeEigenvectors": false,
+      "linearSolver": "automatic",
+      "linearMaxIteration": 200,
+      "linearTolerance": 1e-7,
+      "preconditioner": "none",
+      "echoLevel": 1,
+      "portal": "{\"version\":1,\"spatial\":false,\"span\":24,\"height\":8,\"rise\":1.2,\"ridge\":0.5,\"bays\":5,\"spacing\":6,\"roofPanels\":8,\"wallPanels\":4,\"division\":2,\"pinned\":false,\"braced\":true,\"haunch\":0,\"roof\":0.2,\"wall\":0.15,\"live\":0.4,\"snow\":0.6,\"wind\":0.8,\"pressure\":0.8,\"suction\":0.5,\"internal\":0,\"drift\":300,\"deflection\":250,\"grade\":\"S355\",\"sections\":{\"Columns\":\"HEB 300\",\"Rafters\":\"IPE 450\",\"Ties\":\"RHS 160×100×6\",\"Purlins\":\"IPE 160\",\"Girts\":\"IPE 140\",\"Braces\":\"CHS 88.9×5\"},\"endSections\":{},\"rotate\":[]}"
+    }
+  },
+  "assignments": [
+    {
+      "conditionId": "parts",
+      "smpPath": "Columns",
+      "values": {}
+    },
+    {
+      "conditionId": "parts",
+      "smpPath": "Rafters",
+      "values": {}
+    },
+    {
+      "conditionId": "displacement",
+      "smpPath": "Support",
+      "values": {
+        "value": [
+          0,
+          0,
+          0
+        ],
+        "constrained": true
+      }
+    },
+    {
+      "conditionId": "rotation",
+      "smpPath": "Support",
+      "values": {
+        "value": [
+          0,
+          0,
+          0
+        ],
+        "constrained": true
+      }
+    },
+    {
+      "conditionId": "pointLoad",
+      "smpPath": "Load",
+      "values": {
+        "modulus": 0,
+        "direction": [
+          0,
+          -1,
+          0
+        ]
+      }
+    }
+  ],
+  "materials": [
+    {
+      "smpPath": "Columns",
+      "lawId": "beam_2d",
+      "values": {
+        "YOUNG_MODULUS": 210000000000.0001,
+        "POISSON_RATIO": 0.3,
+        "DENSITY": 7850,
+        "CROSS_AREA": 0.01428199999999999,
+        "I22": 0.00008552906016666653,
+        "I33": 0.00024186780066666678,
+        "AREA_EFFECTIVE_Y": 0.00296776053220945,
+        "AREA_EFFECTIVE_Z": 0.009601651032581525,
+        "TORSIONAL_INERTIA": 0.0000015795500717459018,
+        "sectionShape": "custom",
+        "sectionDesign": "{\"version\":1,\"name\":\"HEB 300\",\"size\":5.5,\"materials\":[{\"name\":\"Steel\",\"E\":210000,\"nu\":0.3,\"density\":7850}],\"regions\":[{\"outline\":[[-150,-150],[150,-150],[150,-131],[5.5,-131],[5.5,131],[150,131],[150,150],[-150,150],[-150,131],[-5.5,131],[-5.5,-131],[-150,-131]],\"holes\":[],\"material\":0}]}"
+      }
+    },
+    {
+      "smpPath": "Rafters",
+      "lawId": "beam_2d",
+      "values": {
+        "YOUNG_MODULUS": 209999999999.99933,
+        "POISSON_RATIO": 0.3,
+        "DENSITY": 7850.000000000011,
+        "CROSS_AREA": 0.009503520000000015,
+        "I22": 0.000016719359145600002,
+        "I33": 0.00032140438797440067,
+        "AREA_EFFECTIVE_Y": 0.004010059963097134,
+        "AREA_EFFECTIVE_Z": 0.004708508438233494,
+        "TORSIONAL_INERTIA": 5.571819302232264e-7,
+        "sectionShape": "custom",
+        "sectionDesign": "{\"version\":1,\"name\":\"IPE 450\",\"size\":4.7,\"materials\":[{\"name\":\"Steel\",\"E\":210000,\"nu\":0.3,\"density\":7850}],\"regions\":[{\"outline\":[[-95,-225],[95,-225],[95,-210.4],[4.7,-210.4],[4.7,210.4],[95,210.4],[95,225],[-95,225],[-95,210.4],[-4.7,210.4],[-4.7,-210.4],[-95,-210.4]],\"holes\":[],\"material\":0}]}"
+      }
+    }
+  ],
+  "output": {
+    "format": "ascii",
+    "controlType": "step",
+    "interval": 1,
+    "nodalVariables": [
+      "DISPLACEMENT",
+      "ROTATION",
+      "REACTION",
+      "REACTION_MOMENT"
+    ]
+  }
+}

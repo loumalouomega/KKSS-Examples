@@ -22,7 +22,7 @@ def read(path):
 def check_inputs(case):
     receipt = read(case / "kkss-preparation-v1.json")
     state = read(case / "mesh.kratoscase.json")
-    beam = case.name.startswith("timoshenko_")
+    beam = case.name.startswith(("timoshenko_", "industrial_"))
     expected = "structural" if beam else "example_" + case.name
     if state != receipt["settings"] or state["problemtypeId"] != expected:
         raise ValueError(f"{case}: stale case state")
@@ -287,7 +287,66 @@ def check_beam(work):
             check(tip["u"][0], 600 * length / (e * props["CROSS_AREA"]))
 
 
+def check_portal(work):
+    """Check all base cases and direct combinations in global SI coordinates."""
+    with (work / "beam-results.jsonl").open() as stream:
+        model = json.loads(next(stream))["portal"]
+        cases = model["cases"]
+        xyz = model["nodes"]
+        if len(cases) != (25 if model["params"]["spatial"] else 19):
+            raise ValueError("Incomplete load sequence")
+        responses = {}
+        for case, line in zip(cases, stream, strict=True):
+            step = json.loads(line)
+            name, factors = case["name"], case["factors"]
+            if step["case"] != name or len(step["members"]) != len(model["bars"]):
+                raise ValueError(name)
+            balance = [0.] * 6
+
+            def accumulate(node, force, moment=(0., 0., 0.)):
+                x = xyz[node - 1]
+                for i in range(3):
+                    a, b = (i + 1) % 3, (i + 2) % 3
+                    balance[i] += force[i]
+                    balance[i+3] += moment[i] + x[a]*force[b] - x[b]*force[a]
+
+            for key, factor in factors.items():
+                for node, force in enumerate(model["loads"][key], 1):
+                    accumulate(node, [factor*v for v in force])
+            response = []
+            for r in step["reactions"]:
+                accumulate(r["node"], r["force"], r["moment"])
+                response.extend(r["force"] + r["moment"])
+            if max(map(abs, balance)) > 0.01:
+                raise ValueError((name, balance))
+            for member in step["members"]:
+                for node in member["nodes"]:
+                    response.extend(node["u"] + node["r"])
+                for sample in member["samples"]:
+                    response.extend(sample["values"])
+            if not all(map(math.isfinite, response)):
+                raise ValueError("Nonfinite response")
+            if len(factors) > 1:
+                for i, value in enumerate(response):
+                    expected = sum(f*responses[k][i] for k, f in factors.items())
+                    if not math.isclose(value, expected, abs_tol=1e-5, rel_tol=1e-7):
+                        raise ValueError((name, i, value, expected))
+            else:
+                responses[name] = response
+            if name == "SLS_S":
+                ridge = [n["u"][1] for m in step["members"] for n in m["nodes"]
+                         if n["id"] in model["ridge"]]
+                expected = -0.11179442 if model["params"]["spatial"] else -0.11427545
+                if not math.isclose(min(ridge), expected, rel_tol=1e-5):
+                    raise ValueError("Snow ridge displacement changed")
+    for suffix in ("report.html", "schedule.csv", "reactions.csv", "envelopes.csv", "service.csv"):
+        if not (work / ("portal-" + suffix)).stat().st_size:
+            raise ValueError(suffix)
+
+
 def check_run(work, state):
+    if work.name.startswith("industrial_"):
+        check_portal(work)
     if work.name.startswith("timoshenko_"):
         check_beam(work)
     events = [
@@ -398,6 +457,7 @@ if __name__ == "__main__":
     cases.update({"double_arch", "hertz", "shallow_ironing_3D"})
     cases.update({"beam_nonlinear_cantilever3D_bathe", "truss_snap_through"})
     cases.update(FLOW_CASES)
+    cases.update({"industrial_hall_3d", "industrial_portal_2d"})
     cases.update(p.name for p in ROOT.glob("timoshenko_*") if p.is_dir())
     for name in args.cases or sorted(cases):
         if name not in cases:

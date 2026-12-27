@@ -1,6 +1,8 @@
 # Kratos examples in KKSS
 
-These 29 editable projects cover the [12 archived Kratos examples](../examples/kratos-upstream/), three contact benchmarks, two nonlinear structural benchmarks, four flow benchmarks and seven Timoshenko beam tutorials. Press fit has separate planar and solid models. Start with the [beam frequencies](beam_eigenvalue_analysis/) for a quick solve with an analytical check.
+These 31 editable projects cover the [12 archived Kratos examples](../examples/kratos-upstream/), three contact benchmarks, two nonlinear structural benchmarks, four flow benchmarks, seven Timoshenko beam tutorials and two industrial portal projects. Press fit has separate planar and solid models. Start with the [beam frequencies](beam_eigenvalue_analysis/) for a quick solve with an analytical check.
+
+Compare the [interior portal](industrial_portal_2d/) and [braced hall](industrial_hall_3d/) under snow and wind. Both include editable recipes and serviceability checks.
 
 ## Open a project
 
