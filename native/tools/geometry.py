@@ -160,6 +160,12 @@ def geometry(name, text):
         return Edge(arc.Value()).Edge()
     if name == "truss_snap_through":
         return segment([p[:2] for p in nodes(text).values()])
+    if name.startswith("timoshenko_"):
+        pts = nodes(text)
+        wire = Wire()
+        for i in range(1, len(pts)):
+            wire.Add(Edge(*(gp_Pnt(*(x * 1000 for x in pts[n])) for n in (i, i + 1))).Edge())
+        return wire.Wire()
     if name.startswith("beam"):
         return segment([(0, 0), (2 if "cantilever" in name else 1, 0)])
     if name.startswith("press_fit"):

@@ -1,0 +1,35 @@
+{
+  "case": "timoshenko_box",
+  "title": "Timoshenko · Hollow box under combined loads",
+  "family": "Structural mechanics",
+  "kratos": "10.4.3",
+  "steps": 1,
+  "frames": 1,
+  "scope": "Static elastic beam, integration point and equilibrium checks",
+  "observations": {
+    "DISPLACEMENT": [
+      -0.00032192547,
+      6.7491561e-07
+    ],
+    "ROTATION": [
+      -0.00015872158,
+      0.0
+    ],
+    "REACTION": [
+      -600.0,
+      800.0
+    ]
+  },
+  "files": {
+    "MainKratos.py": "b2db38a318722e03513545820e78d70795648bbcfb54ea82e335cdcc070ea9e7",
+    "ProjectParameters.json": "31fdb74a3eaae4c2e1674d1036439b167d8b6387d3aa792c78f07def0cfe8874",
+    "README.md": "858f5c485a4ddfeb828ec05b22c334cfcef710ea0c10dea4eb2b095d0d721170",
+    "StructuralMaterials.json": "3932e977c852ecc9de794a8d5d8759804de1cd0ed0d9009620b4655444d85b7f",
+    "kkss-preparation-v1.json": "dd28e5d0304cdcd46edea4c8ee2a7c48acdfccf5a2ec110dc5731ebd098013c9",
+    "mesh.kratoscase.json": "5235dc71154e840078a10ee0112861836770e0029a15855ad036c426f97f7d3e",
+    "mesh.mdpa": "e51a37f4c03ab1f17a56dca62726506dca9fb471d7751978421d6db42ec8949e",
+    "mesh_case.mdpa": "b642de76c6ec0e8e89429a299f5f76b606ce3daf3783776d504195a7a3d79045",
+    "model.step": "9dcb196c9f272563f73059436ba3ceb1288a4e42d09ee1ecbce4320bce70cd94",
+    "model.step.parts.json": "a07fac11702616d78511a33b415e0142a6c5cccf5e3e0480aa5b17bba53a85d4"
+  }
+}

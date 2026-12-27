@@ -3608,6 +3608,545 @@
     },
     {
       "folder": "native",
+      "id": "timoshenko_box",
+      "title": "Timoshenko · Hollow box under combined loads",
+      "family": "Structural mechanics",
+      "bytes": 51064,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": "MainKratos.py",
+          "bytes": 19853,
+          "sha256": "b2db38a318722e03513545820e78d70795648bbcfb54ea82e335cdcc070ea9e7"
+        },
+        {
+          "name": "ProjectParameters.json",
+          "bytes": 4434,
+          "sha256": "31fdb74a3eaae4c2e1674d1036439b167d8b6387d3aa792c78f07def0cfe8874"
+        },
+        {
+          "name": "README.md",
+          "bytes": 358,
+          "sha256": "858f5c485a4ddfeb828ec05b22c334cfcef710ea0c10dea4eb2b095d0d721170"
+        },
+        {
+          "name": "StructuralMaterials.json",
+          "bytes": 857,
+          "sha256": "3932e977c852ecc9de794a8d5d8759804de1cd0ed0d9009620b4655444d85b7f"
+        },
+        {
+          "name": "kkss-preparation-v1.json",
+          "bytes": 8280,
+          "sha256": "dd28e5d0304cdcd46edea4c8ee2a7c48acdfccf5a2ec110dc5731ebd098013c9"
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "bytes": 2976,
+          "sha256": "5235dc71154e840078a10ee0112861836770e0029a15855ad036c426f97f7d3e"
+        },
+        {
+          "name": "mesh.mdpa",
+          "bytes": 861,
+          "sha256": "e51a37f4c03ab1f17a56dca62726506dca9fb471d7751978421d6db42ec8949e"
+        },
+        {
+          "name": "mesh_case.mdpa",
+          "bytes": 1343,
+          "sha256": "b642de76c6ec0e8e89429a299f5f76b606ce3daf3783776d504195a7a3d79045"
+        },
+        {
+          "name": "model.step",
+          "bytes": 7120,
+          "sha256": "9dcb196c9f272563f73059436ba3ceb1288a4e42d09ee1ecbce4320bce70cd94"
+        },
+        {
+          "name": "model.step.parts.json",
+          "bytes": 998,
+          "sha256": "a07fac11702616d78511a33b415e0142a6c5cccf5e3e0480aa5b17bba53a85d4"
+        },
+        {
+          "name": "verification.json",
+          "bytes": 1400,
+          "sha256": "d70e778ad4072d5cb570e2b1a53002141ed40506fd3798d54f7ad0ad84b8bbae"
+        },
+        {
+          "name": "LICENSE",
+          "bytes": 1721,
+          "sha256": "192f1bb016fe6e64589f29175f79f22f7cd568444cb314207baa16472cbb6569",
+          "shared": true
+        },
+        {
+          "name": "NOTICE.md",
+          "bytes": 863,
+          "sha256": "75548e3d5710c332d917fc87e05e016b42db6f1b5b522feca26157aa89620e7e",
+          "shared": true
+        }
+      ]
+    },
+    {
+      "folder": "native",
+      "id": "timoshenko_cantilever",
+      "title": "Timoshenko · Slender cantilever",
+      "family": "Structural mechanics",
+      "bytes": 50381,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": "MainKratos.py",
+          "bytes": 19751,
+          "sha256": "b1f188a69c63e6da71a9706ed874744c55f287715ba2fc6d0a8ad0e3c83c6272"
+        },
+        {
+          "name": "ProjectParameters.json",
+          "bytes": 4430,
+          "sha256": "66135fe55319df3aa83c1582bf04d281d5e3002b2a45d0765f8d81997e36dff4"
+        },
+        {
+          "name": "README.md",
+          "bytes": 360,
+          "sha256": "0097ffe681b6ad95890bfc2cd5c567c26c41d66893017a561f02fcda518b6078"
+        },
+        {
+          "name": "StructuralMaterials.json",
+          "bytes": 689,
+          "sha256": "a3a0e28da25c2c9eb02668490c428e18c4dd66715353be06d2cb9211803cbe6f"
+        },
+        {
+          "name": "kkss-preparation-v1.json",
+          "bytes": 8229,
+          "sha256": "d5d83449a6b3456f1d12bdd7d782290e76e7b3e37fb298484f9e422c03bbe047"
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "bytes": 2929,
+          "sha256": "7c9375f1e13cee374a639a684aad80c794b648a13b798416fc8e6a2d696e0249"
+        },
+        {
+          "name": "mesh.mdpa",
+          "bytes": 845,
+          "sha256": "2fb41ca3e5b796fed31cf06c137798d6262964f99958e628eb7884de4295a4ef"
+        },
+        {
+          "name": "mesh_case.mdpa",
+          "bytes": 1327,
+          "sha256": "8d96db70281eae4eaab3bab3deaac29762ea0cdf4871c81732ddf7aba8f3b3dd"
+        },
+        {
+          "name": "model.step",
+          "bytes": 6846,
+          "sha256": "d6f62075045f0bc9b7a4d8cced532d1873dfbb74e44e8a6033d116e4d99915b6"
+        },
+        {
+          "name": "model.step.parts.json",
+          "bytes": 998,
+          "sha256": "62efd393426549dc0f58aefe702057d1c00a95886324e33e6d1a1bdf189607ec"
+        },
+        {
+          "name": "verification.json",
+          "bytes": 1393,
+          "sha256": "cb90b41d71ce8b20c1ced244e0dcec0af83df8b904f3e37c971b8a3125da30ba"
+        },
+        {
+          "name": "LICENSE",
+          "bytes": 1721,
+          "sha256": "192f1bb016fe6e64589f29175f79f22f7cd568444cb314207baa16472cbb6569",
+          "shared": true
+        },
+        {
+          "name": "NOTICE.md",
+          "bytes": 863,
+          "sha256": "75548e3d5710c332d917fc87e05e016b42db6f1b5b522feca26157aa89620e7e",
+          "shared": true
+        }
+      ]
+    },
+    {
+      "folder": "native",
+      "id": "timoshenko_deep",
+      "title": "Timoshenko · Deep cantilever",
+      "family": "Structural mechanics",
+      "bytes": 50312,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": "MainKratos.py",
+          "bytes": 19755,
+          "sha256": "3770bfbd7a691af172e4f03cd8d01c4e787dc7687a17dc38fea12ad662078dab"
+        },
+        {
+          "name": "ProjectParameters.json",
+          "bytes": 4430,
+          "sha256": "66135fe55319df3aa83c1582bf04d281d5e3002b2a45d0765f8d81997e36dff4"
+        },
+        {
+          "name": "README.md",
+          "bytes": 349,
+          "sha256": "97274639b9ccf0cfc4a54b0b1974fdc38b010d6618d0cbb23a994598194ca94f"
+        },
+        {
+          "name": "StructuralMaterials.json",
+          "bytes": 686,
+          "sha256": "fa13cff7839e3a1c22bb5a078b603fb77a4e7c5c54639b555b26c92c769be6a1"
+        },
+        {
+          "name": "kkss-preparation-v1.json",
+          "bytes": 8227,
+          "sha256": "823d99493aa1231937ffca38562d6d7cbcb8a12b12cd02c9b28ad016bceb8dc2"
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "bytes": 2927,
+          "sha256": "5e2ff46a3d6f80bb1014297599753586a0da332fac0852e9bf06fdf48cd79510"
+        },
+        {
+          "name": "mesh.mdpa",
+          "bytes": 861,
+          "sha256": "b5873183dd3e3c521f8ec37de9583eced8f6bc6e0fc16fcd8c3c96ea93a0cd82"
+        },
+        {
+          "name": "mesh_case.mdpa",
+          "bytes": 1343,
+          "sha256": "f1d8b54a752cbf547d3ed0f753abb78bd7b7fbb7b8e80973476b1c88ac50d054"
+        },
+        {
+          "name": "model.step",
+          "bytes": 6768,
+          "sha256": "4d234b1d0b1d7c18666a5565eab65ce88dc781ea233d3baf7638274f1dd343d0"
+        },
+        {
+          "name": "model.step.parts.json",
+          "bytes": 998,
+          "sha256": "7cd7ad0cdbea9c6c28bf68603c8f86edcda704a5911d4d7adae0b7ba3b8b07e0"
+        },
+        {
+          "name": "verification.json",
+          "bytes": 1384,
+          "sha256": "03402cbd3402a4bf61c78f8ade23093876eaae7472cce3c84bb268e30fbe92af"
+        },
+        {
+          "name": "LICENSE",
+          "bytes": 1721,
+          "sha256": "192f1bb016fe6e64589f29175f79f22f7cd568444cb314207baa16472cbb6569",
+          "shared": true
+        },
+        {
+          "name": "NOTICE.md",
+          "bytes": 863,
+          "sha256": "75548e3d5710c332d917fc87e05e016b42db6f1b5b522feca26157aa89620e7e",
+          "shared": true
+        }
+      ]
+    },
+    {
+      "folder": "native",
+      "id": "timoshenko_portal",
+      "title": "Timoshenko · Portal frame",
+      "family": "Structural mechanics",
+      "bytes": 50688,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": "MainKratos.py",
+          "bytes": 19827,
+          "sha256": "31f8ad4fd901d174318a1f3ebeb5baaba51489c724ad188e5fa120d2589e9a14"
+        },
+        {
+          "name": "ProjectParameters.json",
+          "bytes": 4430,
+          "sha256": "66135fe55319df3aa83c1582bf04d281d5e3002b2a45d0765f8d81997e36dff4"
+        },
+        {
+          "name": "README.md",
+          "bytes": 360,
+          "sha256": "6fc7df696a747cdb0a014d76b19ce248514c625806d48057b2bc73cf1b13a753"
+        },
+        {
+          "name": "StructuralMaterials.json",
+          "bytes": 693,
+          "sha256": "5159b67284d3665dc8af3a4fab2c31174c6f72490e61345a52f26368da700e67"
+        },
+        {
+          "name": "kkss-preparation-v1.json",
+          "bytes": 8308,
+          "sha256": "0a6bb573441deb47cb93acd7edc97369897a505b3a9107f17fa5fbea37115987"
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "bytes": 3008,
+          "sha256": "87c858daf75536254676cec196a13fe127e6ac82c0a337d91e6612d92f204246"
+        },
+        {
+          "name": "mesh.mdpa",
+          "bytes": 815,
+          "sha256": "f9406884d0729b47f11a47d23e36e902a0af2433cf8bbddc3cf2e5dcaf50e6a6"
+        },
+        {
+          "name": "mesh_case.mdpa",
+          "bytes": 1299,
+          "sha256": "2cf762298c44881063b7086789dce6bc4522328efa395936832d6958a474a1e0"
+        },
+        {
+          "name": "model.step",
+          "bytes": 6970,
+          "sha256": "a7ebbb751d7ea273356b6c592d096dc2014b422cac5f75eb3b0b1b78b9e235d4"
+        },
+        {
+          "name": "model.step.parts.json",
+          "bytes": 997,
+          "sha256": "e7e7c7fa4f4fe7324b0fd718b11340e69cb2929b47398c6aab392c2c704e3af7"
+        },
+        {
+          "name": "verification.json",
+          "bytes": 1397,
+          "sha256": "bea5db4f1b07ad578373be333f8e43ad753d8b46c3dae2949171ab052909b970"
+        },
+        {
+          "name": "LICENSE",
+          "bytes": 1721,
+          "sha256": "192f1bb016fe6e64589f29175f79f22f7cd568444cb314207baa16472cbb6569",
+          "shared": true
+        },
+        {
+          "name": "NOTICE.md",
+          "bytes": 863,
+          "sha256": "75548e3d5710c332d917fc87e05e016b42db6f1b5b522feca26157aa89620e7e",
+          "shared": true
+        }
+      ]
+    },
+    {
+      "folder": "native",
+      "id": "timoshenko_reinforced",
+      "title": "Timoshenko · Reinforced concrete",
+      "family": "Structural mechanics",
+      "bytes": 92034,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": "MainKratos.py",
+          "bytes": 33639,
+          "sha256": "2dc3a6ff1166055d076a3bfaa61d839c6487a21e93f7442a1a6948171c6edbc5"
+        },
+        {
+          "name": "ProjectParameters.json",
+          "bytes": 4430,
+          "sha256": "66135fe55319df3aa83c1582bf04d281d5e3002b2a45d0765f8d81997e36dff4"
+        },
+        {
+          "name": "README.md",
+          "bytes": 375,
+          "sha256": "e8956f6a9f6a2c64417704d718259893bf4fd62cc79130a0d643f0b92d5f3a51"
+        },
+        {
+          "name": "StructuralMaterials.json",
+          "bytes": 688,
+          "sha256": "c00450efea21eb4547c1f4b58f607ba04024334028753aa9ad73d6a5c28f3ec5"
+        },
+        {
+          "name": "kkss-preparation-v1.json",
+          "bytes": 22111,
+          "sha256": "30711c617a5143d4f72c9645829886c0e5d6ce921ffb7a53ca825b0722a5f602"
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "bytes": 16811,
+          "sha256": "f06d91eddc6c19e7c225e663b0518ada13a66e81c32b88e79dede9225713ade0"
+        },
+        {
+          "name": "mesh.mdpa",
+          "bytes": 829,
+          "sha256": "3fa2bf7ff686087b5ec436a4cf28847987e62562bfb8a5a0691de08c57ff3f03"
+        },
+        {
+          "name": "mesh_case.mdpa",
+          "bytes": 1311,
+          "sha256": "76a9195192b383f6e6d9c2920d01c64f06d891bd05da38bb941935398eef45bd"
+        },
+        {
+          "name": "model.step",
+          "bytes": 6864,
+          "sha256": "b76be8bc211342e4789e9955d40f3e5ee8e6fcb7bbacee4d48a0d57a788de4bd"
+        },
+        {
+          "name": "model.step.parts.json",
+          "bytes": 998,
+          "sha256": "3442da3b257385d2557c2b66bf4ce4f334ff6179cdd306283da7c598a2c3fdca"
+        },
+        {
+          "name": "verification.json",
+          "bytes": 1394,
+          "sha256": "946579683bd99518d7c03841f15a74f4d8facccfed9dedcbac54efe210818609"
+        },
+        {
+          "name": "LICENSE",
+          "bytes": 1721,
+          "sha256": "192f1bb016fe6e64589f29175f79f22f7cd568444cb314207baa16472cbb6569",
+          "shared": true
+        },
+        {
+          "name": "NOTICE.md",
+          "bytes": 863,
+          "sha256": "75548e3d5710c332d917fc87e05e016b42db6f1b5b522feca26157aa89620e7e",
+          "shared": true
+        }
+      ]
+    },
+    {
+      "folder": "native",
+      "id": "timoshenko_shaft",
+      "title": "Timoshenko · Circular shaft in torsion",
+      "family": "Structural mechanics",
+      "bytes": 61934,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": "MainKratos.py",
+          "bytes": 23526,
+          "sha256": "e0186d672cb3494851acf27a281748df083b86be6ad848951ac865d134e67f79"
+        },
+        {
+          "name": "ProjectParameters.json",
+          "bytes": 4433,
+          "sha256": "d695ef26dc7a9b1f759bbc01fe22a9eee34bd70be03903198fb8ba778873b289"
+        },
+        {
+          "name": "README.md",
+          "bytes": 351,
+          "sha256": "6f415405606d64aad383dfc8c383109ce58f1c75a8f018395560879b60248ab3"
+        },
+        {
+          "name": "StructuralMaterials.json",
+          "bytes": 859,
+          "sha256": "2056587c7c47d751dd157eda4676ec9f2a830d0b7a61e9321dd0ba2a08c25df0"
+        },
+        {
+          "name": "kkss-preparation-v1.json",
+          "bytes": 11951,
+          "sha256": "bac572d777f1eb41d0c0f6cbcd55ce31afda5d6f2fa5daf47f858c8fc16064d4"
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "bytes": 6648,
+          "sha256": "d586c5995a959ce5d6b8938252802913cd70807dcfe45da933980b123b56d2d9"
+        },
+        {
+          "name": "mesh.mdpa",
+          "bytes": 845,
+          "sha256": "67b7074bfb773d211df399ac332cc4e5087848278b3976810ac7a6ebf45f38aa"
+        },
+        {
+          "name": "mesh_case.mdpa",
+          "bytes": 1331,
+          "sha256": "c14f2b56432f8bb73d01d8d5b74d091452c9bc46cc9f7a52fe314b959973b4a7"
+        },
+        {
+          "name": "model.step",
+          "bytes": 7038,
+          "sha256": "0c6e564005b2e7404ca304bdd33cebb7f840169c54a6fa2961e3f5b536d62fef"
+        },
+        {
+          "name": "model.step.parts.json",
+          "bytes": 998,
+          "sha256": "c9d5d6e5f2023aecbc55e9fdbb6103efc74652f86197105066dc16f0b0e03907"
+        },
+        {
+          "name": "verification.json",
+          "bytes": 1370,
+          "sha256": "2bd0c9a00ddb90bddc95da176daa64269d95c1943decd830ac25ee54f41d2a56"
+        },
+        {
+          "name": "LICENSE",
+          "bytes": 1721,
+          "sha256": "192f1bb016fe6e64589f29175f79f22f7cd568444cb314207baa16472cbb6569",
+          "shared": true
+        },
+        {
+          "name": "NOTICE.md",
+          "bytes": 863,
+          "sha256": "75548e3d5710c332d917fc87e05e016b42db6f1b5b522feca26157aa89620e7e",
+          "shared": true
+        }
+      ]
+    },
+    {
+      "folder": "native",
+      "id": "timoshenko_supported",
+      "title": "Timoshenko · Simply supported IPE 200",
+      "family": "Structural mechanics",
+      "bytes": 48959,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": "MainKratos.py",
+          "bytes": 19827,
+          "sha256": "31f8ad4fd901d174318a1f3ebeb5baaba51489c724ad188e5fa120d2589e9a14"
+        },
+        {
+          "name": "ProjectParameters.json",
+          "bytes": 3661,
+          "sha256": "331467ba2d0af59bfbe71c642788d963af58c7bbcd7f94755e44a71c7c2ba533"
+        },
+        {
+          "name": "README.md",
+          "bytes": 371,
+          "sha256": "b1d67bb8d21fc27fabedaccc0f84696b0a9a6af985a2f2d8e0ba3605611fed6b"
+        },
+        {
+          "name": "StructuralMaterials.json",
+          "bytes": 693,
+          "sha256": "5159b67284d3665dc8af3a4fab2c31174c6f72490e61345a52f26368da700e67"
+        },
+        {
+          "name": "kkss-preparation-v1.json",
+          "bytes": 7501,
+          "sha256": "6d2b0ced2c66648f5b3d8b24b8fa8ce0647be55fc5606ef35e1fe756116b7ee4"
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "bytes": 2812,
+          "sha256": "d6e4df1f9123effa692d1f88ce3f1c5c8121eb1cc9a6ed5365535d8b846c4e21"
+        },
+        {
+          "name": "mesh.mdpa",
+          "bytes": 847,
+          "sha256": "aab3411cd29fc8c67887cecc0faf32435ed5ab2bc6e212729c0adcd1221059c0"
+        },
+        {
+          "name": "mesh_case.mdpa",
+          "bytes": 1331,
+          "sha256": "9d1d8b15f5ca0155786d967977b019c99ad7dc2981760efad61e846fcb4cd732"
+        },
+        {
+          "name": "model.step",
+          "bytes": 6912,
+          "sha256": "de68b9fa897cc06be71ae4f48b3165478fd143f842538b153f6e23185aa9fa1f"
+        },
+        {
+          "name": "model.step.parts.json",
+          "bytes": 1017,
+          "sha256": "4892521cb4c602396d9a2466a6f8c7315c9b2947ab8699a2e99f19e066bffdf3"
+        },
+        {
+          "name": "verification.json",
+          "bytes": 1403,
+          "sha256": "7a6d9889d80d57defd9486bc001237bc4bdbea35f5fdb5d00e07cfd57bb700e2"
+        },
+        {
+          "name": "LICENSE",
+          "bytes": 1721,
+          "sha256": "192f1bb016fe6e64589f29175f79f22f7cd568444cb314207baa16472cbb6569",
+          "shared": true
+        },
+        {
+          "name": "NOTICE.md",
+          "bytes": 863,
+          "sha256": "75548e3d5710c332d917fc87e05e016b42db6f1b5b522feca26157aa89620e7e",
+          "shared": true
+        }
+      ]
+    },
+    {
+      "folder": "native",
       "id": "truss_snap_through",
       "title": "Two-bar truss snap-through",
       "family": "Structural mechanics",

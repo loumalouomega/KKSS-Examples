@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "problemtypeId": "structural",
+  "values": {
+    "problem": {
+      "solverType": "static",
+      "analysisType": "linear",
+      "elementBase": "LinearTimoshenkoBeamElement",
+      "schemeType": "bossak",
+      "timeIntegration": "implicit",
+      "explicitScheme": "central_differences",
+      "harmonicType": "modal",
+      "harmonicDamping": false,
+      "harmonicAssembleDamping": false,
+      "startTime": 0,
+      "timeStep": 1,
+      "endTime": 1,
+      "timeStepTable": 0,
+      "loadSteps": 0,
+      "convergenceCriterion": "residual_criterion",
+      "residualRelTol": 0.0001,
+      "residualAbsTol": 1e-9,
+      "displacementRelTol": 0.0001,
+      "displacementAbsTol": 1e-9,
+      "maxIteration": 10,
+      "lineSearch": false,
+      "useOldStiffness": false,
+      "rayleighAlpha": 0,
+      "rayleighBeta": 0,
+      "eigenCount": 5,
+      "eigenMaxIteration": 1000,
+      "eigenTolerance": 0.000001,
+      "eigenSolver": "eigen_eigensystem",
+      "eigenShift": 1000000,
+      "eigenModalDecomposition": false,
+      "eigenNormalizeEigenvectors": false,
+      "linearSolver": "automatic",
+      "linearMaxIteration": 200,
+      "linearTolerance": 1e-7,
+      "preconditioner": "none",
+      "echoLevel": 1
+    }
+  },
+  "assignments": [
+    {
+      "conditionId": "parts",
+      "smpPath": "Beam",
+      "values": {}
+    },
+    {
+      "conditionId": "displacement",
+      "smpPath": "Support",
+      "values": {
+        "value": [
+          0,
+          0,
+          0
+        ],
+        "constrained": true
+      }
+    },
+    {
+      "conditionId": "rotation",
+      "smpPath": "Support",
+      "values": {
+        "value": [
+          0,
+          0,
+          0
+        ],
+        "constrained": true
+      }
+    },
+    {
+      "conditionId": "pointLoad",
+      "smpPath": "Load",
+      "values": {
+        "modulus": 1000,
+        "direction": [
+          0.6,
+          -0.8,
+          0
+        ]
+      }
+    }
+  ],
+  "materials": [
+    {
+      "smpPath": "Beam",
+      "lawId": "beam_3d",
+      "values": {
+        "YOUNG_MODULUS": 210000000000.00024,
+        "POISSON_RATIO": 0.3,
+        "DENSITY": 7849.999999999996,
+        "CROSS_AREA": 0.012700000000000003,
+        "I22": 0.000046885833333333304,
+        "I33": 0.00010800583333333317,
+        "AREA_EFFECTIVE_Y": 0.006629249327749712,
+        "AREA_EFFECTIVE_Z": 0.004428579541135899,
+        "TORSIONAL_INERTIA": 0.00010494692924606677,
+        "sectionShape": "custom",
+        "sectionDesign": "{\"version\":1,\"name\":\"Rectangle\",\"size\":13.88888888888889,\"materials\":[{\"name\":\"Steel\",\"E\":210000,\"nu\":0.3,\"density\":7850}],\"regions\":[{\"material\":0,\"outline\":[[-80,-125],[80,-125],[80,125],[-80,125]],\"holes\":[[[-65,-105],[-65,105],[65,105],[65,-105]]]}]}"
+      }
+    }
+  ],
+  "output": {
+    "format": "ascii",
+    "controlType": "step",
+    "interval": 1,
+    "nodalVariables": [
+      "DISPLACEMENT",
+      "ROTATION",
+      "REACTION"
+    ]
+  }
+}

@@ -1,11 +1,11 @@
 # Kratos examples in KKSS
 
-These 22 editable projects cover the [12 archived Kratos examples](../examples/kratos-upstream/), three contact benchmarks, two nonlinear structural benchmarks and four flow benchmarks. Press fit has separate planar and solid models. Start with the [beam frequencies](beam_eigenvalue_analysis/) for a quick solve with an analytical check.
+These 29 editable projects cover the [12 archived Kratos examples](../examples/kratos-upstream/), three contact benchmarks, two nonlinear structural benchmarks, four flow benchmarks and seven Timoshenko beam tutorials. Press fit has separate planar and solid models. Start with the [beam frequencies](beam_eigenvalue_analysis/) for a quick solve with an analytical check.
 
 ## Open a project
 
-1. Set the individual case directory as the KKSS project root. Keep its hidden `.kratos/problemtypes/example.js` with it. This registers the case's analysis, editable fields, materials and processes.
-2. Open `mesh.mdpa`. KKSS reads the matching `mesh.kratoscase.json`. Inspect the assignments, adjust the settings and generate the solver files. The line meshes use a three-dimensional beam formulation even when KKSS initially detects a planar mesh.
+1. Set the individual case directory as the KKSS project root. For projects with a custom problemtype, keep the hidden `.kratos/problemtypes/example.js` with it. This registers the case's analysis, editable fields, materials and processes.
+2. Open `mesh.mdpa`. KKSS reads the matching `mesh.kratoscase.json`. Inspect the assignments, adjust the settings and generate the solver files. The Timoshenko tutorials use the built-in structural problemtype and include planar and spatial formulations.
 3. Run with Kratos and open the results under `vtk_output/` or, for beam modes, `EigenResults/`. To use the prepared inputs directly, run `python MainKratos.py` from the case directory.
 
 Open `model.step` to inspect the reconstructed CAD and named Parts. CAD coordinates are in millimetres. The Hertz and ironing meshes are coarsened. The Hertz reference CAD is at 1:100. See the project notes for units. The STEP files are independent reconstructions. Remeshing requires mapping new regions and element types before solving. The airfoil and bent strip use interpolating splines through mesh samples. The cylinder uses a circular hole.
@@ -99,3 +99,19 @@ python native/tools/verify.py --full "$@"
 ```
 
 All four checks require successful solver steps, complete output intervals and finite fields. The individual project notes explain the physical checks, modifications and limitations. The gallery uses the wave frame at step 120 to show the pulse crossing the expansion.
+
+## Section Designer tutorials
+
+Open the Beam material in the built-in Structural problemtype and choose **Section Designer**. After solving, use **Open results** with the generated `beam-results.jsonl`. Select a component and move the station slider to compare the diagram with the cross-section stress. In 3D the scale multiplies displacements and rotations. All seven published runs use linear elasticity and one static load step.
+
+| Project | Inspect |
+| --- | --- |
+| [Cantilever](timoshenko_cantilever/) | Tip deflection under 1 kN at 2 m |
+| [Deep beam](timoshenko_deep/) | Shear compliance at span-to-depth ratio 2 |
+| [Supported IPE 200](timoshenko_supported/) | Centre load and 500 N shear reversal on each side |
+| [Portal frame](timoshenko_portal/) | Bending at corners and 500 N compression in each column |
+| [Box](timoshenko_box/) | Combined 600 N tension and 800 N transverse load |
+| [Circular shaft](timoshenko_shaft/) | Twist under 1 kN·m torque |
+| [Reinforced section](timoshenko_reinforced/) | Perfectly bonded steel and uncracked concrete |
+
+Run `python native/tools/verify.py --full` from the repository root with Kratos 10.4.3 and StructuralMechanicsApplication installed. The beam checks compare the saved forces against equilibrium and cantilever displacements against bending plus shear or torsional compliance. To regenerate project inputs, build KKSS and its mesh tests, run `node native/tools/beams.mjs`, then use the geometry and parts scripts for the new case IDs. The [large rotation](../experimental/timoshenko_large_rotation/) case requires a Kratos build registering the nonlinear element. It is excluded from the verified gallery.

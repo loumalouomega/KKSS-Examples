@@ -1,0 +1,35 @@
+{
+  "case": "timoshenko_deep",
+  "title": "Timoshenko · Deep cantilever",
+  "family": "Structural mechanics",
+  "kratos": "10.4.3",
+  "steps": 1,
+  "frames": 1,
+  "scope": "Static elastic beam, integration point and equilibrium checks",
+  "observations": {
+    "DISPLACEMENT": [
+      -9.1013777e-07,
+      0.0
+    ],
+    "ROTATION": [
+      -1.1428572e-06,
+      0.0
+    ],
+    "REACTION": [
+      -1.8417268e-11,
+      1000.0
+    ]
+  },
+  "files": {
+    "MainKratos.py": "3770bfbd7a691af172e4f03cd8d01c4e787dc7687a17dc38fea12ad662078dab",
+    "ProjectParameters.json": "66135fe55319df3aa83c1582bf04d281d5e3002b2a45d0765f8d81997e36dff4",
+    "README.md": "97274639b9ccf0cfc4a54b0b1974fdc38b010d6618d0cbb23a994598194ca94f",
+    "StructuralMaterials.json": "fa13cff7839e3a1c22bb5a078b603fb77a4e7c5c54639b555b26c92c769be6a1",
+    "kkss-preparation-v1.json": "823d99493aa1231937ffca38562d6d7cbcb8a12b12cd02c9b28ad016bceb8dc2",
+    "mesh.kratoscase.json": "5e2ff46a3d6f80bb1014297599753586a0da332fac0852e9bf06fdf48cd79510",
+    "mesh.mdpa": "b5873183dd3e3c521f8ec37de9583eced8f6bc6e0fc16fcd8c3c96ea93a0cd82",
+    "mesh_case.mdpa": "f1d8b54a752cbf547d3ed0f753abb78bd7b7fbb7b8e80973476b1c88ac50d054",
+    "model.step": "4d234b1d0b1d7c18666a5565eab65ce88dc781ea233d3baf7638274f1dd343d0",
+    "model.step.parts.json": "7cd7ad0cdbea9c6c28bf68603c8f86edcda704a5911d4d7adae0b7ba3b8b07e0"
+  }
+}

@@ -22,7 +22,9 @@ def read(path):
 def check_inputs(case):
     receipt = read(case / "kkss-preparation-v1.json")
     state = read(case / "mesh.kratoscase.json")
-    if state != receipt["settings"] or state["problemtypeId"] != "example_" + case.name:
+    beam = case.name.startswith("timoshenko_")
+    expected = "structural" if beam else "example_" + case.name
+    if state != receipt["settings"] or state["problemtypeId"] != expected:
         raise ValueError(f"{case}: stale case state")
     for item in [receipt["sourceMesh"], *receipt["inputs"]]:
         path = case / item["name"]
@@ -37,7 +39,7 @@ def check_inputs(case):
     parts = read(case / "model.step.parts.json")
     if not (case / parts["source"]).is_file() or len(parts["parts"]) < 3:
         raise ValueError("Missing CAD or parts")
-    if not (case / ".kratos/problemtypes/example.js").is_file():
+    if not beam and not (case / ".kratos/problemtypes/example.js").is_file():
         raise ValueError("Missing problemtype")
     return state
 
@@ -248,7 +250,46 @@ def check_flow(frames, steps, state):
                 raise ValueError(f"{frame}: expected a hydraulic jump at x=66.67 m")
 
 
+def check_beam(work):
+    header, frame = map(json.loads, (work / "beam-results.jsonl").read_text().splitlines())
+    members = sorted(frame["members"], key=lambda m: m["element"])
+    if len(members) != 16 or not header["sections"][0]["design"]:
+        raise ValueError("Incomplete beam snapshot")
+    props = read(work / "StructuralMaterials.json")["properties"][0]["Material"]["Variables"]
+    e = props["YOUNG_MODULUS"]
+    g = e / (2 * (1 + props["POISSON_RATIO"]))
+    tip = members[-1]["nodes"][1]
+    length = tip["x"][0]
+    def check(value, expected):
+        if not math.isclose(value, expected, rel_tol=1e-5, abs_tol=1e-8):
+            raise ValueError(f"{work.name}: {value} differs from {expected}")
+    for m in members:
+        for sample in m["samples"]:
+            force = sample["values"]
+            if not all(map(math.isfinite, force)):
+                raise ValueError("Non-finite beam force")
+            if work.name.endswith("_shaft"):
+                check(force[3], 1000)
+            elif work.name.endswith("_supported"):
+                check(force[1], -500 if m["element"] <= 8 else 500)
+            elif work.name.endswith("_portal"):
+                if m["element"] <= 4 or m["element"] > 12:
+                    check(force[0], -500)
+            else:
+                check(force[1], -800 if work.name.endswith("_box") else -1000)
+    if work.name.endswith("_shaft"):
+        check(tip["r"][0], 1000 * length / (g * props["IT"]))
+    elif not work.name.endswith(("_portal", "_supported")):
+        force = -800 if work.name.endswith("_box") else -1000
+        check(tip["u"][1], force * (length**3 / (3 * e * props["I33"]) +
+                                    length / (g * props["AREA_EFFECTIVE_Y"])))
+        if work.name.endswith("_box"):
+            check(tip["u"][0], 600 * length / (e * props["CROSS_AREA"]))
+
+
 def check_run(work, state):
+    if work.name.startswith("timoshenko_"):
+        check_beam(work)
     events = [
         json.loads(line)
         for line in (work / "kkss-convergence-v2.jsonl").read_text().splitlines()
@@ -357,6 +398,7 @@ if __name__ == "__main__":
     cases.update({"double_arch", "hertz", "shallow_ironing_3D"})
     cases.update({"beam_nonlinear_cantilever3D_bathe", "truss_snap_through"})
     cases.update(FLOW_CASES)
+    cases.update(p.name for p in ROOT.glob("timoshenko_*") if p.is_dir())
     for name in args.cases or sorted(cases):
         if name not in cases:
             parser.error(f"Unknown case {name}")

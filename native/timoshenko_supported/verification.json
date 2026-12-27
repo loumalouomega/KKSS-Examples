@@ -1,0 +1,35 @@
+{
+  "case": "timoshenko_supported",
+  "title": "Timoshenko · Simply supported IPE 200",
+  "family": "Structural mechanics",
+  "kratos": "10.4.3",
+  "steps": 1,
+  "frames": 1,
+  "scope": "Static elastic beam, integration point and equilibrium checks",
+  "observations": {
+    "DISPLACEMENT": [
+      -0.001178736,
+      0.0
+    ],
+    "ROTATION": [
+      -0.0005805344,
+      0.0005805344
+    ],
+    "REACTION": [
+      -9.5553787e-11,
+      500.0
+    ]
+  },
+  "files": {
+    "MainKratos.py": "31f8ad4fd901d174318a1f3ebeb5baaba51489c724ad188e5fa120d2589e9a14",
+    "ProjectParameters.json": "331467ba2d0af59bfbe71c642788d963af58c7bbcd7f94755e44a71c7c2ba533",
+    "README.md": "b1d67bb8d21fc27fabedaccc0f84696b0a9a6af985a2f2d8e0ba3605611fed6b",
+    "StructuralMaterials.json": "5159b67284d3665dc8af3a4fab2c31174c6f72490e61345a52f26368da700e67",
+    "kkss-preparation-v1.json": "6d2b0ced2c66648f5b3d8b24b8fa8ce0647be55fc5606ef35e1fe756116b7ee4",
+    "mesh.kratoscase.json": "d6e4df1f9123effa692d1f88ce3f1c5c8121eb1cc9a6ed5365535d8b846c4e21",
+    "mesh.mdpa": "aab3411cd29fc8c67887cecc0faf32435ed5ab2bc6e212729c0adcd1221059c0",
+    "mesh_case.mdpa": "9d1d8b15f5ca0155786d967977b019c99ad7dc2981760efad61e846fcb4cd732",
+    "model.step": "de68b9fa897cc06be71ae4f48b3165478fd143f842538b153f6e23185aa9fa1f",
+    "model.step.parts.json": "4892521cb4c602396d9a2466a6f8c7315c9b2947ab8699a2e99f19e066bffdf3"
+  }
+}

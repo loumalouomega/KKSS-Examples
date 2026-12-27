@@ -1,0 +1,35 @@
+{
+  "case": "timoshenko_shaft",
+  "title": "Timoshenko · Circular shaft in torsion",
+  "family": "Structural mechanics",
+  "kratos": "10.4.3",
+  "steps": 1,
+  "frames": 1,
+  "scope": "Static elastic beam, integration point and equilibrium checks",
+  "observations": {
+    "DISPLACEMENT": [
+      0.0,
+      0.0
+    ],
+    "ROTATION": [
+      0.0,
+      0.0025258311
+    ],
+    "REACTION": [
+      -0.0,
+      -0.0
+    ]
+  },
+  "files": {
+    "MainKratos.py": "e0186d672cb3494851acf27a281748df083b86be6ad848951ac865d134e67f79",
+    "ProjectParameters.json": "d695ef26dc7a9b1f759bbc01fe22a9eee34bd70be03903198fb8ba778873b289",
+    "README.md": "6f415405606d64aad383dfc8c383109ce58f1c75a8f018395560879b60248ab3",
+    "StructuralMaterials.json": "2056587c7c47d751dd157eda4676ec9f2a830d0b7a61e9321dd0ba2a08c25df0",
+    "kkss-preparation-v1.json": "bac572d777f1eb41d0c0f6cbcd55ce31afda5d6f2fa5daf47f858c8fc16064d4",
+    "mesh.kratoscase.json": "d586c5995a959ce5d6b8938252802913cd70807dcfe45da933980b123b56d2d9",
+    "mesh.mdpa": "67b7074bfb773d211df399ac332cc4e5087848278b3976810ac7a6ebf45f38aa",
+    "mesh_case.mdpa": "c14f2b56432f8bb73d01d8d5b74d091452c9bc46cc9f7a52fe314b959973b4a7",
+    "model.step": "0c6e564005b2e7404ca304bdd33cebb7f840169c54a6fa2961e3f5b536d62fef",
+    "model.step.parts.json": "c9d5d6e5f2023aecbc55e9fdbb6103efc74652f86197105066dc16f0b0e03907"
+  }
+}
