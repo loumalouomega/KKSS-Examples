@@ -1,4 +1,7 @@
-# KKSS Examples
+<div align="center">
+  <img src="logo.png" alt="Open book with triangular mesh pages above KKSS" width="96" height="96" />
+  <h1>KKSS Examples</h1>
+</div>
 
 Worked examples for [KKSS (Keep Kratos Simple Stupid)](https://github.com/loumalouomega/KKSS), the desktop pre- and post-processing app for [Kratos Multiphysics](https://github.com/KratosMultiphysics/Kratos). The repository collects **24 solver-verified tutorial cases** — each with its CAD geometry, mesh, Problemtype setup, generated Kratos case files, verification record and screenshots — plus the MIT-licensed worked Kratos reference cases, the mesh → CAD (Fit to CAD) example and the OpenSCAD example.
 
