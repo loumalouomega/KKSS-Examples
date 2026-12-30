@@ -1,8 +1,14 @@
 # Kratos examples in KKSS
 
-These 31 editable projects cover the [12 archived Kratos examples](../examples/kratos-upstream/), three contact benchmarks, two nonlinear structural benchmarks, four flow benchmarks, seven Timoshenko beam tutorials and two industrial portal projects. Press fit has separate planar and solid models. Start with the [beam frequencies](beam_eigenvalue_analysis/) for a quick solve with an analytical check.
+These 31 solver-tested projects cover the [12 archived Kratos examples](../examples/kratos-upstream/), three contact benchmarks, two nonlinear structural benchmarks, four flow benchmarks, seven Timoshenko beam tutorials and two industrial portal projects. Press fit has separate planar and solid models. Start with the [beam frequencies](beam_eigenvalue_analysis/) for a quick solve with an analytical check.
 
 Compare the [interior portal](industrial_portal_2d/) and [braced hall](industrial_hall_3d/) under snow and wind. Both include editable recipes and serviceability checks.
+
+## Vectorized CFD
+
+Compare the [GPU](vectorized_cavity_gpu/) and [OpenMP](vectorized_cavity_openmp/) versions of the same Re = 100 lid-driven cavity. These two additional projects require a Kratos build with the vectorized CFD stage. Their inputs are checked separately from the solver runs below. Each README includes the upstream centre velocity and pressure at 5 s.
+
+To regenerate both cases, run `npm run mesh:stage` and `npm run build:tests --prefix mesh-host` in the sibling KKSS checkout. Then run `node native/tools/vectorized-cavity.mjs` here and refresh the download index with the KKSS examples exporter.
 
 ## Open a project
 

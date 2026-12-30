@@ -4462,6 +4462,140 @@
           "shared": true
         }
       ]
+    },
+    {
+      "folder": "native",
+      "id": "vectorized_cavity_gpu",
+      "title": "Vectorized CFD · Lid-driven cavity (GPU)",
+      "family": "Fluid dynamics",
+      "bytes": 51372,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": "FluidMaterials.json",
+          "bytes": 440,
+          "sha256": "4a2ba0282c886c26cd71e9339496e6f9c0426b12c9af8f46517ec0a7271b86d2"
+        },
+        {
+          "name": "MainKratos.py",
+          "bytes": 13981,
+          "sha256": "3752961ab9f082513a47fa0dc44d00397beb83686c50961eb23bd6be97d9923e"
+        },
+        {
+          "name": "ProjectParameters.json",
+          "bytes": 4719,
+          "sha256": "adb5540c8bacac8c605b8469ff7dbc8862165d63196ef2d47a5fde51764fd12d"
+        },
+        {
+          "name": "README.md",
+          "bytes": 2755,
+          "sha256": "1f8e18c60744a42717c547273829823701ff709c6a60805a3d1c728a79afca4f"
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "bytes": 2625,
+          "sha256": "1461bc21f6b6f85654e29adcc55754d46aaf395e8ee2a711fc788a7bb92540c4"
+        },
+        {
+          "name": "mesh.mdpa",
+          "bytes": 17588,
+          "sha256": "a3472088b73cb5696face4f90b4fa5ea84b237fd80336b666ced6262fe2cb659"
+        },
+        {
+          "name": "model.step",
+          "bytes": 4562,
+          "sha256": "2427a75615433f2cfa2069da6ddf452d9249f67ef74523472509fadd9c522e57"
+        },
+        {
+          "name": "model.step.parts.json",
+          "bytes": 1156,
+          "sha256": "95338ed801a9ccdcfdc4876bde3e7143beb33725d9c99497a6f84134c2224f79"
+        },
+        {
+          "name": "verification.json",
+          "bytes": 962,
+          "sha256": "9d36686985906c186058d8c567e4e9366ca57ac13c0715bc8ab8bb64b9efaf98"
+        },
+        {
+          "name": "LICENSE",
+          "bytes": 1721,
+          "sha256": "192f1bb016fe6e64589f29175f79f22f7cd568444cb314207baa16472cbb6569",
+          "shared": true
+        },
+        {
+          "name": "NOTICE.md",
+          "bytes": 863,
+          "sha256": "75548e3d5710c332d917fc87e05e016b42db6f1b5b522feca26157aa89620e7e",
+          "shared": true
+        }
+      ]
+    },
+    {
+      "folder": "native",
+      "id": "vectorized_cavity_openmp",
+      "title": "Vectorized CFD · Lid-driven cavity (OpenMP)",
+      "family": "Fluid dynamics",
+      "bytes": 51313,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": "FluidMaterials.json",
+          "bytes": 440,
+          "sha256": "4a2ba0282c886c26cd71e9339496e6f9c0426b12c9af8f46517ec0a7271b86d2"
+        },
+        {
+          "name": "MainKratos.py",
+          "bytes": 13981,
+          "sha256": "3752961ab9f082513a47fa0dc44d00397beb83686c50961eb23bd6be97d9923e"
+        },
+        {
+          "name": "ProjectParameters.json",
+          "bytes": 4722,
+          "sha256": "b3a8d9329fde4b5962320a5b6bf323ed2258e2075feea639be5381a2dc7eac93"
+        },
+        {
+          "name": "README.md",
+          "bytes": 2684,
+          "sha256": "17043db9727be229cfd92bc51438eb168ca5b8a4769bba9a5e59f667564c900e"
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "bytes": 2628,
+          "sha256": "41dc1e4b3e8ec0b0d8cf0b941b6b167281bc309ae1ac305f764d8b65a0a9f2c8"
+        },
+        {
+          "name": "mesh.mdpa",
+          "bytes": 17588,
+          "sha256": "a3472088b73cb5696face4f90b4fa5ea84b237fd80336b666ced6262fe2cb659"
+        },
+        {
+          "name": "model.step",
+          "bytes": 4562,
+          "sha256": "2427a75615433f2cfa2069da6ddf452d9249f67ef74523472509fadd9c522e57"
+        },
+        {
+          "name": "model.step.parts.json",
+          "bytes": 1156,
+          "sha256": "95338ed801a9ccdcfdc4876bde3e7143beb33725d9c99497a6f84134c2224f79"
+        },
+        {
+          "name": "verification.json",
+          "bytes": 968,
+          "sha256": "ed592b4255d8bcbc7dea92ab0fdd926c48240c621704650a1e9fc212995a7071"
+        },
+        {
+          "name": "LICENSE",
+          "bytes": 1721,
+          "sha256": "192f1bb016fe6e64589f29175f79f22f7cd568444cb314207baa16472cbb6569",
+          "shared": true
+        },
+        {
+          "name": "NOTICE.md",
+          "bytes": 863,
+          "sha256": "75548e3d5710c332d917fc87e05e016b42db6f1b5b522feca26157aa89620e7e",
+          "shared": true
+        }
+      ]
     }
   ]
 }

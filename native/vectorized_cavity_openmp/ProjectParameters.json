@@ -1,0 +1,135 @@
+{
+    "analysis_stage": "KratosMultiphysics.FluidDynamicsApplication.vectorized_cfd_stage",
+    "problem_data": {
+        "problem_name": "mesh",
+        "parallel_type": "OpenMP",
+        "echo_level": 0,
+        "start_time": 0,
+        "end_time": 5,
+        "precision": "float32"
+    },
+    "solver_settings": {
+        "model_part_name": "FluidModelPart",
+        "domain_size": 2,
+        "material_import_settings": {
+            "materials_filename": "FluidMaterials.json"
+        },
+        "compute_reactions": false,
+        "weak_compressibility": false,
+        "time_scheme": "RK4",
+        "time_stepping": {
+            "time_step": 0.1,
+            "max_cfl_number": 0.75,
+            "max_fourier_number": 0.75
+        },
+        "linear_solver_settings": {
+            "tolerance": 0.001,
+            "max_iteration": 500
+        }
+    },
+    "processes": {
+        "loads_process_list": [],
+        "list_other_processes": [],
+        "initial_conditions_process_list": [],
+        "auxiliar_process_list": [],
+        "boundary_conditions_process_list": [
+            {
+                "python_module": "apply_noslip_process",
+                "kratos_module": "KratosMultiphysics.FluidDynamicsApplication",
+                "Parameters": {
+                    "model_part_name": "FluidModelPart.Left"
+                }
+            },
+            {
+                "python_module": "apply_noslip_process",
+                "kratos_module": "KratosMultiphysics.FluidDynamicsApplication",
+                "Parameters": {
+                    "model_part_name": "FluidModelPart.Right"
+                }
+            },
+            {
+                "python_module": "apply_noslip_process",
+                "kratos_module": "KratosMultiphysics.FluidDynamicsApplication",
+                "Parameters": {
+                    "model_part_name": "FluidModelPart.Bottom"
+                }
+            },
+            {
+                "python_module": "assign_vector_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "AssignVectorVariableProcess",
+                "Parameters": {
+                    "model_part_name": "FluidModelPart.Top",
+                    "variable_name": "VELOCITY",
+                    "interval": [
+                        0,
+                        "End"
+                    ],
+                    "constrained": [
+                        true,
+                        true,
+                        true
+                    ],
+                    "value": [
+                        1,
+                        0,
+                        0
+                    ]
+                }
+            },
+            {
+                "python_module": "assign_scalar_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "AssignScalarVariableProcess",
+                "Parameters": {
+                    "model_part_name": "FluidModelPart.TopRightCorner",
+                    "variable_name": "PRESSURE",
+                    "interval": [
+                        0,
+                        "End"
+                    ],
+                    "constrained": true,
+                    "value": 0
+                }
+            }
+        ]
+    },
+    "output_processes": {
+        "gid_output": [],
+        "vtk_output": [
+            {
+                "python_module": "vtk_output_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "VtkOutputProcess",
+                "help": "This process writes postprocessing files for Paraview",
+                "Parameters": {
+                    "model_part_name": "FluidModelPart",
+                    "output_control_type": "step",
+                    "output_interval": 1,
+                    "file_format": "ascii",
+                    "output_precision": 7,
+                    "output_sub_model_parts": false,
+                    "output_path": "vtk_output",
+                    "save_output_files_in_folder": true,
+                    "nodal_solution_step_data_variables": [
+                        "VELOCITY",
+                        "PRESSURE"
+                    ],
+                    "nodal_data_value_variables": [],
+                    "element_data_value_variables": [],
+                    "condition_data_value_variables": [],
+                    "gauss_point_variables_extrapolated_to_nodes": []
+                }
+            }
+        ]
+    },
+    "modelers": [
+        {
+            "name": "Modelers.KratosMultiphysics.ImportMDPAModeler",
+            "parameters": {
+                "input_filename": "mesh",
+                "model_part_name": "FluidModelPart"
+            }
+        }
+    ]
+}
