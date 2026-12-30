@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "producer": {
+    "name": "vscode-mdpa.case-generator",
+    "source": "builtin",
+    "scriptRevision": "b61ded910e7ff96dccfeb99c14db3d6d977b479f0b0e3c06192bd454e93f8d50"
+  },
+  "problemtype": "convectionDiffusion",
+  "sourceMesh": {
+    "name": "mesh.mdpa",
+    "revision": "b6b651bab583b85975f6e557aa7e069bfe8e586a476b93a5d38d66508695a6f0"
+  },
+  "solverMesh": {
+    "name": "mesh.mdpa",
+    "revision": "b6b651bab583b85975f6e557aa7e069bfe8e586a476b93a5d38d66508695a6f0"
+  },
+  "primaryDocument": "ProjectParameters.json",
+  "driverScript": "MainKratos.py",
+  "applications": [
+    "ConvectionDiffusionApplication"
+  ],
+  "settings": {
+    "version": 1,
+    "problemtypeId": "convectionDiffusion",
+    "values": {
+      "problem": {
+        "solverType": "transient",
+        "analysisType": "linear",
+        "startTime": 0,
+        "timeStep": 0.5,
+        "endTime": 200,
+        "convergenceCriterion": "residual_criterion",
+        "residualRelTol": 0.00001,
+        "residualAbsTol": 1e-7,
+        "temperatureRelTol": 0.00001,
+        "temperatureAbsTol": 1e-7,
+        "maxIteration": 10,
+        "lineSearch": false,
+        "linearSolver": "automatic",
+        "linearMaxIteration": 200,
+        "linearTolerance": 1e-7,
+        "preconditioner": "none",
+        "echoLevel": 1,
+        "computeReactions": false
+      }
+    },
+    "assignments": [
+      {
+        "conditionId": "parts",
+        "smpPath": "Domain",
+        "values": {}
+      },
+      {
+        "conditionId": "initialTemperature",
+        "smpPath": "Domain",
+        "values": {
+          "value": 400,
+          "constrained": false
+        }
+      },
+      {
+        "conditionId": "thermalFace",
+        "smpPath": "ConvectiveEnd",
+        "values": {
+          "ambientTemperature": 300,
+          "addConvection": true,
+          "convectionCoefficient": 50,
+          "addRadiation": false
+        }
+      }
+    ],
+    "materials": [
+      {
+        "smpPath": "Domain",
+        "lawId": "thermal",
+        "values": {
+          "DENSITY": 1000,
+          "CONDUCTIVITY": 1,
+          "SPECIFIC_HEAT": 1000
+        }
+      }
+    ],
+    "output": {
+      "format": "ascii",
+      "controlType": "step",
+      "interval": 20,
+      "nodalVariables": [
+        "TEMPERATURE"
+      ]
+    }
+  },
+  "settingsRevision": "d599e8077f08c76dce8cbbc4c9dfec641134437b3194d2fd53493c0e63e03a04",
+  "effectiveParameters": {
+    "analysis_stage": "KratosMultiphysics.ConvectionDiffusionApplication.convection_diffusion_analysis",
+    "problem_data": {
+      "problem_name": "mesh",
+      "parallel_type": "OpenMP",
+      "echo_level": 1,
+      "start_time": 0,
+      "end_time": 200
+    },
+    "solver_settings": {
+      "solver_type": "transient",
+      "analysis_type": "linear",
+      "model_part_name": "ThermalModelPart",
+      "domain_size": 2,
+      "model_import_settings": {
+        "input_type": "mdpa",
+        "input_filename": "mesh"
+      },
+      "material_import_settings": {
+        "materials_filename": "ConvectionDiffusionMaterials.json"
+      },
+      "echo_level": 1,
+      "problem_domain_sub_model_part_list": [
+        "ThermalModelPart.Domain"
+      ],
+      "processes_sub_model_part_list": [
+        "ThermalModelPart.Domain",
+        "ThermalModelPart.ConvectiveEnd"
+      ],
+      "time_stepping": {
+        "time_step": 0.5
+      }
+    },
+    "processes": {
+      "constraints_process_list": [
+        {
+          "python_module": "apply_thermal_face_process",
+          "kratos_module": "KratosMultiphysics.ConvectionDiffusionApplication",
+          "process_name": "ApplyThermalFaceProcess",
+          "Parameters": {
+            "model_part_name": "ThermalModelPart.ConvectiveEnd",
+            "ambient_temperature": 300,
+            "add_ambient_radiation": false,
+            "emissivity": 0,
+            "add_ambient_convection": true,
+            "convection_coefficient": 50
+          }
+        }
+      ],
+      "loads_process_list": [],
+      "list_other_processes": [],
+      "initial_conditions_process_list": [
+        {
+          "python_module": "assign_scalar_variable_process",
+          "kratos_module": "KratosMultiphysics",
+          "process_name": "AssignScalarVariableProcess",
+          "Parameters": {
+            "model_part_name": "ThermalModelPart.Domain",
+            "variable_name": "TEMPERATURE",
+            "interval": [
+              0,
+              0
+            ],
+            "constrained": false,
+            "value": 400
+          }
+        }
+      ]
+    },
+    "output_processes": {
+      "gid_output": [],
+      "vtk_output": [
+        {
+          "python_module": "vtk_output_process",
+          "kratos_module": "KratosMultiphysics",
+          "process_name": "VtkOutputProcess",
+          "help": "This process writes postprocessing files for Paraview",
+          "Parameters": {
+            "model_part_name": "ThermalModelPart",
+            "output_control_type": "step",
+            "output_interval": 20,
+            "file_format": "ascii",
+            "output_precision": 7,
+            "output_sub_model_parts": false,
+            "output_path": "vtk_output",
+            "save_output_files_in_folder": true,
+            "nodal_solution_step_data_variables": [
+              "TEMPERATURE"
+            ],
+            "nodal_data_value_variables": [],
+            "element_data_value_variables": [],
+            "condition_data_value_variables": [],
+            "gauss_point_variables_extrapolated_to_nodes": []
+          }
+        }
+      ]
+    }
+  },
+  "units": {
+    "state": "undeclared",
+    "reason": "This case has no declared unit system. Mesh, material and load values must use consistent units; no conversion was inferred."
+  },
+  "findings": [],
+  "inputs": [
+    {
+      "name": "ProjectParameters.json",
+      "revision": "7de6a9f5705424d68ae983612bd5931dfe9dc696866b3528be66463db2b2686a"
+    },
+    {
+      "name": "ConvectionDiffusionMaterials.json",
+      "revision": "938d22b6599e7fc215743ae09f015bcb636e21fd0ce4be43dd0986fa458749e2"
+    },
+    {
+      "name": "MainKratos.py",
+      "revision": "b61ded910e7ff96dccfeb99c14db3d6d977b479f0b0e3c06192bd454e93f8d50"
+    }
+  ]
+}

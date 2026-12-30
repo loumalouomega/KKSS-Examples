@@ -18,7 +18,27 @@ try {
     const near = (a, b) => Math.abs(a - b) < 1e-4;
     const faces = model.solids.flatMap((s) => s.faceIds);
     if (!model.edgeCount) throw Error(id);
-    if (id === 'shallow_ironing_3D') {
+    if (id === 'pipe_flow') {
+      add('Domain', 'volumes', model.solids[0].id);
+      for (const face of faces) {
+        const [, , z] = await inspect(face);
+        add(near(z, 0) ? 'Inlet' : near(z, 60) ? 'Outlet' : 'Walls', 'surfaces', face);
+      }
+    } else if (id === 'cooling_wall' || id === 'flexible_wall') {
+      const cooling = id === 'cooling_wall';
+      for (const face of faces) {
+        const [, y] = await inspect(face);
+        add(cooling ? 'Domain' : near(y, 125) ? 'Structure' : 'Fluid', 'surfaces', face);
+      }
+      for (let i = 0; i < model.edgeCount; i++) {
+        const edge = 'edge-' + i;
+        const [x, y] = await inspect(edge);
+        if (cooling) add(near(x, 20) ? 'ConvectiveEnd' : 'Insulated', 'lines', edge);
+        else if (near(y, 0)) add(near(x, 500) ? 'Fixed' : 'Walls', 'lines', edge);
+        else if (near(y, 500)) add('Slip', 'lines', edge);
+        else add(near(x, 0) ? 'Inlet' : near(x, 1000) ? 'Outlet' : 'Interface', 'lines', edge);
+      }
+    } else if (id === 'shallow_ironing_3D') {
       for (const solid of model.solids) {
         const centers = await Promise.all(solid.faceIds.map(inspect));
         const base = centers.some(([, y]) => near(y, 0));

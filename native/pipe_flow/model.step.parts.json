@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "source": "model.step",
+  "parts": [
+    {
+      "id": "d946d70e-612e-4b61-8716-63cb51a26ffe",
+      "name": "Domain",
+      "color": "#e6194b",
+      "volumes": [
+        "solid-0"
+      ],
+      "surfaces": [],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "d73148b5-4fad-4143-932e-791cfc6d0320",
+      "name": "Walls",
+      "color": "#3cb44b",
+      "volumes": [],
+      "surfaces": [
+        "face-0"
+      ],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "a225d051-a9f1-4324-bb8b-d431ce84b48f",
+      "name": "Outlet",
+      "color": "#4363d8",
+      "volumes": [],
+      "surfaces": [
+        "face-1"
+      ],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "3e7630b6-4b1a-4dee-9848-5a7faf8ba9af",
+      "name": "Inlet",
+      "color": "#f58231",
+      "volumes": [],
+      "surfaces": [
+        "face-2"
+      ],
+      "lines": [],
+      "points": []
+    }
+  ]
+}

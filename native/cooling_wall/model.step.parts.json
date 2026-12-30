@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "source": "model.step",
+  "parts": [
+    {
+      "id": "384bdd36-a0ec-40df-baea-76c4ca5220a0",
+      "name": "Domain",
+      "color": "#e6194b",
+      "volumes": [],
+      "surfaces": [
+        "face-0"
+      ],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "052df7d0-6eb7-4d67-a4b7-c4192ece05f1",
+      "name": "Insulated",
+      "color": "#3cb44b",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [
+        "edge-0",
+        "edge-2",
+        "edge-3"
+      ],
+      "points": []
+    },
+    {
+      "id": "8e73c201-2300-4276-afdf-bfa93ce4e79a",
+      "name": "ConvectiveEnd",
+      "color": "#4363d8",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [
+        "edge-1"
+      ],
+      "points": []
+    }
+  ]
+}
