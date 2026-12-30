@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "source": "model.step",
+  "parts": [
+    {
+      "id": "836a6643-9ba5-4cc3-bbd8-057815953f53",
+      "name": "Fluid",
+      "color": "#e6194b",
+      "volumes": [],
+      "surfaces": [
+        "face-0"
+      ],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "eaf96ab3-293b-4f6f-b4a7-91dc28176e3e",
+      "name": "Structure",
+      "color": "#3cb44b",
+      "volumes": [],
+      "surfaces": [
+        "face-1"
+      ],
+      "lines": [],
+      "points": []
+    },
+    {
+      "id": "cc4c923f-4576-4257-ab99-5a4f24793018",
+      "name": "Walls",
+      "color": "#4363d8",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [
+        "edge-0",
+        "edge-4"
+      ],
+      "points": []
+    },
+    {
+      "id": "d3e5144a-9e98-4cd5-bf5d-2ebaa4f7f7e6",
+      "name": "Interface",
+      "color": "#f58231",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [
+        "edge-1",
+        "edge-2",
+        "edge-3",
+        "edge-8",
+        "edge-9",
+        "edge-10"
+      ],
+      "points": []
+    },
+    {
+      "id": "2c4d2574-57bd-4160-8f92-c40766106e77",
+      "name": "Outlet",
+      "color": "#911eb4",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [
+        "edge-5"
+      ],
+      "points": []
+    },
+    {
+      "id": "a09d0c0c-f6cf-4765-8447-7821a46a1e38",
+      "name": "Slip",
+      "color": "#42d4f4",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [
+        "edge-6"
+      ],
+      "points": []
+    },
+    {
+      "id": "13db756a-ceff-4e68-93f8-390ab180a3ed",
+      "name": "Inlet",
+      "color": "#f032e6",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [
+        "edge-7"
+      ],
+      "points": []
+    },
+    {
+      "id": "856129aa-9d83-4528-a25f-087db88ff259",
+      "name": "Fixed",
+      "color": "#bfef45",
+      "volumes": [],
+      "surfaces": [],
+      "lines": [
+        "edge-11"
+      ],
+      "points": []
+    }
+  ]
+}

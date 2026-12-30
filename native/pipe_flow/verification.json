@@ -1,0 +1,25 @@
+{
+  "case": "pipe_flow",
+  "title": "Pressure-driven pipe startup",
+  "family": "Fluid dynamics",
+  "kratos": "10.4.3",
+  "steps": 24,
+  "frames": 24,
+  "scope": "Final frame checks described in README.md",
+  "observations": {
+    "inlet_m3_s": 8.430365828570166e-06,
+    "outlet_m3_s": 8.431728019142532e-06
+  },
+  "files": {
+    "FluidMaterials.json": "e3f683a7a8f565943d281bf1684d884872ae5aa40f3be8b6538997454745ea4d",
+    "MainKratos.py": "ab9f088042c0cd8bbb9cf9f8f71ce34bf28defb1d1086ea6d4bcc7f9fc34ff27",
+    "ProjectParameters.json": "8907f68efbe6a35a1f1fdd9d247519a9ca0f1778f16ea92e315f177a3478bac1",
+    "README.md": "e8f98dcc94b7e6a08e1988937c65c2efd1edcc05243d5238d0a307d218267a68",
+    "kkss-preparation-v1.json": "ba86dbe0f1398d0b194126bc1ec105016f7f037d340809e9379bd0929df674ff",
+    "mesh.kratoscase.json": "4572c2160435ba2a0e25f500e6b25ffd2b76f5f10fd129e040df6f379b296459",
+    "mesh.mdpa": "1ea5f95a0fc26979e30e449141f2b0d0d8a3773bcd8aa93ce13e45176d85f9c4",
+    "model.step": "55ef08cc76e43e5d5dda126a171ef8ba62bfc10d06e165015189addc173e79ee",
+    "model.step.parts.json": "0db5bde68ebeb003ee53eab55fc176d7dd359a7d77b0449e5ceddc2d4cd880c6",
+    "result.png": "9c3526a0abafc8f1e937b14c155824d949f801b8e3aa48cad9460ae07869cae8"
+  }
+}

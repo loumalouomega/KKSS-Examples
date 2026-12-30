@@ -14,6 +14,7 @@ from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeWire as Wire
 from OCP.BRepCheck import BRepCheck_Analyzer
 from OCP.BRepPrimAPI import (
     BRepPrimAPI_MakeBox,
+    BRepPrimAPI_MakeCylinder,
     BRepPrimAPI_MakePrism,
     BRepPrimAPI_MakeSphere,
 )
@@ -94,6 +95,18 @@ def prism(face, depth):
 
 
 def geometry(name, text):
+    if name == "cooling_wall":
+        return Face(rectangle(0.02, 0.02)).Face()
+    if name == "pipe_flow":
+        return BRepPrimAPI_MakeCylinder(30, 60).Shape()
+    if name == "flexible_wall":
+        result = TopoDS_Compound()
+        builder = BRep_Builder()
+        builder.MakeCompound(result)
+        wall = [(0.49, 0), (0.49, 0.25), (0.51, 0.25), (0.51, 0)]
+        builder.Add(result, Face(polygon((0, 0), *wall, (1, 0), (1, 0.5), (0, 0.5))).Face())
+        builder.Add(result, Face(polygon(*reversed(wall))).Face())
+        return result
     if name == "backward_step":
         return Face(polygon((0, 0.2), (5, 0.2), (5, 0), (10, 0), (10, 1), (0, 1))).Face()
     if name == "fluid_pumping_2D":

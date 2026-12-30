@@ -1,0 +1,28 @@
+{
+  "case": "flexible_wall",
+  "title": "Flexible wall in a channel",
+  "family": "Coupled and free-surface multiphysics",
+  "kratos": "10.4.3",
+  "steps": 20,
+  "frames": 20,
+  "scope": "Final frame checks described in README.md",
+  "observations": {
+    "tip_x_m": 0.00034545315,
+    "max_interface_gap_m": 2.0943721350337627e-08
+  },
+  "files": {
+    "FluidMaterials.json": "cce8d2c0d3df036bd81bcb2737e6ed861864ca3fae2ed895de64c183a6f2457b",
+    "MainKratos.py": "dfe8caf08bc3b5065c7c9a850040e3a011b0509da31bbcfdadaaf453d985e33c",
+    "ProjectParameters.json": "ce2cc233cfda1ad87fb50b01927fe6c69489ad4e4f39e73ca389d3e73a7e6302",
+    "README.md": "4bdf62d1b16ff4ccb7f869f6c0f4a37be78195c8984a54425cdf34280c327b0d",
+    "StructuralMaterials.json": "a3251c4c21804c455c380e7e84df53c05ce45b40f0516a886287a80824e438bf",
+    "kkss-preparation-v1.json": "f6eca8ae054a7e37589b1b3ffe2b2cff53ea556f6fa245394fd0f95350678b82",
+    "mesh.kratoscase.json": "8c13c101ac64af746791676bde6bbce6e863117353060ff27dc5ce395504f09a",
+    "mesh.mdpa": "a4c2efed34f40efd05eaee18fba75bfffbb2d88fbbbdac99e46418929ef5439d",
+    "mesh_Fluid.mdpa": "dafc0dcfb1885b91dc96261bf0a5c7900e075c9fbabe4db1171072f4351abc60",
+    "mesh_Structural.mdpa": "05be6e8c711482d96695f695e74ad7fed9138140769dd6db0581a300cc87e74e",
+    "model.step": "388440adc7be703f10ffac9c8fc9e1ad4d1622223204fb1392f5d4eeddc33e4d",
+    "model.step.parts.json": "a6231c514191b23ab78d69f7039a0f9f55846ebe46e7d3ad937bc6ddfac57692",
+    "result.png": "745a9ca620ed2f1ab49ac8589621dadbf7888a417d0bec1d8f6469e3380ec07d"
+  }
+}

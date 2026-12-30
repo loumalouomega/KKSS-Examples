@@ -1,0 +1,25 @@
+{
+  "case": "cooling_wall",
+  "title": "Transient wall cooling",
+  "family": "Heat transfer and convection",
+  "kratos": "10.4.3",
+  "steps": 400,
+  "frames": 20,
+  "scope": "Final frame checks described in README.md",
+  "observations": {
+    "surface_flux_W_m2": 2524.9640625233997,
+    "heat_removed_J_m2": 637924.8041666676
+  },
+  "files": {
+    "ConvectionDiffusionMaterials.json": "938d22b6599e7fc215743ae09f015bcb636e21fd0ce4be43dd0986fa458749e2",
+    "MainKratos.py": "b61ded910e7ff96dccfeb99c14db3d6d977b479f0b0e3c06192bd454e93f8d50",
+    "ProjectParameters.json": "7de6a9f5705424d68ae983612bd5931dfe9dc696866b3528be66463db2b2686a",
+    "README.md": "253195427ffa684fd274a1b21de71647c63e2aa1fd9f1f39522d81c4df1755a7",
+    "kkss-preparation-v1.json": "357c5a6ba0166cba4c3b4a88a61a798917613dbdebde15c677eb328a84228b51",
+    "mesh.kratoscase.json": "87ee38729f430eaddaac109d452426f521e9518c6d561d9fe7d9955bc0c281d5",
+    "mesh.mdpa": "b6b651bab583b85975f6e557aa7e069bfe8e586a476b93a5d38d66508695a6f0",
+    "model.step": "44df6c127d68fb4b729f745588906540dfbcd4c5c88fe2df579eac15db193d4f",
+    "model.step.parts.json": "9e2d61415f72a19cfd775c5739b90400592983ae7764e61f5bdf4724ecab137e",
+    "result.png": "2b9f806aa61fba1de14542dce6ee821aa9bf43bdf038bbcf3b6f894e9c1989e5"
+  }
+}

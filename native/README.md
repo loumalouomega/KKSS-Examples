@@ -1,8 +1,16 @@
 # Kratos examples in KKSS
 
-These 31 solver-tested projects cover the [12 archived Kratos examples](../examples/kratos-upstream/), three contact benchmarks, two nonlinear structural benchmarks, four flow benchmarks, seven Timoshenko beam tutorials and two industrial portal projects. Press fit has separate planar and solid models. Start with the [beam frequencies](beam_eigenvalue_analysis/) for a quick solve with an analytical check.
+These 34 solver-tested projects cover the [12 archived Kratos examples](../examples/kratos-upstream/), three contact benchmarks, two nonlinear structural benchmarks, four flow benchmarks, seven Timoshenko beam tutorials, two industrial portal projects and three transient examples. Press fit has separate planar and solid models. Start with the [beam frequencies](beam_eigenvalue_analysis/) for a quick solve with an analytical check.
 
 Compare the [interior portal](industrial_portal_2d/) and [braced hall](industrial_hall_3d/) under snow and wind. Both include editable recipes and serviceability checks.
+
+## Transient examples
+
+| [Wall cooling](cooling_wall/) | [Pipe startup](pipe_flow/) | [Flexible wall](flexible_wall/) |
+| --- | --- | --- |
+| [![Temperature](cooling_wall/result.png)](cooling_wall/) | [![Axial flow](pipe_flow/result.png)](pipe_flow/) | [![Flow around the wall](flexible_wall/result.png)](flexible_wall/) |
+
+Run `python native/tools/verify_transport.py` from the repository root with the applications listed in each project. The script uses the analytical solutions and VTK reader from [KKSS](https://github.com/loumalouomega/KKSS/tree/ed5216969b041dead97a2847dbfdeec2bb5bb961/tools/tutorials). Set `KKSS_ROOT` if the checkout is outside `../KKSS`. Each solve runs in a temporary directory. Add `--write` to refresh the reports before exporting the catalog.
 
 ## Vectorized CFD
 
@@ -30,6 +38,9 @@ The table gives solver steps and VTK files from Kratos 10.4.3 on Python 3.12. Ch
 
 | Project | Steps | VTK files | Observation |
 | --- | ---: | ---: | --- |
+| [Wall cooling](cooling_wall/) | 400 | 20 | Heat removed 637.9 kJ/m² |
+| [Pipe startup](pipe_flow/) | 24 | 24 | Outlet flow 8.432 mL/s |
+| [Flexible wall](flexible_wall/) | 20 | 20 | Horizontal tip displacement 0.345 mm |
 | [Cantilever modes](beam_eigenvalue_analysis/) | 1 | 20 | First mode 0.559591 Hz |
 | [Nonlinear cantilever](beam_nonlinear_cantilever/) | 2,001 | 20 | Minimum displacement component −0.001270 |
 | [Bathe and Bolourchi cantilever](beam_nonlinear_cantilever3D_bathe/) | 60 | 20 | Tip Z displacement 53.500 |
