@@ -63,7 +63,7 @@ Verified with Python 3.12.14, Kratos 10.4.3, 2 OpenMP threads: 5632 nodes and 10
 | `delivered_area_m2` | 0.4042855 |  |
 | `fluid_area_change_m2` | 1.898079e-8 |  |
 | `tip_ux_peak_m` | 0.0779333 |  |
-| `tip_ux_peak_time_s` | 8.5 |  |
+| `tip_ux_peak_time_s` | 9 |  |
 | `tip_ux_final_m` | 0.05805311 |  |
 | `tip_ux_peak_m_minimum` | 0.0779333 | ≥ 0.03 |
 | `tip_ux_peak_vs_published_error_m` | 0.005066696 | ≤ 0.02 |
