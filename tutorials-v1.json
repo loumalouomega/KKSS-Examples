@@ -4468,7 +4468,7 @@
       "id": "vectorized_cavity_gpu",
       "title": "Vectorized CFD · Lid-driven cavity (GPU)",
       "family": "Fluid dynamics",
-      "bytes": 51372,
+      "bytes": 254266,
       "mesh": "mesh.mdpa",
       "files": [
         {
@@ -4488,8 +4488,8 @@
         },
         {
           "name": "README.md",
-          "bytes": 2755,
-          "sha256": "1f8e18c60744a42717c547273829823701ff709c6a60805a3d1c728a79afca4f"
+          "bytes": 3304,
+          "sha256": "7b53623ce29a95173c5a6d8f886c8adf9df7bfaaa03e8db4003dc1f3cb74970d"
         },
         {
           "name": "mesh.kratoscase.json",
@@ -4512,9 +4512,19 @@
           "sha256": "95338ed801a9ccdcfdc4876bde3e7143beb33725d9c99497a6f84134c2224f79"
         },
         {
+          "name": "pressure.png",
+          "bytes": 97913,
+          "sha256": "ed619bb37fa4dfd5e22b2eb39aac5acde51a8054ddbe84c8bc2232e854720eb3"
+        },
+        {
+          "name": "velocity.png",
+          "bytes": 104256,
+          "sha256": "c9f7831a24830e604a35ceeda0bbeb3a39ea8902a46bc9c5170d419029d2aac1"
+        },
+        {
           "name": "verification.json",
-          "bytes": 962,
-          "sha256": "9d36686985906c186058d8c567e4e9366ca57ac13c0715bc8ab8bb64b9efaf98"
+          "bytes": 1138,
+          "sha256": "fed099ae0df6eae181a7ae5d3dd728c221b1f1505204261bc5ebf3ab2272498a"
         },
         {
           "name": "LICENSE",
@@ -4535,7 +4545,7 @@
       "id": "vectorized_cavity_openmp",
       "title": "Vectorized CFD · Lid-driven cavity (OpenMP)",
       "family": "Fluid dynamics",
-      "bytes": 51313,
+      "bytes": 255067,
       "mesh": "mesh.mdpa",
       "files": [
         {
@@ -4555,8 +4565,8 @@
         },
         {
           "name": "README.md",
-          "bytes": 2684,
-          "sha256": "17043db9727be229cfd92bc51438eb168ca5b8a4769bba9a5e59f667564c900e"
+          "bytes": 3242,
+          "sha256": "e0e19fc8a5e6c574af5ee15854cec583353635ad6a4f26e2d4abaf1f1ca3e5c1"
         },
         {
           "name": "mesh.kratoscase.json",
@@ -4579,9 +4589,19 @@
           "sha256": "95338ed801a9ccdcfdc4876bde3e7143beb33725d9c99497a6f84134c2224f79"
         },
         {
+          "name": "pressure.png",
+          "bytes": 98455,
+          "sha256": "afc84ff7b45db51aab6aaa9501b04b49e6c29c7e0a5c947e1ae67ca80593daa4"
+        },
+        {
+          "name": "velocity.png",
+          "bytes": 104565,
+          "sha256": "227c7414f71ae2466fd15cb27a2cfbe6fa269891c07c654d84d47d3744521960"
+        },
+        {
           "name": "verification.json",
-          "bytes": 968,
-          "sha256": "ed592b4255d8bcbc7dea92ab0fdd926c48240c621704650a1e9fc212995a7071"
+          "bytes": 1144,
+          "sha256": "fb594e9f0129d26c8dc1620081de21baaa584f28dcbeeb9b549a21ac4609c411"
         },
         {
           "name": "LICENSE",

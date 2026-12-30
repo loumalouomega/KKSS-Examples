@@ -8,6 +8,12 @@ Compare the [interior portal](industrial_portal_2d/) and [braced hall](industria
 
 Compare the [GPU](vectorized_cavity_gpu/) and [OpenMP](vectorized_cavity_openmp/) versions of the same Re = 100 lid-driven cavity. These two additional projects require a Kratos build with the vectorized CFD stage. Their inputs are checked separately from the solver runs below. Each README includes the upstream centre velocity and pressure at 5 s.
 
+| [GPU velocity](vectorized_cavity_gpu/) | [OpenMP pressure](vectorized_cavity_openmp/) |
+| --- | --- |
+| [![GPU velocity at 5 s](vectorized_cavity_gpu/velocity.png)](vectorized_cavity_gpu/) | [![OpenMP pressure at 5 s](vectorized_cavity_openmp/pressure.png)](vectorized_cavity_openmp/) |
+
+KKSS displays the upstream Kratos reference fields at 5 s. Open either case for both views.
+
 To regenerate both cases, run `npm run mesh:stage` and `npm run build:tests --prefix mesh-host` in the sibling KKSS checkout. Then run `node native/tools/vectorized-cavity.mjs` here and refresh the download index with the KKSS examples exporter.
 
 ## Open a project

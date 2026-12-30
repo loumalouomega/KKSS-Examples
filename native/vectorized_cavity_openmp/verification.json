@@ -5,9 +5,11 @@
   "scope": "Case round trip and matched backend inputs only. No local vectorized solve.",
   "files": {
     "mesh.mdpa": "a3472088b73cb5696face4f90b4fa5ea84b237fd80336b666ced6262fe2cb659",
-    "README.md": "17043db9727be229cfd92bc51438eb168ca5b8a4769bba9a5e59f667564c900e",
+    "README.md": "e0e19fc8a5e6c574af5ee15854cec583353635ad6a4f26e2d4abaf1f1ca3e5c1",
     "model.step": "2427a75615433f2cfa2069da6ddf452d9249f67ef74523472509fadd9c522e57",
     "model.step.parts.json": "95338ed801a9ccdcfdc4876bde3e7143beb33725d9c99497a6f84134c2224f79",
+    "velocity.png": "227c7414f71ae2466fd15cb27a2cfbe6fa269891c07c654d84d47d3744521960",
+    "pressure.png": "afc84ff7b45db51aab6aaa9501b04b49e6c29c7e0a5c947e1ae67ca80593daa4",
     "mesh.kratoscase.json": "41dc1e4b3e8ec0b0d8cf0b941b6b167281bc309ae1ac305f764d8b65a0a9f2c8",
     "ProjectParameters.json": "b3a8d9329fde4b5962320a5b6bf323ed2258e2075feea639be5381a2dc7eac93",
     "FluidMaterials.json": "4a2ba0282c886c26cd71e9339496e6f9c0426b12c9af8f46517ec0a7271b86d2",

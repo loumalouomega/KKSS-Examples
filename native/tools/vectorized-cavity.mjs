@@ -47,14 +47,14 @@ for (const backend of ['gpu', 'OpenMP']) {
   baseline = inputs;
 
   const files = {};
+  for (const name of ['mesh.mdpa', 'README.md', 'model.step', 'model.step.parts.json', 'velocity.png', 'pressure.png']) {
+    files[name] = createHash('sha256').update(readFileSync(dir + name)).digest('hex');
+  }
   for (const [name, data] of Object.entries({
-    'mesh.mdpa': mesh, 'README.md': readFileSync(dir + 'README.md'),
-    "model.step": readFileSync(dir + "model.step"),
-    "model.step.parts.json": readFileSync(dir + "model.step.parts.json"),
     'mesh.kratoscase.json': sidecar, 'ProjectParameters.json': g.projectParameters,
     [g.materialsFileName]: g.materials, 'MainKratos.py': g.mainScript,
   })) {
-    if (name !== 'mesh.mdpa' && name !== 'README.md') writeFileSync(dir + name, data);
+    writeFileSync(dir + name, data);
     files[name] = createHash('sha256').update(data).digest('hex');
   }
   writeFileSync(dir + 'verification.json', JSON.stringify({

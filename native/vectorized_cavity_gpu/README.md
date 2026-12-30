@@ -2,6 +2,18 @@
 
 Follow the clockwise recirculation driven by a lid moving right at 1 m/s. The square is 1 m wide. Density is 1 kg/m³ and dynamic viscosity is 0.01 Pa·s, giving Re = 100. Use this small mesh to check solver setup. For the CAD view, open `model.step` to inspect the 1000 mm square and named edges. The mesh uses metres.
 
+## KKSS screenshots at 5 s
+
+These views use the upstream GPU float32 reference linked below. The reference fields were mapped to this mesh by node ID and opened in KKSS as VTK data.
+
+![Velocity magnitude and direction in the GPU reference](velocity.png)
+
+The red band follows the lid moving to the right at 1 m/s. The centre velocity is much smaller. Check its horizontal sign against the reference below.
+
+![Pressure distribution in the GPU reference](pressure.png)
+
+Pressure rises toward the upper right corner, where the gauge is fixed at zero.
+
 ## Run
 
 Use a matching Kratos core and FluidDynamicsApplication with [VectorizedCFDStage](https://github.com/KratosMultiphysics/Kratos/pull/14412) and the geometry normals tensor adaptor, plus NumPy and SciPy. Kratos 10.4.3 lacks this stage. Install CUDA-compatible CuPy and PyAMG in the solver environment and make a CUDA device visible. GPU execution has no automatic CPU fallback.
