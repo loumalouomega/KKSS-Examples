@@ -1271,7 +1271,7 @@
       "id": "fsi",
       "title": "Fluid-structure interaction (Mok benchmark)",
       "family": "Coupled and free-surface multiphysics",
-      "bytes": 1696854,
+      "bytes": 1696850,
       "mesh": "mesh.mdpa",
       "files": [
         {
@@ -1351,13 +1351,13 @@
         },
         {
           "name": "verification.json",
-          "sha256": "8b9a06895d717ce02c07fb5d523b2ea3e7ffa20974fc3b6371c5a2ee3b7f983e",
-          "bytes": 2976
+          "sha256": "7b6a1988834e51df0fc98c829ba4fd4ebc43a418b62cbd1b61d21636470376c1",
+          "bytes": 2974
         },
         {
           "name": "README.md",
-          "sha256": "78f04d8aaa446e5de4e4a6001a43f7cf2147ff86aa6801f3c9985f8726e95232",
-          "bytes": 7691
+          "sha256": "2e35451c45701d395d61660c98291e7d2be4b192f8b7fc081cb3d6cbddfc1bc0",
+          "bytes": 7689
         }
       ]
     },
