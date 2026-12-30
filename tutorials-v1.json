@@ -4462,6 +4462,160 @@
           "shared": true
         }
       ]
+    },
+    {
+      "folder": "native",
+      "id": "vectorized_cavity_gpu",
+      "title": "Vectorized CFD · Lid-driven cavity (GPU)",
+      "family": "Fluid dynamics",
+      "bytes": 254266,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": "FluidMaterials.json",
+          "bytes": 440,
+          "sha256": "4a2ba0282c886c26cd71e9339496e6f9c0426b12c9af8f46517ec0a7271b86d2"
+        },
+        {
+          "name": "MainKratos.py",
+          "bytes": 13981,
+          "sha256": "3752961ab9f082513a47fa0dc44d00397beb83686c50961eb23bd6be97d9923e"
+        },
+        {
+          "name": "ProjectParameters.json",
+          "bytes": 4719,
+          "sha256": "adb5540c8bacac8c605b8469ff7dbc8862165d63196ef2d47a5fde51764fd12d"
+        },
+        {
+          "name": "README.md",
+          "bytes": 3304,
+          "sha256": "7b53623ce29a95173c5a6d8f886c8adf9df7bfaaa03e8db4003dc1f3cb74970d"
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "bytes": 2625,
+          "sha256": "1461bc21f6b6f85654e29adcc55754d46aaf395e8ee2a711fc788a7bb92540c4"
+        },
+        {
+          "name": "mesh.mdpa",
+          "bytes": 17588,
+          "sha256": "a3472088b73cb5696face4f90b4fa5ea84b237fd80336b666ced6262fe2cb659"
+        },
+        {
+          "name": "model.step",
+          "bytes": 4562,
+          "sha256": "2427a75615433f2cfa2069da6ddf452d9249f67ef74523472509fadd9c522e57"
+        },
+        {
+          "name": "model.step.parts.json",
+          "bytes": 1156,
+          "sha256": "95338ed801a9ccdcfdc4876bde3e7143beb33725d9c99497a6f84134c2224f79"
+        },
+        {
+          "name": "pressure.png",
+          "bytes": 97913,
+          "sha256": "ed619bb37fa4dfd5e22b2eb39aac5acde51a8054ddbe84c8bc2232e854720eb3"
+        },
+        {
+          "name": "velocity.png",
+          "bytes": 104256,
+          "sha256": "c9f7831a24830e604a35ceeda0bbeb3a39ea8902a46bc9c5170d419029d2aac1"
+        },
+        {
+          "name": "verification.json",
+          "bytes": 1138,
+          "sha256": "fed099ae0df6eae181a7ae5d3dd728c221b1f1505204261bc5ebf3ab2272498a"
+        },
+        {
+          "name": "LICENSE",
+          "bytes": 1721,
+          "sha256": "192f1bb016fe6e64589f29175f79f22f7cd568444cb314207baa16472cbb6569",
+          "shared": true
+        },
+        {
+          "name": "NOTICE.md",
+          "bytes": 863,
+          "sha256": "75548e3d5710c332d917fc87e05e016b42db6f1b5b522feca26157aa89620e7e",
+          "shared": true
+        }
+      ]
+    },
+    {
+      "folder": "native",
+      "id": "vectorized_cavity_openmp",
+      "title": "Vectorized CFD · Lid-driven cavity (OpenMP)",
+      "family": "Fluid dynamics",
+      "bytes": 255067,
+      "mesh": "mesh.mdpa",
+      "files": [
+        {
+          "name": "FluidMaterials.json",
+          "bytes": 440,
+          "sha256": "4a2ba0282c886c26cd71e9339496e6f9c0426b12c9af8f46517ec0a7271b86d2"
+        },
+        {
+          "name": "MainKratos.py",
+          "bytes": 13981,
+          "sha256": "3752961ab9f082513a47fa0dc44d00397beb83686c50961eb23bd6be97d9923e"
+        },
+        {
+          "name": "ProjectParameters.json",
+          "bytes": 4722,
+          "sha256": "b3a8d9329fde4b5962320a5b6bf323ed2258e2075feea639be5381a2dc7eac93"
+        },
+        {
+          "name": "README.md",
+          "bytes": 3242,
+          "sha256": "e0e19fc8a5e6c574af5ee15854cec583353635ad6a4f26e2d4abaf1f1ca3e5c1"
+        },
+        {
+          "name": "mesh.kratoscase.json",
+          "bytes": 2628,
+          "sha256": "41dc1e4b3e8ec0b0d8cf0b941b6b167281bc309ae1ac305f764d8b65a0a9f2c8"
+        },
+        {
+          "name": "mesh.mdpa",
+          "bytes": 17588,
+          "sha256": "a3472088b73cb5696face4f90b4fa5ea84b237fd80336b666ced6262fe2cb659"
+        },
+        {
+          "name": "model.step",
+          "bytes": 4562,
+          "sha256": "2427a75615433f2cfa2069da6ddf452d9249f67ef74523472509fadd9c522e57"
+        },
+        {
+          "name": "model.step.parts.json",
+          "bytes": 1156,
+          "sha256": "95338ed801a9ccdcfdc4876bde3e7143beb33725d9c99497a6f84134c2224f79"
+        },
+        {
+          "name": "pressure.png",
+          "bytes": 98455,
+          "sha256": "afc84ff7b45db51aab6aaa9501b04b49e6c29c7e0a5c947e1ae67ca80593daa4"
+        },
+        {
+          "name": "velocity.png",
+          "bytes": 104565,
+          "sha256": "227c7414f71ae2466fd15cb27a2cfbe6fa269891c07c654d84d47d3744521960"
+        },
+        {
+          "name": "verification.json",
+          "bytes": 1144,
+          "sha256": "fb594e9f0129d26c8dc1620081de21baaa584f28dcbeeb9b549a21ac4609c411"
+        },
+        {
+          "name": "LICENSE",
+          "bytes": 1721,
+          "sha256": "192f1bb016fe6e64589f29175f79f22f7cd568444cb314207baa16472cbb6569",
+          "shared": true
+        },
+        {
+          "name": "NOTICE.md",
+          "bytes": 863,
+          "sha256": "75548e3d5710c332d917fc87e05e016b42db6f1b5b522feca26157aa89620e7e",
+          "shared": true
+        }
+      ]
     }
   ]
 }

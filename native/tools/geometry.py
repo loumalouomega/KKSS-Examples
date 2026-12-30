@@ -221,6 +221,8 @@ def geometry(name, text):
         "undrained_soil_column_2D": (1, 30),
         "consolidation_2D": (1, 1),
         "low_mach_thermally_driven_cavity": (1, 1),
+        "vectorized_cavity_gpu": (1, 1),
+        "vectorized_cavity_openmp": (1, 1),
     }[name]
     return Face(rectangle(w, h)).Face()
 
