@@ -47,6 +47,7 @@ Also kept under `benchmarks/`: the input files only, with the expected answer in
 - [Heated wire](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/heated-wire) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/heated-wire.zip) · [Expected answer](https://loumalouomega.github.io/KKSS/guide/tutorial-heated-wire)
 - [MBB beam](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/mbb-beam) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/mbb-beam.zip) · [Expected answer](https://loumalouomega.github.io/KKSS/guide/tutorial-mbb-beam)
 - [Stepped shaft](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/stepped-shaft) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/stepped-shaft.zip) · [Expected answer](https://loumalouomega.github.io/KKSS/guide/tutorial-stepped-shaft)
+- [Ball on a plate](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/ball-on-plate) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/ball-on-plate.zip) · [Expected answer](https://loumalouomega.github.io/KKSS/guide/tutorial-ball-on-plate)
 
 ## Tutorial cases
 
