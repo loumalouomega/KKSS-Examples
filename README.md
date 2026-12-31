@@ -41,6 +41,8 @@ Also kept under `benchmarks/`: the input files only, with the expected answer in
 - [Clamped square plate](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/clamped-plate) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/clamped-plate.zip) · [Expected answer](https://loumalouomega.github.io/KKSS/guide/tutorial-clamped-plate)
 - [Pressurised thick pipe](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/pressurised-pipe) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/pressurised-pipe.zip) · [Expected answer](https://loumalouomega.github.io/KKSS/guide/tutorial-pressurised-pipe)
 - [Twisted elliptical bar](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/elliptical-bar) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/elliptical-bar.zip) · [Expected answer](https://loumalouomega.github.io/KKSS/guide/tutorial-elliptical-bar)
+- [Buckling column](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/buckling-column) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/buckling-column.zip) · [Expected answer](https://loumalouomega.github.io/KKSS/guide/tutorial-buckling-column)
+- [Vibrating bar under load](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/loaded-bar) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/loaded-bar.zip) · [Expected answer](https://loumalouomega.github.io/KKSS/guide/tutorial-loaded-bar)
 
 ## Tutorial cases
 
