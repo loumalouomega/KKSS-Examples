@@ -99,7 +99,7 @@ Begin Nodes
 98 0.96875 0.1 0
 99 1 0.1 0
 End Nodes
-Begin Elements Element3D4N
+Begin Elements MITCThickShellCorotationalElement3D4N
 1 0 1 2 35 34
 2 0 2 3 36 35
 3 0 3 4 37 36
