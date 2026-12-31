@@ -1,0 +1,214 @@
+{
+  "version": 1,
+  "problemtypeId": "optimization",
+  "values": {
+    "problem": {
+      "solverType": "static",
+      "analysisType": "linear",
+      "elementBase": "SmallDisplacementElement",
+      "schemeType": "bossak",
+      "timeIntegration": "implicit",
+      "explicitScheme": "central_differences",
+      "harmonicType": "modal",
+      "harmonicDamping": false,
+      "harmonicAssembleDamping": false,
+      "startTime": 0,
+      "timeStep": 0.1,
+      "endTime": 1,
+      "timeStepTable": 0,
+      "loadSteps": 0,
+      "loadStepCuts": false,
+      "convergenceCriterion": "residual_criterion",
+      "residualRelTol": 0.0001,
+      "residualAbsTol": 1e-9,
+      "displacementRelTol": 0.0001,
+      "displacementAbsTol": 1e-9,
+      "maxIteration": 10,
+      "lineSearch": false,
+      "useOldStiffness": false,
+      "rayleighAlpha": 0,
+      "rayleighBeta": 0,
+      "eigenCount": 5,
+      "eigenMaxIteration": 1000,
+      "eigenTolerance": 0.000001,
+      "eigenSolver": "eigen_eigensystem",
+      "eigenShift": 1000000,
+      "eigenModalDecomposition": false,
+      "eigenNormalizeEigenvectors": false,
+      "linearSolver": "automatic",
+      "linearMaxIteration": 200,
+      "linearTolerance": 1e-7,
+      "preconditioner": "none",
+      "echoLevel": 1
+    },
+    "algorithm": {
+      "objectiveResponse": "strain_energy",
+      "objectiveType": "minimization",
+      "objectiveScaling": 1,
+      "algorithmType": "algorithm_relaxed_gradient_projection",
+      "maxIter": 200,
+      "eta": 0.9,
+      "adamBeta1": 0.9,
+      "adamBeta2": 0.999,
+      "adamEpsilon": 1e-8,
+      "correctionSize": 0,
+      "historySize": 20,
+      "maxInnerIter": 20,
+      "bufferUpdateFactor": 0.1,
+      "lsType": "const_step",
+      "initStep": 0.05,
+      "maxStep": 0.1,
+      "gradientScaling": "inf_norm",
+      "convCriterion": "none",
+      "convTolerance": 0.000001,
+      "convTrackedIter": 5,
+      "convTargetValue": 0,
+      "convScalingFactor": 0.001,
+      "convMinimumIter": 100,
+      "convPatienceIter": 50,
+      "summaryFile": "summary.csv",
+      "writeDesignFields": true,
+      "designFieldsFormat": "binary",
+      "optimizationEchoLevel": 0
+    }
+  },
+  "assignments": [
+    {
+      "conditionId": "parts",
+      "smpPath": "Beam",
+      "values": {}
+    },
+    {
+      "conditionId": "displacement",
+      "smpPath": "Symmetry",
+      "values": {
+        "value": [
+          0,
+          null,
+          null
+        ],
+        "constrained": true
+      }
+    },
+    {
+      "conditionId": "displacement",
+      "smpPath": "Roller",
+      "values": {
+        "value": [
+          null,
+          0,
+          null
+        ],
+        "constrained": true
+      }
+    },
+    {
+      "conditionId": "pointLoad",
+      "smpPath": "Load",
+      "values": {
+        "modulus": 1,
+        "direction": [
+          0,
+          -1,
+          0
+        ]
+      }
+    }
+  ],
+  "materials": [
+    {
+      "smpPath": "Beam",
+      "lawId": "linear_elastic_plane_stress",
+      "values": {
+        "DENSITY": 0.5,
+        "YOUNG_MODULUS": 1,
+        "POISSON_RATIO": 0.3,
+        "THICKNESS": 1
+      }
+    }
+  ],
+  "output": {
+    "format": "ascii",
+    "controlType": "step",
+    "interval": 1,
+    "nodalVariables": [
+      "DISPLACEMENT",
+      "REACTION"
+    ]
+  },
+  "collections": {
+    "responses": [
+      {
+        "name": "mass",
+        "type": "mass",
+        "parts": [],
+        "values": {
+          "perturbationSize": 0.000001
+        }
+      },
+      {
+        "name": "strain_energy",
+        "type": "strainEnergy",
+        "parts": [],
+        "values": {
+          "perturbationSize": 1e-8
+        }
+      }
+    ],
+    "controls": [
+      {
+        "name": "topology",
+        "type": "simp",
+        "parts": [
+          "Beam"
+        ],
+        "values": {
+          "densities": [
+            0,
+            1
+          ],
+          "youngModuli": [
+            1e-9,
+            1
+          ],
+          "solidParts": [],
+          "emptyParts": [],
+          "filterType": "explicit_filter",
+          "filterRadius": 1.8,
+          "filterFunction": "linear",
+          "densityProjection": "adaptive_sigmoidal_projection",
+          "densityBeta": 5,
+          "densityBetaMax": 30,
+          "densityIncreaseFactor": 1.05,
+          "densityUpdatePeriod": 50,
+          "densityPenalty": 1,
+          "youngProjection": "adaptive_sigmoidal_projection",
+          "youngBeta": 5,
+          "youngBetaMax": 30,
+          "youngIncreaseFactor": 1.05,
+          "youngUpdatePeriod": 50,
+          "youngPenalty": 3,
+          "outputAllFields": true
+        }
+      }
+    ],
+    "constraints": [
+      {
+        "name": "volume",
+        "type": "limit",
+        "parts": [],
+        "values": {
+          "response": "mass",
+          "relation": "<=",
+          "refMode": "value",
+          "refValue": 600,
+          "scaling": 1,
+          "violationScaling": 1,
+          "bufferFactor": 2,
+          "maxWc": 10,
+          "tolerance": 0.001
+        }
+      }
+    ]
+  }
+}

@@ -45,6 +45,7 @@ Also kept under `benchmarks/`: the input files only, with the expected answer in
 - [Vibrating bar under load](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/loaded-bar) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/loaded-bar.zip) · [Expected answer](https://loumalouomega.github.io/KKSS/guide/tutorial-loaded-bar)
 - [Two charged spheres](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/two-spheres) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/two-spheres.zip) · [Expected answer](https://loumalouomega.github.io/KKSS/guide/tutorial-two-spheres)
 - [Heated wire](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/heated-wire) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/heated-wire.zip) · [Expected answer](https://loumalouomega.github.io/KKSS/guide/tutorial-heated-wire)
+- [MBB beam](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/mbb-beam) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/mbb-beam.zip) · [Expected answer](https://loumalouomega.github.io/KKSS/guide/tutorial-mbb-beam)
 
 ## Tutorial cases
 
