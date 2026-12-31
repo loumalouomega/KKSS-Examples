@@ -44,6 +44,7 @@ Also kept under `benchmarks/`: the input files only, with the expected answer in
 - [Buckling column](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/buckling-column) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/buckling-column.zip) · [Expected answer](https://loumalouomega.github.io/KKSS/guide/tutorial-buckling-column)
 - [Vibrating bar under load](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/loaded-bar) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/loaded-bar.zip) · [Expected answer](https://loumalouomega.github.io/KKSS/guide/tutorial-loaded-bar)
 - [Two charged spheres](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/two-spheres) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/two-spheres.zip) · [Expected answer](https://loumalouomega.github.io/KKSS/guide/tutorial-two-spheres)
+- [Heated wire](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/heated-wire) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/heated-wire.zip) · [Expected answer](https://loumalouomega.github.io/KKSS/guide/tutorial-heated-wire)
 
 ## Tutorial cases
 
