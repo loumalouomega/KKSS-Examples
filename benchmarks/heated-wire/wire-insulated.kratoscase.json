@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "problemtypeId": "jouleHeating",
+  "values": {
+    "problem": {
+      "solverType": "transient",
+      "analysisType": "linear",
+      "startTime": 0,
+      "timeStep": 5,
+      "endTime": 50,
+      "convergenceCriterion": "residual_criterion",
+      "residualRelTol": 0.00001,
+      "residualAbsTol": 1e-7,
+      "temperatureRelTol": 0.00001,
+      "temperatureAbsTol": 1e-7,
+      "maxIteration": 10,
+      "lineSearch": false,
+      "linearSolver": "automatic",
+      "linearMaxIteration": 200,
+      "linearTolerance": 1e-7,
+      "preconditioner": "none",
+      "echoLevel": 1,
+      "computeReactions": false,
+      "referenceTemperature": 293.15,
+      "couplingTolerance": 0.001,
+      "couplingIterations": 50
+    }
+  },
+  "assignments": [
+    {
+      "conditionId": "parts",
+      "smpPath": "Wire",
+      "values": {}
+    },
+    {
+      "conditionId": "initialTemperature",
+      "smpPath": "Wire",
+      "values": {
+        "value": 300
+      }
+    },
+    {
+      "conditionId": "terminal",
+      "smpPath": "Bottom",
+      "values": {
+        "drive": "voltage",
+        "voltage": 0
+      }
+    },
+    {
+      "conditionId": "terminal",
+      "smpPath": "Top",
+      "values": {
+        "drive": "current",
+        "current": 30
+      }
+    }
+  ],
+  "materials": [
+    {
+      "smpPath": "Wire",
+      "lawId": "thermal",
+      "values": {
+        "DENSITY": 7850,
+        "CONDUCTIVITY": 16,
+        "SPECIFIC_HEAT": 490,
+        "ELECTRICAL_CONDUCTIVITY": 1450000,
+        "RESISTANCE_TEMPERATURE_COEFFICIENT": 0
+      }
+    }
+  ],
+  "output": {
+    "format": "ascii",
+    "controlType": "step",
+    "interval": 1,
+    "nodalVariables": [
+      "TEMPERATURE"
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "problemtypeId": "electrostatics",
+  "values": {
+    "problem": {
+      "capacitances": true,
+      "linearSolver": "automatic",
+      "linearMaxIteration": 200,
+      "linearTolerance": 1e-7,
+      "preconditioner": "none",
+      "echoLevel": 0
+    }
+  },
+  "assignments": [
+    {
+      "conditionId": "parts",
+      "smpPath": "Air",
+      "values": {}
+    },
+    {
+      "conditionId": "electrode",
+      "smpPath": "SphereA",
+      "values": {
+        "voltage": 0.5
+      }
+    },
+    {
+      "conditionId": "electrode",
+      "smpPath": "SphereB",
+      "values": {
+        "voltage": -0.5
+      }
+    }
+  ],
+  "materials": [
+    {
+      "smpPath": "Air",
+      "lawId": "dielectric",
+      "values": {
+        "RELATIVE_PERMITTIVITY": 1
+      }
+    }
+  ],
+  "output": {
+    "format": "ascii",
+    "controlType": "step",
+    "interval": 1,
+    "nodalVariables": [
+      "ELECTRIC_POTENTIAL"
+    ]
+  }
+}

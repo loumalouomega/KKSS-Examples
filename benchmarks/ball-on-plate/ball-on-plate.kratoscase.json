@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "problemtypeId": "demStructure",
+  "values": {
+    "coupling": {
+      "timeStep": 2e-05,
+      "endTime": 0.008
+    },
+    "particles": {
+      "p_gravity": [
+        0,
+        0,
+        0
+      ],
+      "p_rotationOption": true,
+      "p_translationalScheme": "Symplectic_Euler",
+      "p_rotationalScheme": "Direct_Integration",
+      "p_globalDamping": 0,
+      "p_virtualMassCoefficient": 1,
+      "p_rollingFrictionOption": false,
+      "p_cleanIndentationsOption": false,
+      "p_removeBallsInitiallyTouchingWalls": false,
+      "p_neighbourSearchFrequency": 1,
+      "p_graphExportFreq": 0.001,
+      "p_searchTolerance": 0,
+      "p_contactLaw": "hertzViscousCoulomb",
+      "p_staticFriction": 0,
+      "p_dynamicFriction": 0,
+      "p_frictionDecay": 500,
+      "p_restitution": 1,
+      "p_rollingFriction": 0.01,
+      "p_rollingFrictionWithWalls": 0.01,
+      "p_severityOfWear": 0.001,
+      "p_impactWearSeverity": 0.001,
+      "p_brinellHardness": 200,
+      "p_outputFileType": "Binary",
+      "p_multifile": "multiple_files",
+      "p_postVelocity": true,
+      "p_postDisplacement": false,
+      "p_postRadius": false,
+      "p_postAngularVelocity": false,
+      "p_postElasticForces": false,
+      "p_postContactForces": false,
+      "p_postRigidElementForces": false,
+      "p_postTotalForces": false,
+      "p_postBoundingBox": false,
+      "p_postLocalContactForce": false,
+      "p_postStressStrain": false,
+      "p_postTangentialElasticForces": false,
+      "p_postShearStress": false,
+      "p_postPressure": false,
+      "p_postNonDimensionalVolumeWear": false,
+      "p_postParticleMoment": false,
+      "p_postEulerAngles": false,
+      "p_postRollingResistanceMoment": false,
+      "p_echoLevel": 1
+    },
+    "structure": {
+      "s_solverType": "dynamic",
+      "s_analysisType": "linear",
+      "s_elementBase": "ShellThinElementCorotational",
+      "s_schemeType": "bossak",
+      "s_timeIntegration": "implicit",
+      "s_explicitScheme": "central_differences",
+      "s_harmonicType": "modal",
+      "s_harmonicDamping": false,
+      "s_harmonicAssembleDamping": false,
+      "s_convergenceCriterion": "residual_criterion",
+      "s_residualRelTol": 0.0001,
+      "s_residualAbsTol": 1e-09,
+      "s_displacementRelTol": 0.0001,
+      "s_displacementAbsTol": 1e-09,
+      "s_maxIteration": 10,
+      "s_lineSearch": false,
+      "s_useOldStiffness": false,
+      "s_rayleighAlpha": 0,
+      "s_rayleighBeta": 0,
+      "s_eigenCount": 5,
+      "s_eigenMaxIteration": 1000,
+      "s_eigenTolerance": 1e-06,
+      "s_eigenSolver": "eigen_eigensystem",
+      "s_eigenShift": 1000000,
+      "s_eigenModalDecomposition": false,
+      "s_eigenNormalizeEigenvectors": false,
+      "s_linearSolver": "automatic",
+      "s_linearMaxIteration": 200,
+      "s_linearTolerance": 1e-07,
+      "s_preconditioner": "none",
+      "s_echoLevel": 1
+    }
+  },
+  "assignments": [
+    {
+      "conditionId": "p_particles",
+      "smpPath": "Ball",
+      "values": {
+        "initialVelocity": [
+          0,
+          0,
+          -2
+        ]
+      }
+    },
+    {
+      "conditionId": "s_parts",
+      "smpPath": "Plate",
+      "values": {}
+    },
+    {
+      "conditionId": "s_displacement",
+      "smpPath": "Edge",
+      "values": {}
+    },
+    {
+      "conditionId": "contactSurface",
+      "smpPath": "Plate",
+      "values": {}
+    }
+  ],
+  "materials": [
+    {
+      "smpPath": "Plate",
+      "lawId": "linear_elastic_plane_stress",
+      "values": {
+        "DENSITY": 7850,
+        "YOUNG_MODULUS": 210000000000,
+        "POISSON_RATIO": 0.3,
+        "THICKNESS": 0.01
+      }
+    },
+    {
+      "smpPath": "Ball",
+      "lawId": "sphereMaterial",
+      "values": {
+        "PARTICLE_DENSITY": 7850,
+        "YOUNG_MODULUS": 2100000000,
+        "POISSON_RATIO": 0.3
+      }
+    }
+  ],
+  "output": {
+    "format": "ascii",
+    "controlType": "time",
+    "interval": 0.0005,
+    "nodalVariables": [
+      "DISPLACEMENT",
+      "REACTION"
+    ]
+  }
+}
