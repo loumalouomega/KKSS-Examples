@@ -586,7 +586,7 @@
       "id": "plate-hole",
       "title": "Plate with a hole (stress concentration)",
       "family": "Structural mechanics",
-      "bytes": 464235,
+      "bytes": 465650,
       "mesh": "mesh.mdpa",
       "files": [
         {
@@ -596,13 +596,13 @@
         },
         {
           "name": "MainKratos.py",
-          "sha256": "7b579e0ae8edf61fada94c52e43e7d07e6f44060d6101bd348d9a4d0d26d728f",
-          "bytes": 15577
+          "sha256": "db3b8edd36d2a4ae6aef6aebcb0db05b081cdda44199f6b5a9a557d919d06ef0",
+          "bytes": 16446
         },
         {
           "name": "ProjectParameters.json",
-          "sha256": "680546769b4369d153097d4b636ce2c98e90fb75f0d614f71e5c3ce4ae31251d",
-          "bytes": 4331
+          "sha256": "238099fbf4059e39f334731d61e95f806d21020359e8563bbd15d73688f5e5bf",
+          "bytes": 4332
         },
         {
           "name": "StructuralMaterials.json",
@@ -611,13 +611,13 @@
         },
         {
           "name": "kkss-convergence-v2.jsonl",
-          "sha256": "73373a61b7b82f0ceec7acff5abca0207568830cc0e9dea4278a5bfe7fc72e2b",
+          "sha256": "246c5726c0e7827d64f0da3bf36d21b5640f193e169d696c148ae8d9f93c60b3",
           "bytes": 922
         },
         {
           "name": "mesh.kratoscase.json",
-          "sha256": "66e4c512bb832a37dd543a0294da5f824dda98104171eb7d1cc634d3ee3eabb9",
-          "bytes": 2367
+          "sha256": "6f03be1abb895ab084bb99bb1037750007a49ca927b613e68944f60ce43e4ef8",
+          "bytes": 2478
         },
         {
           "name": "mesh.mdpa",
@@ -626,8 +626,8 @@
         },
         {
           "name": "mesh_case.mdpa",
-          "sha256": "59d450020ca288dc2ed355ec1fe63ed09ba3a553d99d3a7fa2adf548424d3bae",
-          "bytes": 175769
+          "sha256": "e905ab9aa216ac58967a06a33e0fbec2025929658c32ee209c75c1726e0cb8cf",
+          "bytes": 175786
         },
         {
           "name": "plate-hole.brep",
@@ -646,23 +646,23 @@
         },
         {
           "name": "plate-hole.brep.parts.json",
-          "sha256": "29ba3523bf35ee19b59b0857f3908a3044db1f97c3749ed1fb969ab070a5db96",
+          "sha256": "c0bf6e9d50aa0d45ef2cb5609fb5c223afb470bc869da192de43fc05d72171aa",
           "bytes": 1470
         },
         {
           "name": "recipe.json",
-          "sha256": "34cdc11b0002904def9ae30a3568d238589e8d51764e704b4462c2faf214964a",
-          "bytes": 9539
+          "sha256": "d041b7a2dbd4b369bd964e0c6eda8fa8223f43f300f4d0da6d091bd2e2f1cfae",
+          "bytes": 9955
         },
         {
           "name": "verification.json",
-          "sha256": "f3af01022d134c4c555be65d64d20d6885a85324919de1ae41e7c6157d4cf0d1",
+          "sha256": "5de6349d435f0e0c5381c329ae5659e547b91f4f16d45e3c22802befa69edf23",
           "bytes": 3698
         },
         {
           "name": "README.md",
-          "sha256": "e849b5654e8c815b49b9fe14e0e69236c8231723ec845c83cc49ad1a580596fb",
-          "bytes": 6129
+          "sha256": "5efcdbb1d0eb37c5a472c2912bf7bfe93b1fffe5f216d873f7cb0a20736149fa",
+          "bytes": 6130
         }
       ]
     },

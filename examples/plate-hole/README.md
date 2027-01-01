@@ -8,7 +8,7 @@ This tutorial solves the classic stress-concentration problem: a wide plate with
 
 - **KKSS** for the interactive CAD → mesh → Problemtype → solver workflow: [download](https://loumalouomega.github.io/KKSS/download) or [build from source](https://github.com/loumalouomega/KKSS).
 - **Kratos Multiphysics 10.4.3** with `KratosStructuralMechanicsApplication==10.4.3` for the standalone solve.
-- The recorded verification used Python 3.12.14, Kratos 10.4.3 and `OMP_NUM_THREADS=2`.
+- The recorded verification used Python 3.13.18, Kratos 10.4.3 and `OMP_NUM_THREADS=2`.
 
 ## Files
 
@@ -51,7 +51,7 @@ OMP_NUM_THREADS=2 python MainKratos.py
 
 ## Recorded run and verification
 
-Verified with Python 3.12.14, Kratos 10.4.3, 2 OpenMP threads: 1769 nodes and 3361 cells, 1 frame through t = 1.
+Verified with Python 3.13.18, Kratos 10.4.3, 2 OpenMP threads: 1769 nodes and 3361 cells, 1 frame through t = 1.
 
 | Check | Measured | Limit |
 |---|---|---|
@@ -61,10 +61,10 @@ Verified with Python 3.12.14, Kratos 10.4.3, 2 OpenMP threads: 1769 nodes and 33
 | `stress_concentration_factor` | 3.094235 |  |
 | `peak_stress_radius_m` | 0.009987954 | ≤ 0.013 |
 | `peak_stress_min_radius_m` | 0.009987954 | ≥ 0.009 |
-| `symmetry_reaction_balance_relative_error` | 0.00966124 | ≤ 0.05 |
-| `symmetry_shear_reaction_residual_relative` | 0.006752466 | ≤ 0.02 |
-| `symmetry_reaction_x_N` | -9903388 |  |
-| `symmetry_reaction_y_N` | -67524.66 |  |
+| `symmetry_reaction_balance_relative_error` | 0.009661091 | ≤ 0.05 |
+| `symmetry_shear_reaction_residual_relative` | 0.006752289 | ≤ 0.02 |
+| `symmetry_reaction_x_N` | -9903389 |  |
+| `symmetry_reaction_y_N` | -67522.89 |  |
 | `load_face_mean_ux_m` | 0.00002503313 | ≥ 0.000001 |
 
 These are tutorial checks with the tolerances shown, not formal solver certification.
