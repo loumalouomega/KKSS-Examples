@@ -104,7 +104,7 @@ Also kept under `benchmarks/`: the input files only, with the expected answer in
 | Case | Tutorial | Mesh | Headline verified check |
 |---|---|---|---|
 | [Fluid-structure interaction (Mok benchmark)](examples/fsi/README.md) | [Tutorial](https://loumalouomega.github.io/KKSS/guide/tutorial-fsi) | 5632 nodes / 10569 cells | `inlet_profile_error_m_per_s`: 2.573965e-9 (≤ 0.000001) |
-| [Partitioned coupling (weak CoSimulation with ALE)](examples/cosim/README.md) | [Tutorial](https://loumalouomega.github.io/KKSS/guide/tutorial-cosimulation) | 561 nodes / 1436 cells | `inlet_velocity_error_m_per_s`: 0 (≤ 0.000001) |
+| [Partitioned coupling (strong CoSimulation with ALE)](examples/cosim/README.md) | [Tutorial](https://loumalouomega.github.io/KKSS/guide/tutorial-cosimulation) | 561 nodes / 1436 cells | `inlet_velocity_error_m_per_s`: 0 (≤ 0.000001) |
 | [Two-fluid dam break (level set)](examples/two-fluids/README.md) | [Tutorial](https://loumalouomega.github.io/KKSS/guide/tutorial-two-fluids) | 2475 nodes / 4724 cells | `column_area_error_at_start`: 0.000008645698 (≤ 0.01) |
 
 ## Other examples
@@ -130,7 +130,7 @@ cd examples/<case-id>
 OMP_NUM_THREADS=2 python MainKratos.py
 ```
 
-The CoSimulation case uses `MainKratosCoSim.py`; the two-fluid dam-break case needs a one-file alias for the stock Kratos 10.4.3 serial two-fluid wrapper, described in its [tutorial](https://loumalouomega.github.io/KKSS/guide/tutorial-two-fluids#reproduce-and-download) and its README. The recorded verification used Python 3.12.14, Kratos Multiphysics 10.4.3 and two OpenMP threads (`OMP_NUM_THREADS=2`). Rerunning overwrites generated outputs. The cases under `examples/kratos/` also ship their VTK results and run with the same command inside each case folder; `examples/fit-cad/` and `examples/openscad/` are CAD-side examples opened in KKSS.
+The CoSimulation case uses `MainKratosCoSim.py`. The recorded verification used Python 3.12.14, Kratos Multiphysics 10.4.3 and two OpenMP threads (`OMP_NUM_THREADS=2`). Rerunning overwrites generated outputs. The cases under `examples/kratos/` also ship their VTK results and run with the same command inside each case folder; `examples/fit-cad/` and `examples/openscad/` are CAD-side examples opened in KKSS.
 
 ## Verification
 

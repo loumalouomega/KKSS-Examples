@@ -8,7 +8,7 @@ A column of water 1 m wide and 0.8 m tall stands against the left wall of a 4 m 
 
 - **KKSS** for the interactive CAD → mesh → Problemtype → solver workflow: [download](https://loumalouomega.github.io/KKSS/download) or [build from source](https://github.com/loumalouomega/KKSS).
 - **Kratos Multiphysics 10.4.3** with `KratosFluidDynamicsApplication==10.4.3` for the standalone solve.
-- The recorded verification used Python 3.12.14, Kratos 10.4.3 and `OMP_NUM_THREADS=2`.
+- The recorded verification used Python 3.13.18, Kratos 10.4.3 and `OMP_NUM_THREADS=2`.
 
 ## Files
 
@@ -48,16 +48,9 @@ cd examples/two-fluids
 OMP_NUM_THREADS=2 python MainKratos.py
 ```
 
-Kratos 10.4.3’s stock serial two-fluid wrapper imports the singular module name `navier_stokes_two_fluid_solver` while the package ships the plural one. Create the one-line alias once in the interpreter you use (see the [tutorial’s reproduction section](https://loumalouomega.github.io/KKSS/guide/tutorial-two-fluids#reproduce-and-download)):
-
-```bash
-echo 'from KratosMultiphysics.FluidDynamicsApplication.navier_stokes_two_fluids_solver import *' \
-  > <kratos>/KratosMultiphysics/FluidDynamicsApplication/navier_stokes_two_fluid_solver.py
-```
-
 ## Recorded run and verification
 
-Verified with Python 3.12.14, Kratos 10.4.3, 2 OpenMP threads: 2475 nodes and 4724 cells, 20 frames through t = 0.5.
+Verified with Python 3.13.18, Kratos 10.4.3, 2 OpenMP threads: 2475 nodes and 4724 cells, 20 frames through t = 0.5.
 
 | Check | Measured | Limit |
 |---|---|---|

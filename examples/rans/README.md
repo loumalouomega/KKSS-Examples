@@ -8,7 +8,7 @@ This case computes air flowing past a 120 mm obstacle in a 2 m channel at a Reyn
 
 - **KKSS** for the interactive CAD → mesh → Problemtype → solver workflow: [download](https://loumalouomega.github.io/KKSS/download) or [build from source](https://github.com/loumalouomega/KKSS).
 - **Kratos Multiphysics 10.4.3** with `KratosFluidDynamicsApplication==10.4.3`, `KratosRANSApplication==10.4.3`, `KratosLinearSolversApplication==10.4.3` for the standalone solve.
-- The recorded verification used Python 3.12.14, Kratos 10.4.3 and `OMP_NUM_THREADS=2`.
+- The recorded verification used Python 3.13.18, Kratos 10.4.3 and `OMP_NUM_THREADS=2`.
 
 ## Files
 
@@ -18,6 +18,7 @@ This case computes air flowing past a 120 mm obstacle in a 2 m channel at a Reyn
 | [`LICENSE`](LICENSE) | Case license (AGPL-3.0-or-later) |
 | [`MainKratos.py`](MainKratos.py) | KKSS runner script for the standalone Kratos solve |
 | [`ProjectParameters.json`](ProjectParameters.json) | Generated Kratos problem parameters |
+| [`kkss_flow_boundaries.py`](kkss_flow_boundaries.py) | KKSS helper that the runner script or the problem parameters load |
 | [`mesh.kratoscase.json`](mesh.kratoscase.json) | Saved Problemtype case state |
 | [`mesh.mdpa`](mesh.mdpa) | Exported Kratos MDPA mesh (open in Post-Processing) |
 | [`mesh_case.mdpa`](mesh_case.mdpa) | Generated case mesh carrying the case submodel parts |
@@ -51,39 +52,39 @@ OMP_NUM_THREADS=2 python MainKratos.py
 
 ## Recorded run and verification
 
-Verified with Python 3.12.14, Kratos 10.4.3, 2 OpenMP threads: 654 nodes and 1202 cells, 51 frames through t = 5.
+Verified with Python 3.13.18, Kratos 10.4.3, 2 OpenMP threads: 654 nodes and 1202 cells, 51 frames through t = 5.
 
 | Check | Measured | Limit |
 |---|---|---|
 | `inlet_velocity_error_m_per_s` | 0 | ≤ 0.000001 |
 | `outlet_pressure_error_Pa` | 0 | ≤ 0.000001 |
-| `flux_imbalance_m2_per_s` | 0.00002296767 | ≤ 0.001 |
+| `flux_imbalance_m2_per_s` | 0.00003182222 | ≤ 0.001 |
 | `inlet_flux_m2_per_s` | 0.6 |  |
-| `outlet_flux_m2_per_s` | 0.600023 |  |
+| `outlet_flux_m2_per_s` | 0.6000318 |  |
 | `obstacle_boundary_nodes` | 16 |  |
 | `wall_y_plus_stations` | 6 |  |
-| `wall_y_plus_min` | 18.93675 |  |
-| `wall_y_plus_max` | 40.89591 |  |
-| `mean_wall_y_plus` | 32.82783 | ≥ 30 |
-| `mean_wall_y_plus_limit` | 32.82783 | ≤ 300 |
+| `wall_y_plus_min` | 18.87943 |  |
+| `wall_y_plus_max` | 40.26173 |  |
+| `mean_wall_y_plus` | 32.35606 | ≥ 30 |
+| `mean_wall_y_plus_limit` | 32.35606 | ≤ 300 |
 | `wall_y_plus_log_layer_share` | 0.6666667 |  |
-| `turbulent_kinetic_energy_maximum` | 3.361962 | ≥ 0.000001 |
-| `turbulent_kinetic_energy_undershoot_ratio` | 0.0531492 | ≤ 0.1 |
-| `turbulent_viscosity_maximum` | 0.08800177 | ≥ 0 |
-| `turbulent_viscosity_minimum` | -9.399035e-13 | ≤ 1e-12 |
-| `drag_x_N_per_m` | 0.1275926 | ≥ 0 |
+| `turbulent_kinetic_energy_maximum` | 3.351826 | ≥ 0.000001 |
+| `turbulent_kinetic_energy_undershoot_ratio` | 0.05338714 | ≤ 0.1 |
+| `turbulent_viscosity_maximum` | 0.02914081 | ≥ 0 |
+| `turbulent_viscosity_minimum` | -1e-12 | ≤ 1e-12 |
+| `drag_x_N_per_m` | 0.1310353 | ≥ 0 |
 | `drag_steps` | 51 |  |
-| `drag_final_N_per_m` | 0.1397803 |  |
-| `drag_coefficient` | 1.766233 |  |
-| `drag_coefficient_minimum` | 1.766233 | ≥ 1.5 |
-| `drag_coefficient_maximum` | 1.766233 | ≤ 4.5 |
-| `momentum_predicted_drag_N_per_m` | 0.1425709 |  |
-| `drag_vs_momentum_relative_error` | 0.117391 | ≤ 0.15 |
-| `near_wake_velocity_deficit_m_per_s` | 1.33046 | ≥ 0.025 |
-| `pressure_range_Pa` | 1.419605 | ≥ 0.05 |
+| `drag_final_N_per_m` | 0.1443178 |  |
+| `drag_coefficient` | 1.813889 |  |
+| `drag_coefficient_minimum` | 1.813889 | ≥ 1.5 |
+| `drag_coefficient_maximum` | 1.813889 | ≤ 4.5 |
+| `momentum_predicted_drag_N_per_m` | 0.1473473 |  |
+| `drag_vs_momentum_relative_error` | 0.1244848 | ≤ 0.15 |
+| `near_wake_velocity_deficit_m_per_s` | 1.320062 | ≥ 0.025 |
+| `pressure_range_Pa` | 1.421005 | ≥ 0.05 |
 | `reynolds_number` | 7916.712 |  |
 | `wake_sample_nodes` | 10 |  |
-| `minimum_near_wake_axial_velocity_m_per_s` | -0.3304596 |  |
+| `minimum_near_wake_axial_velocity_m_per_s` | -0.3200625 |  |
 
 These are tutorial checks with the tolerances shown, not formal solver certification.
 
