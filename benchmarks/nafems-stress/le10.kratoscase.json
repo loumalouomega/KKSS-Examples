@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "problemtypeId": "structural",
+  "values": {
+    "problem": {
+      "solverType": "static",
+      "analysisType": "linear",
+      "elementBase": "SmallDisplacementElement",
+      "schemeType": "bossak",
+      "timeIntegration": "implicit",
+      "explicitScheme": "central_differences",
+      "harmonicType": "modal",
+      "harmonicDamping": false,
+      "harmonicAssembleDamping": false,
+      "startTime": 0,
+      "timeStep": 0.1,
+      "endTime": 1,
+      "timeStepTable": 0,
+      "convergenceCriterion": "residual_criterion",
+      "residualRelTol": 0.0001,
+      "residualAbsTol": 1e-09,
+      "displacementRelTol": 0.0001,
+      "displacementAbsTol": 1e-09,
+      "maxIteration": 10,
+      "lineSearch": false,
+      "useOldStiffness": false,
+      "rayleighAlpha": 0,
+      "rayleighBeta": 0,
+      "eigenCount": 5,
+      "eigenMaxIteration": 1000,
+      "eigenTolerance": 1e-06,
+      "eigenSolver": "eigen_eigensystem",
+      "eigenShift": 1000000,
+      "eigenModalDecomposition": false,
+      "eigenNormalizeEigenvectors": false,
+      "linearSolver": "automatic",
+      "linearMaxIteration": 200,
+      "linearTolerance": 1e-07,
+      "preconditioner": "none",
+      "echoLevel": 1
+    }
+  },
+  "assignments": [
+    {
+      "conditionId": "parts",
+      "smpPath": "Plate",
+      "values": {}
+    },
+    {
+      "conditionId": "displacement",
+      "smpPath": "Symmetry_X",
+      "values": {
+        "value": [
+          0,
+          null,
+          null
+        ],
+        "constrained": true
+      }
+    },
+    {
+      "conditionId": "displacement",
+      "smpPath": "Symmetry_Y",
+      "values": {
+        "value": [
+          null,
+          0,
+          null
+        ],
+        "constrained": true
+      }
+    },
+    {
+      "conditionId": "displacement",
+      "smpPath": "Outer",
+      "values": {
+        "value": [
+          0,
+          0,
+          null
+        ],
+        "constrained": true
+      }
+    },
+    {
+      "conditionId": "displacement",
+      "smpPath": "Mid_line",
+      "values": {
+        "value": [
+          null,
+          null,
+          0
+        ],
+        "constrained": true
+      }
+    },
+    {
+      "conditionId": "surfacePressure",
+      "smpPath": "Top",
+      "values": {
+        "value": 1000000.0
+      }
+    }
+  ],
+  "materials": [
+    {
+      "smpPath": "Plate",
+      "lawId": "linear_elastic_3d",
+      "values": {
+        "DENSITY": 7850,
+        "YOUNG_MODULUS": 210000000000.0,
+        "POISSON_RATIO": 0.3
+      }
+    }
+  ],
+  "output": {
+    "format": "ascii",
+    "controlType": "step",
+    "interval": 1,
+    "nodalVariables": [
+      "DISPLACEMENT",
+      "REACTION"
+    ],
+    "gaussInElements": [
+      "VON_MISES_STRESS",
+      "PK2_STRESS_VECTOR"
+    ]
+  }
+}

@@ -48,6 +48,8 @@ Also kept under `benchmarks/`: the input files only, with the expected answer in
 - [MBB beam](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/mbb-beam) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/mbb-beam.zip) · [Expected answer](https://loumalouomega.github.io/KKSS/guide/tutorial-mbb-beam)
 - [Stepped shaft](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/stepped-shaft) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/stepped-shaft.zip) · [Expected answer](https://loumalouomega.github.io/KKSS/guide/tutorial-stepped-shaft)
 - [Ball on a plate](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/ball-on-plate) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/ball-on-plate.zip) · [Expected answer](https://loumalouomega.github.io/KKSS/guide/tutorial-ball-on-plate)
+- [NAFEMS LE1 and LE10 stress](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/nafems-stress) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/nafems-stress.zip) · [Expected answer](https://loumalouomega.github.io/KKSS/guide/tutorial-nafems-stress)
+- [Cook’s membrane](https://github.com/loumalouomega/KKSS-Examples/tree/master/benchmarks/cooks-membrane) · [Download ZIP](https://github.com/loumalouomega/KKSS-Examples/raw/master/benchmarks/cooks-membrane.zip) · [Expected answer](https://loumalouomega.github.io/KKSS/guide/tutorial-cooks-membrane)
 
 ## Tutorial cases
 
