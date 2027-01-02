@@ -8,7 +8,7 @@ This case builds a closed wind tunnel around a 0.8 m sphere in 10 m/s air and so
 
 - **KKSS** for the interactive CAD → mesh → Problemtype → solver workflow: [download](https://loumalouomega.github.io/KKSS/download) or [build from source](https://github.com/loumalouomega/KKSS).
 - **Kratos Multiphysics 10.4.3** with `KratosFluidDynamicsApplication==10.4.3`, `KratosRANSApplication==10.4.3`, `KratosLinearSolversApplication==10.4.3` for the standalone solve.
-- The recorded verification used Python 3.12.14, Kratos 10.4.3 and `OMP_NUM_THREADS=2`.
+- The recorded verification used Python 3.13.18, Kratos 10.4.3 and `OMP_NUM_THREADS=2`.
 
 ## Files
 
@@ -18,6 +18,7 @@ This case builds a closed wind tunnel around a 0.8 m sphere in 10 m/s air and so
 | [`LICENSE`](LICENSE) | Case license (AGPL-3.0-or-later) |
 | [`MainKratos.py`](MainKratos.py) | KKSS runner script for the standalone Kratos solve |
 | [`ProjectParameters.json`](ProjectParameters.json) | Generated Kratos problem parameters |
+| [`kkss_flow_boundaries.py`](kkss_flow_boundaries.py) | KKSS helper that the runner script or the problem parameters load |
 | [`recipe.json`](recipe.json) | Publish-time generation recipe (geometry, Parts, assignments, materials and problemtype settings) |
 | [`sphere.brep`](sphere.brep) | CAD geometry (open in Pre-Processing) |
 | [`sphere.brep.edits.json`](sphere.brep.edits.json) | Saved CAD edit history sidecar replayed on open |
@@ -52,24 +53,24 @@ OMP_NUM_THREADS=2 python MainKratos.py
 
 ## Recorded run and verification
 
-Verified with Python 3.12.14, Kratos 10.4.3, 2 OpenMP threads: 14840 nodes and 82804 cells, 12 frames through t = 300.
+Verified with Python 3.13.18, Kratos 10.4.3, 2 OpenMP threads: 14840 nodes and 82804 cells, 12 frames through t = 300.
 
 | Check | Measured | Limit |
 |---|---|---|
 | `wall_y_plus_nodes` | 1616 |  |
-| `wall_y_plus_mean` | 52.00233 |  |
+| `wall_y_plus_mean` | 51.84454 |  |
 | `wall_y_plus_planned` | 110.1421 |  |
-| `wall_y_plus_measured_over_planned` | 0.4721385 |  |
-| `wall_y_plus_ratio_limit` | 0.4721385 | ≤ 2.5 |
-| `wall_y_plus_ratio_minimum` | 0.4721385 | ≥ 0.4 |
-| `wall_y_plus_log_layer_share` | 0.9013825 |  |
+| `wall_y_plus_measured_over_planned` | 0.470706 |  |
+| `wall_y_plus_ratio_limit` | 0.470706 | ≤ 2.5 |
+| `wall_y_plus_ratio_minimum` | 0.470706 | ≥ 0.4 |
+| `wall_y_plus_log_layer_share` | 0.8968692 |  |
 | `inlet_flux_m3_per_s` | -153.52 |  |
-| `outlet_flux_m3_per_s` | 154.0678 |  |
-| `flux_imbalance_relative` | 0.003568199 | ≤ 0.05 |
-| `drag_x_N` | 6.774687 | ≥ 0 |
-| `drag_coefficient_informational` | 0.2241358 |  |
+| `outlet_flux_m3_per_s` | 153.5137 |  |
+| `flux_imbalance_relative` | 0.00004153117 | ≤ 0.05 |
+| `drag_x_N` | 6.926866 | ≥ 0 |
+| `drag_coefficient_informational` | 0.2291705 |  |
 | `drag_steps` | 300 |  |
-| `drag_final_N` | 6.145358 |  |
+| `drag_final_N` | 6.517132 |  |
 
 These are tutorial checks with the tolerances shown, not formal solver certification.
 

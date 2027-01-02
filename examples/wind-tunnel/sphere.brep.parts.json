@@ -3,6 +3,7 @@
   "source": "sphere.brep",
   "parts": [
     {
+      "id": "70cb7c6f-864c-46f4-827e-3791b4affda4",
       "name": "Body",
       "color": "#e6194b",
       "volumes": [

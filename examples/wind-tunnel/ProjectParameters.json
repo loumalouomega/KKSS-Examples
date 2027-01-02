@@ -137,7 +137,8 @@
                 "kratos_module": "KratosMultiphysics.FluidDynamicsApplication",
                 "process_name": "ApplySlipProcess",
                 "Parameters": {
-                    "model_part_name": "FluidModelPart.Ceiling"
+                    "model_part_name": "FluidModelPart.Ceiling",
+                    "slip_tangential_correction": false
                 }
             },
             {
@@ -145,7 +146,8 @@
                 "kratos_module": "KratosMultiphysics.FluidDynamicsApplication",
                 "process_name": "ApplySlipProcess",
                 "Parameters": {
-                    "model_part_name": "FluidModelPart.SideLow"
+                    "model_part_name": "FluidModelPart.SideLow",
+                    "slip_tangential_correction": false
                 }
             },
             {
@@ -153,7 +155,8 @@
                 "kratos_module": "KratosMultiphysics.FluidDynamicsApplication",
                 "process_name": "ApplySlipProcess",
                 "Parameters": {
-                    "model_part_name": "FluidModelPart.SideHigh"
+                    "model_part_name": "FluidModelPart.SideHigh",
+                    "slip_tangential_correction": false
                 }
             },
             {
@@ -161,7 +164,8 @@
                 "kratos_module": "KratosMultiphysics.FluidDynamicsApplication",
                 "process_name": "ApplySlipProcess",
                 "Parameters": {
-                    "model_part_name": "FluidModelPart.Floor"
+                    "model_part_name": "FluidModelPart.Floor",
+                    "slip_tangential_correction": false
                 }
             },
             {
@@ -187,6 +191,19 @@
                 "Parameters": {
                     "model_part_name": "FluidModelPart.Inlet",
                     "turbulent_mixing_length": 0.00799805
+                }
+            },
+            {
+                "python_module": "kkss_flow_boundaries",
+                "process_name": "SlipNormalsProcess",
+                "Parameters": {
+                    "slip_parts": [
+                        "FluidModelPart.Ceiling",
+                        "FluidModelPart.SideLow",
+                        "FluidModelPart.SideHigh",
+                        "FluidModelPart.Floor",
+                        "FluidModelPart.Body"
+                    ]
                 }
             }
         ],
@@ -340,11 +357,34 @@
                         "TURBULENT_VISCOSITY"
                     ],
                     "nodal_data_value_variables": [
-                        "PRESSURE_COEFFICIENT",
-                        "Y_PLUS"
+                        "PRESSURE_COEFFICIENT"
                     ],
                     "element_data_value_variables": [],
                     "condition_data_value_variables": [],
+                    "gauss_point_variables_extrapolated_to_nodes": []
+                }
+            },
+            {
+                "python_module": "vtk_output_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "VtkOutputProcess",
+                "help": "This process writes postprocessing files for Paraview",
+                "Parameters": {
+                    "model_part_name": "FluidModelPart.Body",
+                    "output_control_type": "step",
+                    "output_interval": 25,
+                    "file_format": "ascii",
+                    "output_precision": 7,
+                    "output_sub_model_parts": false,
+                    "output_path": "vtk_output",
+                    "save_output_files_in_folder": true,
+                    "entity_type": "condition",
+                    "nodal_solution_step_data_variables": [],
+                    "nodal_data_value_variables": [],
+                    "element_data_value_variables": [],
+                    "condition_data_value_variables": [
+                        "Y_PLUS"
+                    ],
                     "gauss_point_variables_extrapolated_to_nodes": []
                 }
             }

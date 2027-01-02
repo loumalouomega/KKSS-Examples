@@ -31,8 +31,8 @@
     "tetrahedra": 82804,
     "nodes": 14840,
     "estimate": {
-      "expectedTetrahedra": 11149.283984668977,
-      "ratio": 7.426844639876528
+      "expectedTetrahedra": 69101.33169619234,
+      "ratio": 1.1982981798969108
     },
     "check": {
       "tetrahedra": 82804,
@@ -63,7 +63,7 @@
       "yPlus": 110.14209063383704
     },
     "removedTetrahedra": 36083,
-    "seconds": 25.608,
+    "seconds": 58.962,
     "log": [
       "Lattice: 144 nodes.",
       "Refine towards the body (pass 1 of 2): Computed d from \"generated/wind-tunnel/tunnel_body.stl\" — 0 of 144 node(s) inside.",

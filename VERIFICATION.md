@@ -129,10 +129,10 @@ All tutorial records were produced with Python 3.12.14, Kratos Multiphysics 10.4
 | two-fluids | `front_advance_m` | passed | 1.148354 | ≥ 0.5 | A dam break must advance; a stationary front means the flow never started. | 10.4.3 | 2475 nodes / 4724 cells |
 | two-fluids | `peak_speed_m_per_s` | passed | 4.875288 | ≤ 10 | Speeds stay bounded for a dam break at this scale; larger values signal blow-up. | 10.4.3 | 2475 nodes / 4724 cells |
 | two-fluids | `outlet_pressure_error_Pa` | passed | 0 | ≤ 0.000001 | The outlet pressure is a Dirichlet condition (zero) the solver imposes exactly; anything above round-off means it was not applied. | 10.4.3 | 2475 nodes / 4724 cells |
-| wind-tunnel | `wall_y_plus_ratio_limit` | passed | 0.4721385 | ≤ 2.5 |  | 10.4.3 | 14840 nodes / 82804 cells |
-| wind-tunnel | `wall_y_plus_ratio_minimum` | passed | 0.4721385 | ≥ 0.4 |  | 10.4.3 | 14840 nodes / 82804 cells |
-| wind-tunnel | `flux_imbalance_relative` | passed | 0.003568199 | ≤ 0.05 |  | 10.4.3 | 14840 nodes / 82804 cells |
-| wind-tunnel | `drag_x_N` | passed | 6.774687 | ≥ 0 |  | 10.4.3 | 14840 nodes / 82804 cells |
+| wind-tunnel | `wall_y_plus_ratio_limit` | passed | 0.470706 | ≤ 2.5 | Measured over planned wall y+: a sphere boundary layer is not the flat plate the plan assumes, so only order-of-magnitude agreement is asked. | 10.4.3 | 14840 nodes / 82804 cells |
+| wind-tunnel | `wall_y_plus_ratio_minimum` | passed | 0.470706 | ≥ 0.4 | Measured over planned wall y+: the secant reconstruction under-reads a logarithmic profile, so 0.4 is the floor of order-of-magnitude agreement. | 10.4.3 | 14840 nodes / 82804 cells |
+| wind-tunnel | `flux_imbalance_relative` | passed | 0.00004153117 | ≤ 0.05 | Mass balance of the 3D tunnel: tetrahedral inlet and outlet faces earn a few percent, so 5 % catches a missing boundary, not discretisation error. | 10.4.3 | 14840 nodes / 82804 cells |
+| wind-tunnel | `drag_x_N` | passed | 6.926866 | ≥ 0 | Drag opposes the flow, so its streamwise component is positive. | 10.4.3 | 14840 nodes / 82804 cells |
 
 ## Mesh-convergence evidence
 

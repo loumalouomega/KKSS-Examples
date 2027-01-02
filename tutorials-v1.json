@@ -1986,7 +1986,7 @@
       "id": "wind-tunnel",
       "title": "Virtual wind tunnel (sphere, RANS k-omega SST)",
       "family": "Fluid dynamics",
-      "bytes": 9752248,
+      "bytes": 9765223,
       "mesh": "tunnel.mdpa",
       "files": [
         {
@@ -1996,23 +1996,28 @@
         },
         {
           "name": "LICENSE",
-          "sha256": "28dc85b7942fabff1cc9b4512947874c6eac0fa9f798578a02c0f564d8882971",
-          "bytes": 35335
+          "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+          "bytes": 34523
         },
         {
           "name": "MainKratos.py",
-          "sha256": "2edb07babca83ecb68158f4a9995c58789d9f26e71c2bd2240bf9b855af31aa2",
-          "bytes": 3928
+          "sha256": "21703b413793d5dbc74dcc846f71933420fc4e256c3c71807ea29d3fbfa11f37",
+          "bytes": 11953
         },
         {
           "name": "ProjectParameters.json",
-          "sha256": "10b3d6b208d6c4a9e2790af2035c4654c6e13391e800a3f5ebafdfe505e89541",
-          "bytes": 14020
+          "sha256": "5976d43d2bbf8be931cd29ab223c908cf393dccfa3754e1f2748568670b0e2f2",
+          "bytes": 15833
+        },
+        {
+          "name": "kkss_flow_boundaries.py",
+          "sha256": "3ef6f37154369b56406c4ebbaa998882fa89fc19f04f05861631b90a813e05bc",
+          "bytes": 2583
         },
         {
           "name": "recipe.json",
-          "sha256": "4f39abe84806715f2abf780a96d9f7703673d6aa2bc515480b50ebd84e51ad35",
-          "bytes": 6707
+          "sha256": "bdbeefea6773a9f8548a3c39fcf64a2b0bf0130d1b79cdb5f8379804b3dc29cf",
+          "bytes": 6749
         },
         {
           "name": "sphere.brep",
@@ -2026,13 +2031,13 @@
         },
         {
           "name": "sphere.brep.mesh.json",
-          "sha256": "7f50d3ab421e874c601b3af665d0e907e5f59ef22bc6770b0167918eee0d7d6f",
-          "bytes": 449
+          "sha256": "32694a535fd0032c2183d141580056654962e4d851d8a50ae17389961ee720f3",
+          "bytes": 875
         },
         {
           "name": "sphere.brep.parts.json",
-          "sha256": "9babbe20ffb1e75ad1865083889c697fb073885c11853de201e988a79901129b",
-          "bytes": 230
+          "sha256": "4819f5cdc50330dfe196ccba48433044a8d97c49d3e03886f36b588ff57132ca",
+          "bytes": 282
         },
         {
           "name": "tunnel.kratoscase.json",
@@ -2041,7 +2046,7 @@
         },
         {
           "name": "tunnel.kratosvwt.json",
-          "sha256": "7ed3c03272116a4fa92545e4c3f6f78631377d7a326ec6e1f65d97bc61bb28fb",
+          "sha256": "78b78692f2f24d16b292e82056728011e8e6fe1ff81040cbd46df6cafca6ed58",
           "bytes": 4320
         },
         {
@@ -2061,13 +2066,13 @@
         },
         {
           "name": "verification.json",
-          "sha256": "be2272ecabe6b79ce5b148ee48ee9b9a4ea9363d12e104b943a008d6fe19e338",
-          "bytes": 2750
+          "sha256": "ad16727f5029f7a1b3795850882ac0dec98e727f1dd919c991fd1eab7a9ec799",
+          "bytes": 3472
         },
         {
           "name": "README.md",
-          "sha256": "91ff3073a89d6c09677383800301b1693507bcdd32b185624bcad2c672eb8a32",
-          "bytes": 6960
+          "sha256": "8dc5ef383a0bfd8cad598059479e0e5f0417274831eb1e227c1aa5410fddf4a8",
+          "bytes": 7084
         }
       ]
     },

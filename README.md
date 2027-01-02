@@ -90,7 +90,7 @@ Also kept under `benchmarks/`: the input files only, with the expected answer in
 |---|---|---|---|
 | [Laminar flow around an obstacle](examples/fluid/README.md) | [Tutorial](https://loumalouomega.github.io/KKSS/guide/tutorial-fluid) | 945 nodes / 1766 cells | `inlet_velocity_error_m_per_s`: 0 (≤ 0.000001) |
 | [Turbulent flow around an obstacle (RANS k-epsilon)](examples/rans/README.md) | [Tutorial](https://loumalouomega.github.io/KKSS/guide/tutorial-rans) | 654 nodes / 1202 cells | `inlet_velocity_error_m_per_s`: 0 (≤ 0.000001) |
-| [Virtual wind tunnel (sphere, RANS k-omega SST)](examples/wind-tunnel/README.md) | [Tutorial](https://loumalouomega.github.io/KKSS/guide/tutorial-wind-tunnel) | 14840 nodes / 82804 cells | `wall_y_plus_ratio_limit`: 0.4721385 (≤ 2.5) |
+| [Virtual wind tunnel (sphere, RANS k-omega SST)](examples/wind-tunnel/README.md) | [Tutorial](https://loumalouomega.github.io/KKSS/guide/tutorial-wind-tunnel) | 14840 nodes / 82804 cells | `wall_y_plus_ratio_limit`: 0.470706 (≤ 2.5) |
 
 ### Potential flow and shallow water
 
