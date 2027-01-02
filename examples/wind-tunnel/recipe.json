@@ -101,13 +101,13 @@
       "wake box, 0.5 body lengths, size 0.5 m"
     ],
     "estimate": {
-      "expectedTetrahedra": 11149,
-      "nodes": 2027,
-      "memoryMb": 1000,
-      "seconds": 0,
+      "expectedTetrahedra": 69101,
+      "nodes": 12564,
+      "memoryMb": 1844,
+      "seconds": 16,
       "limit": 3000000,
       "notes": [
-        "An ideal-tetrahedron integral of the sizing law, scaled by the factor fitted on a sphere test; expect it within about a factor of two."
+        "An ideal-tetrahedron integral of the sizing law plus the refinement regions, through the power law fitted on ten measured worker runs; expect it within about a factor of two."
       ]
     },
     "reference": {
@@ -168,8 +168,8 @@
     "tetrahedra": 82804,
     "nodes": 14840,
     "estimate": {
-      "expectedTetrahedra": 11149.283984668977,
-      "ratio": 7.426844639876528
+      "expectedTetrahedra": 69101.33169619234,
+      "ratio": 1.1982981798969108
     },
     "check": {
       "tetrahedra": 82804,
@@ -200,7 +200,7 @@
       "yPlus": 110.14209063383704
     },
     "removedTetrahedra": 36083,
-    "seconds": 25.608,
+    "seconds": 58.962,
     "log": [
       "Dropped 36,083 tetrahedra inside the body.",
       "Snap: size-preserving quality pass before the move.",

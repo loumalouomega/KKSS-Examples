@@ -1,6 +1,6 @@
-# Partitioned coupling (weak CoSimulation with ALE)
+# Partitioned coupling (strong CoSimulation with ALE)
 
-A fluid channel runs over a thin elastic slab that is held at both ends, and the two are solved as separate Kratos participants. This case uses weak coupling: one data exchange per time step and no iteration. The page explains why the mass balance it leaves behind is looser than a strongly coupled run is expected to be, and where that shows in the results.
+A fluid channel runs over a thin elastic slab that is held at both ends, and the two are solved as separate Kratos participants. This case uses strong coupling: each time step is repeated until both sides agree on where their common face is. The page also shows what goes wrong with weak coupling, which exchanges the data only once per step.
 
 [KKSS tutorial](https://loumalouomega.github.io/KKSS/guide/tutorial-cosimulation) · [Full verification table](../../VERIFICATION.md) · [All examples](../../README.md)
 
@@ -8,7 +8,7 @@ A fluid channel runs over a thin elastic slab that is held at both ends, and the
 
 - **KKSS** for the interactive CAD → mesh → Problemtype → solver workflow: [download](https://loumalouomega.github.io/KKSS/download) or [build from source](https://github.com/loumalouomega/KKSS).
 - **Kratos Multiphysics 10.4.3** with `KratosCoSimulationApplication==10.4.3`, `KratosFluidDynamicsApplication==10.4.3`, `KratosMappingApplication==10.4.3`, `KratosMeshMovingApplication==10.4.3`, `KratosStructuralMechanicsApplication==10.4.3` for the standalone solve.
-- The recorded verification used Python 3.12.14, Kratos 10.4.3 and `OMP_NUM_THREADS=2`.
+- The recorded verification used Python 3.13.18, Kratos 10.4.3 and `OMP_NUM_THREADS=2`.
 
 ## Files
 
@@ -26,6 +26,7 @@ A fluid channel runs over a thin elastic slab that is held at both ends, and the
 | [`coupled-channel.brep.mesh.json`](coupled-channel.brep.mesh.json) | Saved mesh-settings sidecar |
 | [`coupled-channel.brep.parts.json`](coupled-channel.brep.parts.json) | Named Parts sidecar |
 | [`kkss-convergence-v2.jsonl`](kkss-convergence-v2.jsonl) | Recorded convergence-monitor stream from the solve |
+| [`kkss_flow_boundaries.py`](kkss_flow_boundaries.py) | KKSS helper that the runner script or the problem parameters load |
 | [`mesh.kratoscase.json`](mesh.kratoscase.json) | Saved Problemtype case state |
 | [`mesh.mdpa`](mesh.mdpa) | Exported Kratos MDPA mesh (open in Post-Processing) |
 | [`mesh_Fluid.mdpa`](mesh_Fluid.mdpa) | Per-participant mesh for the partitioned/coupled solve |
@@ -55,7 +56,7 @@ OMP_NUM_THREADS=2 python MainKratosCoSim.py
 
 ## Recorded run and verification
 
-Verified with Python 3.12.14, Kratos 10.4.3, 2 OpenMP threads: 561 nodes and 1436 cells, 3 frames through t = 0.15.
+Verified with Python 3.13.18, Kratos 10.4.3, 2 OpenMP threads: 561 nodes and 1436 cells, 3 frames through t = 0.15.
 
 | Check | Measured | Limit |
 |---|---|---|
@@ -63,14 +64,14 @@ Verified with Python 3.12.14, Kratos 10.4.3, 2 OpenMP threads: 561 nodes and 143
 | `interface_corner_speed_m_per_s` | 0 |  |
 | `outlet_pressure_error_Pa` | 0 | ≤ 0.000001 |
 | `inlet_face_mean_m_per_s` | 0.01 | ≤ 0.02 |
-| `outlet_face_mean_m_per_s` | 0.08695189 |  |
+| `outlet_face_mean_m_per_s` | 0.1321337 |  |
 | `inlet_face_nodes` | 20 |  |
 | `outlet_face_nodes` | 20 |  |
 | `delivered_volume_m3` | 0.0002833333 |  |
-| `fluid_volume_change_m3` | -0.0001539843 |  |
-| `ale_mass_balance_error` | 0.1955442 | ≤ 0.35 |
-| `peak_structure_displacement_m` | 0.001555044 | ≥ 1e-7 |
-| `peak_structure_displacement_limit_m` | 0.001555044 | ≤ 0.02 |
+| `fluid_volume_change_m3` | 0.0001135945 |  |
+| `ale_mass_balance_error` | 0.09498337 | ≤ 0.35 |
+| `peak_structure_displacement_m` | 0.002202321 | ≥ 1e-7 |
+| `peak_structure_displacement_limit_m` | 0.002202321 | ≤ 0.02 |
 | `coupling_steps` | 3 |  |
 | `coupling_nonconverged_steps` | 0 |  |
 
@@ -140,9 +141,9 @@ Captured from the recorded Kratos solve. They are illustrations of that recorded
 
 *Animation — VELOCITY over time (GIF)*
 
-![Result animation — displacement](../../screenshots/tutorial-cosim-displacement.gif)
+![Animation — DISPLACEMENT over time (GIF)](../../screenshots/tutorial-cosim-displacement.gif)
 
-*Result animation — displacement*
+*Animation — DISPLACEMENT over time (GIF)*
 
 ![DISPLACEMENT result (final frame)](../../screenshots/tutorial-cosim-structure.png)
 
